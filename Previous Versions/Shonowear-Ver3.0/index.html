@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="description"
+    content="Shonowear — Where anime meets street fashion. Discover curated drops, limited editions, and culture-first streetwear inspired by the greatest anime of all time.">
+  <meta property="og:title" content="Shonowear — Where Anime Meets Street Fashion">
+  <meta property="og:description"
+    content="Discover curated anime-inspired streetwear. Limited drops. Premium fabric. Culture-first fashion.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://shonowear.com/og-image.png">
+  <meta name="theme-color" content="#e8153a">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shonowear — Where Anime Meets Street Fashion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    crossorigin="anonymous" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080810'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial Black,sans-serif' font-size='13' font-weight='900' fill='%23e8153a'%3ESW%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://shonowear.com/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Shonowear",
+    "url": "https://shonowear.com",
+    "logo": "https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=1200&auto=format&fit=crop&q=80",
+    "founder": {
+      "@type": "Person",
+      "name": "Kavin J.S"
+    }
+  }
+  </script>
+  <link rel="manifest" href="manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  
+  <!-- TODO: Replace with real GA4 ID: <script async src="https://www.googletagmanager.com/gtag/js?id=G-YOUR_ID"></script> -->
+  
+</head>
+
+<body>
+  <!-- Announcement Bar -->
+  
+  <script src="nav.js" data-page="home"></script>
+
+  <!-- ONBOARDING BANNER — shown once to new visitors without a body profile -->
+  <div class="onboard-banner" id="onboard-banner" style="display:none;" role="complementary" aria-label="Style profile prompt">
+    <div class="ob-content">
+      <i class="fas fa-tshirt ob-icon"></i>
+      <div class="ob-text">
+        <strong>New here?</strong> Find clothes that actually suit your body type.
+      </div>
+      <a href="body-profile.html" class="ob-start-btn">Start <i class="fas fa-arrow-right"></i></a>
+      <button class="ob-close-btn" onclick="dismissOnboard()" aria-label="Dismiss"><i class="fas fa-times"></i></button>
+    </div>
+  </div>
+
+
+
+  <!-- 1. HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-photo"></div>
+    <div class="hero-vignette"></div>
+    <div class="hero-grain"></div>
+    <div class="hero-body">
+      <p class="hero-label"><span class="hero-dot"></span> Personalized Discovery — Now Live</p>
+      <h1 class="hero-title">
+        <span class="ht-pre">Discover Outfits</span>
+        <span class="ht-2">That Suit Your</span>
+        <span class="ht-street">Body Type.</span>
+      </h1>
+      <p class="hero-sub" id="hero-sub-text">Anime-inspired streetwear curated for your body and style. Tell us your measurements — we'll find your perfect look.</p>
+      <div class="hero-ctas" id="hero-ctas">
+        <a href="body-profile.html" class="cta-primary" id="hero-cta-primary"><i class="fas fa-magic"></i> Find My Style</a>
+        <a href="recommendations.html" class="cta-ghost">Explore Outfits</a>
+      </div>
+      <div class="hero-trust">
+        <span><i class="fas fa-star"></i> 4.9 rated</span>
+        <span class="ht-sep">·</span>
+        <span>500+ happy customers</span>
+        <span class="ht-sep">·</span>
+        <span>Free shipping ₹999+</span>
+      </div>
+    </div>
+    <script>
+      // If profile exists, change CTA to "See My Recommendations"
+      (function(){
+        const bt = localStorage.getItem('bodyType') || localStorage.getItem('sw_bodyType');
+        if (bt) {
+          const cta = document.getElementById('hero-cta-primary');
+          const sub = document.getElementById('hero-sub-text');
+          if (cta) { cta.href = 'recommendations.html'; cta.innerHTML = '<i class="fas fa-th-large"></i> My ' + bt + ' Picks'; }
+          if (sub) sub.textContent = 'Welcome back. Your personalised ' + bt + ' build recommendations are ready.';
+        }
+      })();
+    </script>
+    <div class="hero-spotlight">
+      <div class="spotlight-img spotlight-img-1"></div>
+      <div class="spotlight-info">
+        <span class="spot-tag">SS25 · Bestseller</span>
+        <p class="spot-name">Naruto Uzumaki Oversized Hoodie</p>
+        <p class="spot-price">₹1,999</p>
+        <a href="product.html?id=p1" class="spot-btn">Shop Now <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-track">
+        <div class="scroll-thumb"></div>
+      </div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>WHERE ANIME MEETS THE STREET</span><span class="tkr-sep">✦</span>
+      <span>OUTFITS FOR YOUR BODY TYPE</span><span class="tkr-sep">✦</span>
+      <span>PREMIUM 350 GSM FABRIC</span><span class="tkr-sep">✦</span>
+      <span>LIMITED DROPS EVERY SEASON</span><span class="tkr-sep">✦</span>
+      <span>SLIM · ATHLETIC · AVERAGE · BROAD</span><span class="tkr-sep">✦</span>
+      <span>PERSONALISED DISCOVERY</span><span class="tkr-sep">✦</span>
+      <span>WHERE ANIME MEETS THE STREET</span><span class="tkr-sep">✦</span>
+      <span>OUTFITS FOR YOUR BODY TYPE</span><span class="tkr-sep">✦</span>
+      <span>PREMIUM 350 GSM FABRIC</span><span class="tkr-sep">✦</span>
+      <span>CULTURE FIRST · PRODUCT SECOND</span><span class="tkr-sep">✦</span>
+    </div>
+  </div>
+
+  <!-- SOCIAL PROOF -->
+  <div class="proof-bar fade-in-section">
+    <div class="proof-item">
+      <strong class="proof-num" data-target="500" data-suffix="+">0</strong>
+      <span>Happy Customers</span>
+    </div>
+    <div class="proof-divider"></div>
+    <div class="proof-item">
+      <strong class="proof-num" data-target="4.9" data-decimal="1" data-suffix="★">0</strong>
+      <span>Average Rating</span>
+    </div>
+    <div class="proof-divider"></div>
+    <div class="proof-item">
+      <strong class="proof-num" data-target="80" data-suffix="+">0</strong>
+      <span>Unique Designs</span>
+    </div>
+    <div class="proof-divider"></div>
+    <div class="proof-item">
+      <i class="fas fa-shipping-fast proof-icon"></i>
+      <span>Free shipping above ₹999</span>
+    </div>
+  </div>
+
+
+  <!-- 2. MANIFESTO — punchy brand statement -->
+  <section class="manifesto-strip fade-in-section" id="manifesto">
+    <div class="manifesto-inner">
+      <h2>BUILT FOR YOUR<br>BODY TYPE.</h2>
+      <p>Every body is different. Every silhouette deserves clothes designed for it. Shonowear matches anime streetwear to your build — not the other way around.</p>
+      <div class="manifesto-pills">
+        <span>Slim · Athletic · Average · Broad</span>
+        <span>4 Body Types Covered</span>
+        <span>Personalised Every Visit</span>
+        <span>350 GSM Premium Fabric</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- HOW SHONOWEAR WORKS -->
+  <section class="section hiw-section fade-in-section" id="how-it-works">
+    <div class="container">
+      <div class="sec-head centered">
+        <p class="sec-eyebrow">The Platform</p>
+        <h2 class="sec-title">How Shonowear Works</h2>
+        <p class="sec-sub">Three steps to finding clothes that actually fit your body.</p>
+      </div>
+      <div class="hiw-grid hiw-grid-3">
+        <div class="hiw-step">
+          <div class="hiw-num">01</div>
+          <div class="hiw-icon"><i class="fas fa-ruler-combined"></i></div>
+          <h4>Enter Your Body Details</h4>
+          <p>Enter your height and weight. We calculate your body type in seconds — no account needed.</p>
+          <a href="body-profile.html" class="hiw-link">Start now <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="hiw-connector"><i class="fas fa-arrow-right"></i></div>
+        <div class="hiw-step">
+          <div class="hiw-num">02</div>
+          <div class="hiw-icon"><i class="fas fa-magic"></i></div>
+          <h4>Discover Outfits for Your Body Type</h4>
+          <p>We filter our entire catalog to show only outfits curated for your silhouette — Slim, Athletic, Average, or Broad.</p>
+          <a href="recommendations.html" class="hiw-link">See outfits <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="hiw-connector"><i class="fas fa-arrow-right"></i></div>
+        <div class="hiw-step">
+          <div class="hiw-num">03</div>
+          <div class="hiw-icon"><i class="fas fa-check-circle"></i></div>
+          <h4>Shop With Confidence</h4>
+          <p>Stop guessing how clothes will fit. Every recommendation is matched to your body — buy knowing it will look good.</p>
+          <a href="collection.html" class="hiw-link">Shop collection <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STYLE FINDER ENTRY -->
+  <section class="section style-finder-section fade-in-section" id="style-finder">
+    <div class="container">
+      <div class="style-finder-inner">
+        <div class="sf-text">
+          <p class="sec-eyebrow">Personalised Discovery</p>
+          <h2 class="sec-title" style="font-size:clamp(1.8rem,3.5vw,2.8rem);">Find Your Style</h2>
+          <p class="sf-desc">Enter your height and weight to discover outfits designed for your body type. Takes under 30 seconds. No account required.</p>
+        </div>
+        <div class="sf-cta">
+          <a href="body-profile.html" class="cta-primary sf-btn">
+            <i class="fas fa-ruler-combined"></i> Start Style Finder
+          </a>
+          <p class="sf-note"><i class="fas fa-lock"></i> Your data stays private. Stored only on your device.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FEATURED OUTFITS -->
+  <section class="section featured-outfits-section fade-in-section" id="featured-outfits">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <p class="sec-eyebrow">Curated Looks</p>
+          <h2 class="sec-title">Featured Outfits</h2>
+        </div>
+        <a href="recommendations.html" class="sec-link">View all outfits <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <!-- Outfit cards injected by JS — fallback static cards shown below -->
+      <div class="outfit-grid" id="featured-outfits-grid">
+        <div class="outfit-card fade-in-section" onclick="window.location='outfit.html?id=o1'">
+          <div class="oc-img-wrap">
+            <div class="oc-img" style="background-image:url('https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=600&auto=format&fit=crop&q=80')"></div>
+            <div class="oc-overlay"></div>
+            <div class="oc-trend"><span>●●●●●</span></div>
+          </div>
+          <div class="oc-body">
+            <div class="oc-meta"><span class="oc-style">Tokyo Street</span><span class="oc-anime">Naruto</span></div>
+            <h3 class="oc-name">Tokyo Street Fit</h3>
+            <p class="oc-desc">Bold graphics, oversized energy — the quintessential anime streetwear look.</p>
+            <div class="oc-footer">
+              <div class="oc-info"><span class="oc-items"><i class="fas fa-tshirt"></i> 3 pieces</span></div>
+              <button class="oc-btn" onclick="event.stopPropagation();window.location='outfit.html?id=o1'">View Outfit <i class="fas fa-arrow-right"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="outfit-card fade-in-section" onclick="window.location='outfit.html?id=o6'">
+          <div class="oc-img-wrap">
+            <div class="oc-img" style="background-image:url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&auto=format&fit=crop&q=80')"></div>
+            <div class="oc-overlay"></div>
+            <div class="oc-trend"><span>●●●●●</span></div>
+          </div>
+          <div class="oc-body">
+            <div class="oc-meta"><span class="oc-style">Cyberpunk</span><span class="oc-anime">Original</span></div>
+            <h3 class="oc-name">Cyberpunk Night Look</h3>
+            <p class="oc-desc">Neon accents, futuristic silhouettes. High-contrast cuts for those living in the future.</p>
+            <div class="oc-footer">
+              <div class="oc-info"><span class="oc-items"><i class="fas fa-tshirt"></i> 3 pieces</span></div>
+              <button class="oc-btn" onclick="event.stopPropagation();window.location='outfit.html?id=o6'">View Outfit <i class="fas fa-arrow-right"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="outfit-card fade-in-section" onclick="window.location='outfit.html?id=o4'">
+          <div class="oc-img-wrap">
+            <div class="oc-img" style="background-image:url('https://images.unsplash.com/photo-1509942774463-acf339cf87d5?w=600&auto=format&fit=crop&q=80')"></div>
+            <div class="oc-overlay"></div>
+            <div class="oc-trend"><span>●●●●○</span></div>
+          </div>
+          <div class="oc-body">
+            <div class="oc-meta"><span class="oc-style">Minimal Anime</span><span class="oc-anime">Demon Slayer</span></div>
+            <h3 class="oc-name">Minimal Anime Style</h3>
+            <p class="oc-desc">Clean lines, subtle references. Everyday wear with anime soul.</p>
+            <div class="oc-footer">
+              <div class="oc-info"><span class="oc-items"><i class="fas fa-tshirt"></i> 3 pieces</span></div>
+              <button class="oc-btn" onclick="event.stopPropagation();window.location='outfit.html?id=o4'">View Outfit <i class="fas fa-arrow-right"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="outfit-card fade-in-section" onclick="window.location='outfit.html?id=o8'">
+          <div class="oc-img-wrap">
+            <div class="oc-img" style="background-image:url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600&auto=format&fit=crop&q=80')"></div>
+            <div class="oc-overlay"></div>
+            <div class="oc-trend"><span>●●●●○</span></div>
+          </div>
+          <div class="oc-body">
+            <div class="oc-meta"><span class="oc-style">Shibuya Casual</span><span class="oc-anime">Original</span></div>
+            <h3 class="oc-name">Shibuya Casual Set</h3>
+            <p class="oc-desc">Relaxed fits, effortless street cool. The everyday Shibuya energy.</p>
+            <div class="oc-footer">
+              <div class="oc-info"><span class="oc-items"><i class="fas fa-tshirt"></i> 3 pieces</span></div>
+              <button class="oc-btn" onclick="event.stopPropagation();window.location='outfit.html?id=o8'">View Outfit <i class="fas fa-arrow-right"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. STYLE COLLECTIONS — anime-inspired aesthetic universes -->
+  <!-- EXPLORE STYLES -->
+  <section class="section style-collections-section fade-in-section" id="style-collections" style="background:var(--ink2);border-top:1px solid var(--border);">
+    <div class="container">
+      <div class="sec-head centered">
+        <p class="sec-eyebrow">Aesthetic Universes</p>
+        <h2 class="sec-title">Explore Styles</h2>
+        <p class="sec-sub">Four distinct aesthetics. Each curated for a different kind of energy.</p>
+      </div>
+      <div class="sc-grid">
+        <div class="sc-card">
+          <div class="sc-img sc-tokyo"></div>
+          <div class="sc-overlay"></div>
+          <div class="sc-label">
+            <span class="sc-tag">東京</span>
+            <h3>Tokyo Street</h3>
+            <p>Bold graphics. Dark silhouettes. Oversized energy.</p>
+            <a href="collection.html?style=Tokyo+Street" class="sc-explore-btn">Explore <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="sc-card">
+          <div class="sc-img sc-cyber"></div>
+          <div class="sc-overlay"></div>
+          <div class="sc-label">
+            <span class="sc-tag">サイバー</span>
+            <h3>Cyberpunk</h3>
+            <p>Neon accents. Futuristic. High-contrast cuts.</p>
+            <a href="collection.html?style=Cyberpunk" class="sc-explore-btn">Explore <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="sc-card">
+          <div class="sc-img sc-minimal"></div>
+          <div class="sc-overlay"></div>
+          <div class="sc-label">
+            <span class="sc-tag">ミニマル</span>
+            <h3>Minimal Anime</h3>
+            <p>Clean lines. Subtle references. Everyday wear.</p>
+            <a href="collection.html?style=Minimal+Anime" class="sc-explore-btn">Explore <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="sc-card">
+          <div class="sc-img sc-shibuya"></div>
+          <div class="sc-overlay"></div>
+          <div class="sc-label">
+            <span class="sc-tag">渋谷</span>
+            <h3>Shibuya Casual</h3>
+            <p>Relaxed fits. Street cool. Effortless wear.</p>
+            <a href="collection.html?style=Shibuya+Casual" class="sc-explore-btn">Explore <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. TODAY'S DROP -->
+  <section class="section drop-section fade-in-section" id="drop">
+    <div class="container">
+      <div class="drop-grid">
+        <div class="drop-editorial">
+          <p class="sec-eyebrow"><span class="drop-live-dot"></span> Live Now</p>
+          <h2 class="drop-title">The Konoha<br>Street Edit</h2>
+          <p class="drop-desc">This week's drop draws from Naruto's Konoha arc — the tension between identity and
+            belonging rendered in heavyweight cotton and purposeful graphics. Every piece is a conversation starter.</p>
+          <div class="drop-tags">
+            <span>Naruto Universe</span>
+            <span>SS25</span>
+            <span>Limited Run</span>
+          </div>
+          <div class="drop-countdown">
+            <div class="dc-unit"><span id="dc-h">00</span><label>HRS</label></div>
+            <div class="dc-sep">:</div>
+            <div class="dc-unit"><span id="dc-m">00</span><label>MIN</label></div>
+            <div class="dc-sep">:</div>
+            <div class="dc-unit"><span id="dc-s">00</span><label>SEC</label></div>
+          </div>
+          <a href="collection.html?anime=Naruto" class="cta-primary" style="display:inline-flex;margin-top:28px;">Shop
+            This Drop <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="drop-images">
+          <div class="drop-img drop-img-main"></div>
+          <div class="drop-img-stack">
+            <div class="drop-img drop-img-sm1"></div>
+            <div class="drop-img drop-img-sm2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 5. STYLE COLLECTIONS -->
+  <section class="section collections-section fade-in-section" id="collections">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <p class="sec-eyebrow">Style Universes</p>
+          <h2 class="sec-title">Browse by Aesthetic</h2>
+        </div>
+        <a href="collection.html" class="sec-link">View all <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="coll-reel">
+      <div class="coll-card" onclick="goCollection('hoodie')" data-style="Street Ninja">
+        <div class="coll-img coll-img-street"></div>
+        <div class="coll-overlay"></div>
+        <div class="coll-label">
+          <span class="coll-count">48 pieces</span>
+          <h3>Street Ninja</h3>
+          <p class="coll-desc">Dark silhouettes, bold graphics, oversized fits</p>
+          <span class="coll-arrow"><i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+      <div class="coll-card" onclick="goCollection('tee')" data-style="Minimal Anime">
+        <div class="coll-img coll-img-minimal"></div>
+        <div class="coll-overlay"></div>
+        <div class="coll-label">
+          <span class="coll-count">30 pieces</span>
+          <h3>Minimal Anime</h3>
+          <p class="coll-desc">Clean compositions, subtle references, everyday wear</p>
+          <span class="coll-arrow"><i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+      <div class="coll-card coll-card-wide" onclick="goCollection('oversized')" data-style="Tokyo Casual">
+        <div class="coll-img coll-img-over"></div>
+        <div class="coll-overlay"></div>
+        <div class="coll-label">
+          <span class="coll-count">18 pieces</span>
+          <h3>Tokyo Casual</h3>
+          <p class="coll-desc">Oversized, relaxed, inspired by Shibuya street style</p>
+          <span class="coll-arrow"><i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+      <div class="coll-card" onclick="goCollection('jacket')" data-style="Cyberpunk Tokyo">
+        <div class="coll-img coll-img-jacket"></div>
+        <div class="coll-overlay"></div>
+        <div class="coll-label">
+          <span class="coll-count">8 pieces</span>
+          <h3>Cyberpunk Tokyo</h3>
+          <p class="coll-desc">Future-forward outerwear, neo-noir aesthetic</p>
+          <span class="coll-arrow"><i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+      <div class="coll-card" onclick="goCollection('figurine')" data-style="Collector's Edit">
+        <div class="coll-img coll-img-fig"></div>
+        <div class="coll-overlay"></div>
+        <div class="coll-label">
+          <span class="coll-count">16 pieces</span>
+          <h3>Collector's Edit</h3>
+          <p class="coll-desc">Figures, accessories, limited shelf pieces</p>
+          <span class="coll-arrow"><i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- RECOMMENDED FOR YOU — shows outfit cards if bodyType exists -->
+  <section class="section rfy-section fade-in-section" id="recommended-for-you" style="display:none;background:var(--ink2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <p class="sec-eyebrow" id="rfy-eyebrow">Personalised for You</p>
+          <h2 class="sec-title" id="rfy-title">Recommended Outfits</h2>
+        </div>
+        <a href="recommendations.html" class="sec-link">See all outfits <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="rfy-profile-strip" id="rfy-profile-strip"></div>
+      <!-- Outfit cards rendered by recommendationEngine.js -->
+      <div id="rfy-outfit-grid"></div>
+      <!-- Fallback product grid (shown if outfits fail to load) -->
+      <div class="prd-grid" id="rfy-grid" style="display:none;"></div>
+      <div class="sec-cta">
+        <a href="recommendations.html" class="cta-primary">See All My Recommendations <i class="fas fa-arrow-right"></i></a>
+        <a href="body-profile.html" class="btn-secondary" style="margin-left:12px;">Update Profile <i class="fas fa-edit"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FEATURED PRODUCTS -->
+  <section class="section products-section fade-in-section" id="products">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <p class="sec-eyebrow">Trending</p>
+          <h2 class="sec-title">Fan Favorites</h2>
+        </div>
+        <a href="collection.html" class="sec-link">Full collection <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="prod-filters" id="prod-filters">
+        <button class="pf-btn active" data-filter="all">All</button>
+        <button class="pf-btn" data-filter="hoodie">Hoodies</button>
+        <button class="pf-btn" data-filter="tee">Tees</button>
+        <button class="pf-btn" data-filter="figurine">Figurines</button>
+        <button class="pf-btn" data-filter="phone">Accessories</button>
+      </div>
+      <div class="prod-skeleton" id="prod-skeleton">
+        <div class="skel"></div>
+        <div class="skel"></div>
+        <div class="skel"></div>
+        <div class="skel"></div>
+        <div class="skel"></div>
+        <div class="skel"></div>
+        <div class="skel"></div>
+        <div class="skel"></div>
+      </div>
+      <div class="prd-grid" id="featured-products" style="display:none;"></div>
+      <div class="sec-cta">
+        <a href="collection.html" class="btn-secondary">Browse All 120 Products <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 7. LOOKBOOK -->
+  <section class="section lookbook-section fade-in-section" id="lookbook">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <p class="sec-eyebrow">Lookbook</p>
+          <h2 class="sec-title">Trending Looks</h2>
+        </div>
+        <div class="lb-tabs">
+          <button class="lb-tab active" data-lb="all">All</button>
+          <button class="lb-tab" data-lb="naruto">Naruto</button>
+          <button class="lb-tab" data-lb="aot">AoT</button>
+          <button class="lb-tab" data-lb="jjk">JJK</button>
+          <button class="lb-tab" data-lb="demon">Demon Slayer</button>
+        </div>
+      </div>
+    </div>
+    <div class="lb-grid">
+      <div class="lb-card lb-tall" data-universe="naruto">
+        <div class="lb-img lb-img-1"></div>
+        <div class="lb-info">
+          <span class="lb-tag">Naruto Universe</span>
+          <h4>Konoha Street Edit</h4>
+          <p>Naruto Hoodie + Cargo Pants</p>
+          <div class="lb-items-row">
+            <span class="lb-item-chip" onclick="window.location='product.html?id=p1';event.stopPropagation()">Hoodie
+              ₹1,999</span>
+          </div>
+          <button class="lb-cta" onclick="window.location='collection.html?anime=Naruto'">Shop Look</button>
+        </div>
+      </div>
+      <div class="lb-card lb-wide" data-universe="aot">
+        <div class="lb-img lb-img-2"></div>
+        <div class="lb-info">
+          <span class="lb-tag">Attack on Titan</span>
+          <h4>Scout Regiment Fit</h4>
+          <p>Wings Tee + AoT Figurine</p>
+          <div class="lb-items-row">
+            <span class="lb-item-chip" onclick="event.stopPropagation()">Tee ₹799</span>
+            <span class="lb-item-chip" onclick="event.stopPropagation()">Figurine ₹1,899</span>
+          </div>
+          <button class="lb-cta" onclick="window.location='collection.html?anime=Attack+on+Titan'">Shop Look</button>
+        </div>
+      </div>
+      <div class="lb-card" data-universe="jjk">
+        <div class="lb-img lb-img-3"></div>
+        <div class="lb-info">
+          <span class="lb-tag">Jujutsu Kaisen</span>
+          <h4>Domain Expansion Drop</h4>
+          <p>Gojo Hoodie — Limited</p>
+          <div class="lb-items-row">
+            <span class="lb-item-chip" onclick="window.location='product.html?id=p9';event.stopPropagation()">Hoodie
+              ₹2,199</span>
+          </div>
+          <button class="lb-cta" onclick="window.location='collection.html?anime=Jujutsu+Kaisen'">Shop Look</button>
+        </div>
+      </div>
+      <div class="lb-card" data-universe="demon">
+        <div class="lb-img lb-img-4"></div>
+        <div class="lb-info">
+          <span class="lb-tag">Demon Slayer</span>
+          <h4>Tanjiro Signature</h4>
+          <p>DS Hoodie + Phone Cover</p>
+          <div class="lb-items-row">
+            <span class="lb-item-chip" onclick="event.stopPropagation()">Hoodie ₹2,099</span>
+            <span class="lb-item-chip" onclick="event.stopPropagation()">Cover ₹299</span>
+          </div>
+          <button class="lb-cta" onclick="window.location='collection.html?anime=Demon+Slayer'">Shop Look</button>
+        </div>
+      </div>
+      <div class="lb-card lb-tall" data-universe="naruto">
+        <div class="lb-img lb-img-5"></div>
+        <div class="lb-info">
+          <span class="lb-tag">Naruto Universe</span>
+          <h4>Akatsuki Monochrome</h4>
+          <p>Oversized Tee + Figurine Bundle</p>
+          <div class="lb-items-row">
+            <span class="lb-item-chip" onclick="window.location='product.html?id=p2';event.stopPropagation()">Tee
+              ₹799</span>
+            <span class="lb-item-chip" onclick="window.location='product.html?id=p4';event.stopPropagation()">Figurine
+              ₹1,899</span>
+          </div>
+          <button class="lb-cta" onclick="window.location='collection.html?anime=Naruto'">Shop Look</button>
+        </div>
+      </div>
+      <div class="lb-card lb-wide" data-universe="jjk">
+        <div class="lb-img lb-img-6"></div>
+        <div class="lb-info">
+          <span class="lb-tag">Jujutsu Kaisen</span>
+          <h4>Shibuya Incident Collab</h4>
+          <p>JJK Tee + Phone Cover Set</p>
+          <div class="lb-items-row">
+            <span class="lb-item-chip" onclick="event.stopPropagation()">Tee ₹799</span>
+            <span class="lb-item-chip" onclick="event.stopPropagation()">Cover ₹299</span>
+          </div>
+          <button class="lb-cta" onclick="window.location='collection.html?anime=Jujutsu+Kaisen'">Shop Look</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 8. OUTFIT BUILDER -->
+  <section class="section outfit-section fade-in-section" id="outfit-builder">
+    <div class="container">
+      <div class="sec-head centered">
+        <p class="sec-eyebrow">Signature Feature</p>
+        <h2 class="sec-title">Build Your Outfit</h2>
+        <p class="sec-sub">Pick a universe. Get a curated look. Add all pieces in one click.</p>
+      </div>
+      <div class="ob-universe-tabs">
+        <button class="ob-tab active" data-universe="naruto">Naruto</button>
+        <button class="ob-tab" data-universe="jjk">Jujutsu Kaisen</button>
+        <button class="ob-tab" data-universe="aot">Attack on Titan</button>
+        <button class="ob-tab" data-universe="demon">Demon Slayer</button>
+        <button class="ob-tab" data-universe="op">One Piece</button>
+      </div>
+      <div class="ob-stage" id="ob-stage"></div>
+    </div>
+  </section>
+
+
+  <!-- 9. PLATFORM PREVIEW -->
+  <section class="section platform-section fade-in-section" id="platform">
+    <div class="container">
+      <div class="platform-grid">
+        <div class="platform-text">
+          <p class="sec-eyebrow">Why Shonowear</p>
+          <h2 class="sec-title" style="font-family:var(--font-s);">Not a store.<br><em>A movement.</em></h2>
+          <p style="font-size:15px;color:var(--muted);line-height:1.9;font-weight:300;margin-bottom:32px;">Shonowear is
+            building the definitive fashion layer for anime culture. Every drop is curated, every collection has
+            context, and every product is chosen because it actually looks good — not just because it has a character on
+            it.</p>
+          <div class="platform-stats">
+            <div class="plat-stat"><strong>13</strong><span>Anime Universes</span></div>
+            <div class="plat-stat"><strong>120+</strong><span>Curated Products</span></div>
+            <div class="plat-stat"><strong>5</strong><span>Style Aesthetics</span></div>
+          </div>
+        </div>
+        <div class="platform-features">
+          <div class="pf-feature">
+            <div class="pf-icon"><i class="fas fa-layer-group"></i></div>
+            <div>
+              <h5>Style-first discovery</h5>
+              <p>Browse by aesthetic, not just category. Find your vibe before you find your product.</p>
+            </div>
+          </div>
+          <div class="pf-feature">
+            <div class="pf-icon"><i class="fas fa-book-open"></i></div>
+            <div>
+              <h5>Editorial lookbook</h5>
+              <p>Complete outfit context with item-level deep links. See the full look, shop individual pieces.</p>
+            </div>
+          </div>
+          <div class="pf-feature">
+            <div class="pf-icon"><i class="fas fa-magic"></i></div>
+            <div>
+              <h5>Outfit builder</h5>
+              <p>Pick a universe, get a complete curated outfit, add all pieces to cart in one click.</p>
+            </div>
+          </div>
+          <div class="pf-feature">
+            <div class="pf-icon"><i class="fas fa-heart"></i></div>
+            <div>
+              <h5>Persistent wishlist</h5>
+              <p>Save pieces across universes, come back for drops, build your wardrobe over time.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 10. WHY SHONOWEAR -->
+  <section class="section why-section fade-in-section">
+    <div class="container">
+      <div class="sec-head centered">
+        <p class="sec-eyebrow">Our Promise</p>
+        <h2 class="sec-title">Built Different</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-num">01</div>
+          <div class="why-icon"><i class="fas fa-tshirt"></i></div>
+          <h4>Premium Fabric</h4>
+          <p>350 GSM heavyweight cotton. Feels as good as it looks. Built to outlast every season.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-num">02</div>
+          <div class="why-icon"><i class="fas fa-drafting-compass"></i></div>
+          <h4>Intentional Design</h4>
+          <p>Every graphic is drawn with purpose. Clean lines, tight compositions — no noise.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-num">03</div>
+          <div class="why-icon"><i class="fas fa-rupee-sign"></i></div>
+          <h4>Fair Pricing</h4>
+          <p>Premium quality without the luxury markup. We cut middlemen, not corners.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-num">04</div>
+          <div class="why-icon"><i class="fas fa-fire-alt"></i></div>
+          <h4>Culture-First</h4>
+          <p>Born from anime, raised on the streets. Every drop connects fans across generations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 11. NEW ARRIVALS -->
+  <section class="section arrivals-section fade-in-section">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <p class="sec-eyebrow">Just Dropped</p>
+          <h2 class="sec-title">New Arrivals</h2>
+        </div>
+        <a href="new-arrivals.html" class="sec-link">View all <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="prd-grid" id="new-arrivals-preview"></div>
+    </div>
+  </section>
+
+
+  <!-- 12. COMMUNITY -->
+  <section class="section community-section fade-in-section" id="community">
+    <div class="container">
+      <div class="sec-head centered">
+        <p class="sec-eyebrow">Community</p>
+        <h2 class="sec-title">The Shonowear Family</h2>
+        <p class="sec-sub">10,000+ fans. One culture.</p>
+      </div>
+      <div class="community-grid">
+        <div class="comm-stat-card">
+          <i class="fab fa-instagram comm-icon"></i>
+          <strong class="proof-num" data-target="800" data-suffix="+">0</strong>
+          <span>Instagram Followers</span>
+          <a href="https://www.instagram.com/kavin.j.s" target="_blank" rel="noopener" class="comm-link">Follow us <i
+              class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="comm-testi-col">
+          <div class="testi-card testi-featured">
+            <div class="testi-stars">★★★★★</div>
+            <p>"Finally a streetwear brand that looks premium. The stitching, fit, and graphics — nothing else
+              compares."</p>
+            <div class="testi-who">
+              <div class="testi-av">SK</div>
+              <div><strong>Simran K.</strong><span>Delhi · Verified Buyer</span></div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <p>"Clean designs and amazing quality. My Naruto hoodie is the most comfortable piece I own."</p>
+            <div class="testi-who">
+              <div class="testi-av">AR</div>
+              <div><strong>Aryan R.</strong><span>Mumbai · Verified Buyer</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="comm-testi-col">
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <p>"Ordered twice already. Shipping was fast and packaging is premium. Recommend to every anime fan."</p>
+            <div class="testi-who">
+              <div class="testi-av">RP</div>
+              <div><strong>Rohan P.</strong><span>Bangalore · Verified Buyer</span></div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="testi-stars">★★★★☆</div>
+            <p>"The Gojo hoodie is insane quality. Runs slightly big — but that's the oversized aesthetic anyway."</p>
+            <div class="testi-who">
+              <div class="testi-av">NM</div>
+              <div><strong>Nisha M.</strong><span>Chennai · Verified Buyer</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 13. NEXT DROP TEASER -->
+  <section class="section fade-in-section" id="next-drop" style="background:var(--ink2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap;">
+        <div>
+          <p class="sec-eyebrow">Coming Next</p>
+          <h2 class="sec-title" style="font-size:clamp(1.8rem,3.5vw,2.8rem);">AW25 Drop — <em style="font-family:var(--font-s);-webkit-text-fill-color:var(--gold);">Incoming</em></h2>
+          <p style="font-size:14px;color:var(--muted);font-weight:300;max-width:440px;margin-top:12px;line-height:1.8;">The next collection is in production. New universes, new aesthetics, new fabric. Get on the list to be first in line — early access means first pick before it sells out.</p>
+        </div>
+        <div style="flex-shrink:0;">
+          <div class="nl-row" style="display:flex;gap:0;max-width:380px;">
+            <input type="email" id="next-drop-email" placeholder="your@email.com" style="flex:1;padding:13px 18px;background:var(--ink3);border:1px solid var(--border);border-right:none;color:var(--white);font-family:var(--font-b);font-size:13px;outline:none;" />
+            <button onclick="nlSubscribe()" style="padding:13px 20px;background:var(--red);color:#fff;font-family:var(--font-b);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;white-space:nowrap;transition:background .2s;" onmouseover="this.style.background='#f52040'" onmouseout="this.style.background='var(--red)'">Notify Me</button>
+          </div>
+          <p style="font-size:11px;color:var(--muted);margin-top:10px;"><i class="fas fa-lock" style="margin-right:5px;"></i>No spam. Drop alerts only.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 14. FOUNDER -->
+  <section class="section founder-section fade-in-section" id="founder">
+    <div class="container">
+      <div class="founder-grid">
+        <div class="founder-img-wrap">
+          <div class="founder-img"></div>
+          <div class="founder-ring"></div>
+        </div>
+        <div class="founder-text">
+          <p class="sec-eyebrow">The Founder</p>
+          <h2 class="founder-name">Kavin J.S</h2>
+          <p class="founder-title">Computer Science · Anime Fan · Builder</p>
+          <blockquote class="founder-quote">
+            "I couldn't find streetwear that actually respected anime culture — so I built it. Shonowear isn't a side
+            project. It's the platform I always wished existed."
+          </blockquote>
+          <div class="founder-stack">
+            <span>Naruto</span>
+            <span>JJK</span>
+            <span>AoT</span>
+            <span>Demon Slayer</span>
+            <span>One Piece</span>
+          </div>
+          <div class="founder-links">
+            <a href="https://www.instagram.com/kavin.j.s" target="_blank" rel="noopener"><i
+                class="fab fa-instagram"></i> @kavin.j.s</a>
+            <a href="mailto:kavin.js@outlook.com"><i class="fas fa-envelope"></i> kavin.js@outlook.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 15. NEWSLETTER -->
+  <section class="newsletter-section fade-in-section" id="newsletter">
+    <div class="nl-bg"></div>
+    <div class="container nl-inner">
+      <div class="nl-text">
+        <p class="sec-eyebrow">Drop List</p>
+        <h2>Get Notified.<br><em>Never Miss a Drop.</em></h2>
+        <p>New collections, exclusive drops, culture updates — straight to your inbox. No spam.</p>
+        <div class="nl-perks">
+          <span><i class="fas fa-check"></i> Early access to drops</span>
+          <span><i class="fas fa-check"></i> Exclusive discount codes</span>
+          <span><i class="fas fa-check"></i> Behind the scenes content</span>
+        </div>
+      </div>
+      <div class="nl-form">
+        <div class="nl-row">
+          <input type="email" id="nl-email" placeholder="your@email.com" />
+          <button id="nl-btn" onclick="nlSubscribe()">Join Drop List <i class="fas fa-arrow-right"></i></button>
+        </div>
+        <p class="nl-note"><i class="fas fa-lock"></i> No spam. Unsubscribe anytime.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">SHONO<span>WEAR</span></a>
+          <p>Where anime meets street fashion. Curated drops. Premium fabric. Culture first.</p>
+          <div class="footer-socials">
+            <a href="https://www.instagram.com/kavin.j.s" target="_blank" rel="noopener" aria-label="Instagram"><i
+                class="fab fa-instagram"></i></a>
+            <a href="contact.html" aria-label="Email"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Discover</h5>
+          <a href="collection.html">All Products</a>
+          <a href="new-arrivals.html">New Arrivals</a>
+          <a href="#collections">Style Collections</a>
+          <a href="#lookbook">Lookbook</a>
+          <a href="#outfit-builder">Outfit Builder</a>
+        </div>
+        <div class="footer-col">
+          <h5>Help</h5>
+          <a href="contact.html">Contact Us</a>
+          <a href="cart.html">Your Cart</a>
+          <a href="returns.html">Returns</a>
+          <a href="shipping.html">Shipping</a>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <a href="about.html">About</a>
+          <a href="#next-drop">Roadmap</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="shipping.html">Shipping Policy</a>
+        </div>
+      </div>
+      <div class="footer-base">
+        <p>©
+          <script>document.write(new Date().getFullYear())</script> Shonowear. All rights reserved. Built for the
+          culture, by the culture.
+        </p>
+        <p style="margin-top:4px;font-size:11px;color:var(--muted);">Designed &amp; developed by Kavin J.S</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+  <div id="popup" class="popup">
+    <div class="popup-content">
+      <button class="popup-close" onclick="closePop()"><i class="fas fa-times"></i></button>
+      <div style="text-align:center;padding:40px;">
+        <div id="pop-ico" style="font-size:3rem;margin-bottom:20px;"></div>
+        <h2 id="pop-title" style="font-family:var(--font-d);font-size:1.8rem;margin-bottom:14px;"></h2>
+        <p id="pop-msg" style="color:var(--muted);"></p>
+      </div>
+    </div>
+  </div>
+
+  <button class="scroll-top" id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top"><i
+      class="fas fa-chevron-up"></i></button>
+
+  <script src="data.js"></script>
+  <script src="data-patch.js"></script>
+  <script src="wishlist.js"></script>
+  <script src="shared-ui.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/outfitRenderer.js"></script>
+  <script src="js/recommendationEngine.js"></script>
+  <script src="main.js"></script>
+  <script src="app.js"></script>
+  <!-- Cookie Consent -->
+  <div class="cookie-banner" id="cookie-banner">
+    <p>We use cookies to improve your experience. By continuing, you agree to our <a href="privacy.html">Privacy
+        Policy</a>.</p>
+    <div class="cookie-btns">
+      <button onclick="acceptCookies()">Accept All</button>
+      <button onclick="acceptCookies()" class="cookie-ghost">Necessary Only</button>
+    </div>
+  </div>
+  <script>
+    function acceptCookies() { document.getElementById('cookie-banner').style.display = 'none'; localStorage.setItem('sw_cookies_accepted', '1') }
+    if (localStorage.getItem('sw_cookies_accepted')) document.getElementById('cookie-banner').style.display = 'none';
+  </script>
+  <!-- WhatsApp Widget -->
+  <a href="https://wa.me/91YOUR_NUMBER?text=Hi%20Shonowear!%20I%20have%20a%20question." target="_blank" rel="noopener"
+    class="wa-float" title="Chat on WhatsApp" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+  <script>
+  // ── RECOMMENDED FOR YOU — homepage section ───────────────────
+  (async function initRFY() {
+    // Read from both key variants (bodyType = primary, sw_bodyType = legacy)
+    const bodyType = localStorage.getItem('bodyType') || localStorage.getItem('sw_bodyType');
+    if (!bodyType) return;
+
+    const section = document.getElementById('recommended-for-you');
+    if (!section) return;
+    section.style.display = 'block';
+
+    const stylePrefs = JSON.parse(localStorage.getItem('sw_stylePrefs') || '[]');
+    const bmi        = localStorage.getItem('sw_bmi');
+    const meta       = (typeof getBodyTypeMeta === 'function') ? getBodyTypeMeta(bodyType) : { icon:'fas fa-user', desc:'' };
+
+    // Update titles
+    const eyebrow = document.getElementById('rfy-eyebrow');
+    const title   = document.getElementById('rfy-title');
+    if (eyebrow) eyebrow.textContent = bodyType + ' Build — Your Picks';
+    if (title)   title.textContent   = 'Recommended for You';
+
+    // Profile strip
+    const strip = document.getElementById('rfy-profile-strip');
+    if (strip) {
+      strip.innerHTML = `
+        <div class="rfy-strip">
+          <span class="rfy-bt-chip"><i class="${meta.icon}"></i> ${bodyType} Build${bmi ? ' · BMI ' + parseFloat(bmi).toFixed(1) : ''}</span>
+          ${stylePrefs.map(s => `<span class="rfy-style-chip">${s}</span>`).join('')}
+          <a href="body-profile.html" class="rfy-edit"><i class="fas fa-edit"></i> Update</a>
+        </div>`;
+    }
+
+    // ── Try to load outfit cards via RecommendationEngine ────────
+    const outfitEl = document.getElementById('rfy-outfit-grid');
+    let outfitsShown = false;
+
+    if (outfitEl && typeof RecommendationEngine !== 'undefined' && typeof renderOutfitGrid !== 'undefined') {
+      try {
+        const outfits = await RecommendationEngine.getRecommendations('all', 4);
+        if (outfits && outfits.length) {
+          renderOutfitGrid(outfits, outfitEl, bodyType);
+          outfitsShown = true;
+        }
+      } catch(e) {
+        console.warn('[RFY] Outfit load failed, falling back to products:', e);
+      }
+    }
+
+    // ── Fallback: product cards ───────────────────────────────────
+    if (!outfitsShown && typeof products !== 'undefined') {
+      const productEl = document.getElementById('rfy-grid');
+      if (productEl) {
+        let recs = products.filter(p => p.bodyTypes && p.bodyTypes.includes(bodyType) && p.category === 'Apparel');
+        recs.sort((a, b) => {
+          const aP = stylePrefs.includes(a.style) ? 0 : 1;
+          const bP = stylePrefs.includes(b.style) ? 0 : 1;
+          if (aP !== bP) return aP - bP;
+          if (a.isNew !== b.isNew) return a.isNew ? -1 : 1;
+          return 0;
+        });
+        recs = recs.slice(0, 8);
+        if (recs.length && typeof renderProductCard === 'function') {
+          productEl.style.display = 'grid';
+          productEl.innerHTML = recs.map(p => renderProductCard(p)).join('');
+          if (typeof updateWishBadge === 'function') updateWishBadge();
+          productEl.querySelectorAll('.prd-card').forEach((c, i) => {
+            c.style.cssText = `opacity:0;transform:translateY(16px);transition:opacity .4s ease ${i*.06}s,transform .4s ease ${i*.06}s`;
+            requestAnimationFrame(() => requestAnimationFrame(() => { c.style.opacity='1'; c.style.transform='translateY(0)'; }));
+          });
+        }
+      }
+    }
+  })();
+
+  // ── ONBOARDING BANNER INIT ───────────────────────────────────
+  (function() {
+    const done      = localStorage.getItem('sw_profileDone');
+    const dismissed = sessionStorage.getItem('sw_onboard_dismissed');
+    const banner    = document.getElementById('onboard-banner');
+    if (banner && !done && !dismissed) {
+      // Small delay so it doesn't flash on fast loads
+      setTimeout(() => { banner.style.display = 'flex'; }, 1200);
+    }
+  })();
+
+  function dismissOnboard() {
+    const banner = document.getElementById('onboard-banner');
+    if (banner) banner.style.display = 'none';
+    sessionStorage.setItem('sw_onboard_dismissed', '1');
+  }
+
+</script>
+</body>
+
+</html>
