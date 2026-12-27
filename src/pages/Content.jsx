@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { PAGES } from '../data/pages.js';
 import { POSTS, postBySlug } from '../data/posts.js';
+import Img from '../components/Img.jsx';
 import Mark3D from '../components/Mark3D.jsx';
 import { MiniMd } from '../lib/miniMd.jsx';
 import InstagramStrip from '../components/InstagramStrip.jsx';
@@ -45,7 +46,7 @@ export function BlogIndex() {
     <div style={{ display: 'grid', gap: 16 }}>
       {POSTS.map(p => (
         <Link key={p.slug} to={`/blog/${p.slug}`} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 140px) 1fr', gap: 14, background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 14, overflow: 'hidden', color: 'var(--text)' }}>
-          <img src={p.image} alt="" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', minHeight: 110 }} />
+          <Img src={p.image} sizes="140px" widths={[280, 420]} style={{ width: '100%', height: '100%', objectFit: 'cover', minHeight: 110 }} />
           <div style={{ padding: '12px 12px 12px 0' }}>
             <div style={{ fontSize: 12, color: 'var(--muted2)' }}>{fmt(p.date)}</div>
             <strong style={{ display: 'block', margin: '4px 0', fontSize: 17 }}>{p.title}</strong>
@@ -66,7 +67,7 @@ export function BlogPost({ slug }) {
         <Link to="/blog" style={{ fontSize: 12 }}>← Journal</Link>
         <h1 style={{ fontSize: 'clamp(30px, 5vw, 48px)', margin: '14px 0 6px', lineHeight: 1.15 }}>{p.title}</h1>
         <div style={{ fontSize: 13, color: 'var(--muted2)', marginBottom: 18 }}>{fmt(p.date)} · {STORE.name}</div>
-        <img src={p.image} alt="" style={{ width: '100%', borderRadius: 14, marginBottom: 20, aspectRatio: '16 / 9', objectFit: 'cover' }} />
+        <Img src={p.image} sizes="(max-width: 760px) 100vw, 720px" widths={[480, 720, 1200]} style={{ width: '100%', borderRadius: 14, marginBottom: 20, aspectRatio: '16 / 9', objectFit: 'cover' }} />
         <MiniMd source={p.body} />
         {picks.length > 0 && (
           <section aria-label="Shop this guide" style={{ marginTop: 30 }}>

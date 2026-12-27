@@ -86,7 +86,7 @@ export default function Results() {
         setLoading(false);
         return;
       }
-      setError('No style profile found. Please start from the beginning.');
+      setError('Answer a few questions first, and your outfits will show here.');
       setLoading(false);
       return;
     }
@@ -125,10 +125,9 @@ export default function Results() {
   if (error) return (
     <main id="main" className="page" style={{ paddingTop: '100px', textAlign: 'center' }}>
       <div className="container" style={{ maxWidth: '480px' }}>
-        <div style={{ fontSize: '48px', marginBottom: '24px' }}>⚠️</div>
-        <h2 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: '40px', marginBottom: '16px' }}>OOPS</h2>
+        <h1 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: '40px', marginBottom: '16px' }}>LET'S START WITH YOU</h1>
         <p style={{ color: 'var(--muted)', marginBottom: '32px' }}>{error}</p>
-        <Link to="/upload" className="btn-primary">Start Over</Link>
+        <Link to="/upload" className="btn-primary">Get my outfits</Link>
       </div>
     </main>
   );
@@ -144,7 +143,7 @@ export default function Results() {
               TAKING LONGER THAN USUAL
             </h2>
             <p style={{ color: 'var(--muted)', marginBottom: '32px', maxWidth: '380px', margin: '0 auto 32px', fontSize: '14px', lineHeight: 1.7 }}>
-              The AI is busy. Your style profile is saved — try again and it'll be faster.
+              Your style profile is saved. Please try again.
             </p>
             <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
               <button
@@ -164,7 +163,7 @@ export default function Results() {
                 textAlign: 'center', fontSize: '12px', color: 'var(--muted2)',
                 marginTop: '-20px', letterSpacing: '0.04em',
               }}>
-                This can take up to 20 seconds — AI is working on it…
+                Still working on it. This can take up to 20 seconds.
               </p>
             )}
           </div>

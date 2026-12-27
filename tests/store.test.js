@@ -312,7 +312,7 @@ describe('misc', () => {
   it('config reports checkout state without secrets', async () => {
     let m = await setup();
     let r = await call(m.config, { method: 'GET' });
-    expect(r.body).toEqual({ checkoutEnabled: true, testMode: true, overrides: {} });
+    expect(r.body).toEqual({ checkoutEnabled: true, testMode: true, signupsEnabled: true, overrides: {} });
     m = await setup({ RAZORPAY_KEY_ID: null, RAZORPAY_KEY_SECRET: null });
     r = await call(m.config, { method: 'GET' });
     expect(r.body.checkoutEnabled).toBe(false);

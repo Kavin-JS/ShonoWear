@@ -1,4 +1,5 @@
-import { Routes, Route, useParams, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useParams, useLocation } from 'react-router-dom';
+import { SELLS_OWN } from './data/storeConfig.js';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
 import Navbar from './components/Navbar.jsx';
 import Home from './pages/Home.jsx';
@@ -34,6 +35,9 @@ import ChatWidget from './components/ChatWidget.jsx';
 
 const BlogRoute = () => <BlogPost slug={useParams().slug} />;
 
+// Accounts, checkout, orders and shop policies wait for our own stock. Until then those addresses lead to the FAQ, which says who handles what.
+const ownShop = (el) => (SELLS_OWN ? el : <Navigate to="/faq" replace />);
+
 export default function App() {
   const priceVersion = useLivePrices();
   useRouteSeo();
@@ -61,13 +65,13 @@ export default function App() {
         <Route path="/blog" element={<BlogIndex />} />
         <Route path="/blog/:slug" element={<BlogRoute />} />
         <Route path="/unsubscribe" element={<Unsubscribe />} />
-        <Route path="/account" element={<Account />} />
-        <Route path="/gift-cards" element={<GiftCards />} />
-        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/account" element={ownShop(<Account />)} />
+        <Route path="/gift-cards" element={ownShop(<GiftCards />)} />
+        <Route path="/checkout" element={ownShop(<Checkout />)} />
         <Route path="/order/:id" element={<Order />} />
-        <Route path="/track"   element={<Track />} />
-        <Route path="/policies/shipping" element={<Shipping />} />
-        <Route path="/policies/returns"  element={<Returns />} />
+        <Route path="/track"   element={ownShop(<Track />)} />
+        <Route path="/policies/shipping" element={ownShop(<Shipping />)} />
+        <Route path="/policies/returns"  element={ownShop(<Returns />)} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/admin"   element={<Admin />} />
         <Route path="/saved"   element={<SavedOutfits />} />

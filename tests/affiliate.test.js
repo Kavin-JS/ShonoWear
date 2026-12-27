@@ -75,4 +75,27 @@ describe('affiliate-only mode (the live setting)', () => {
     const f = await funnel({ days: 2 });
     expect(f.steps[1]).toEqual(['Clicks to Amazon or Myntra', 1]); expect(f.products[0]).toMatchObject({ id: 'sw-001', buys: 1 });
   });
+  it('asking for sneakers brings sneakers, not other shoes', async () => {
+    const { localReply } = await import('../src/lib/localStylist.js');
+    const { products } = localReply('sneakers under 5000');
+    expect(products.length).toBeGreaterThan(0); for (const p of products) expect(p.name).toMatch(/sneaker/i);
+    expect(localReply('boots').products.every(p => /boot/i.test(p.name))).toBe(true);
+  });
+});
+
+describe('newsletter form', () => {
+  afterEach(() => vi.unstubAllEnvs());
+  const ask = async (env) => {
+    for (const k of ['RESEND_API_KEY', 'RESEND_AUDIENCE_ID', 'MAILCHIMP_API_KEY', 'MAILCHIMP_LIST_ID']) vi.stubEnv(k, '');
+    for (const [k, v] of Object.entries(env)) vi.stubEnv(k, v);
+    vi.resetModules();
+    const { default: h } = await import('../api/config.js'); let body;
+    const res = { setHeader() {}, status() { return res; }, json(b) { body = b; return res; }, end() { return res; } };
+    await h({ method: 'GET', headers: {}, query: {}, socket: {} }, res); return body.signupsEnabled;
+  };
+  it('stays hidden on the live site until an email provider is set', async () => {
+    const up = { VERCEL_ENV: 'production', UPSTASH_REDIS_REST_URL: '', UPSTASH_REDIS_REST_TOKEN: '' };
+    expect(await ask(up)).toBe(false);
+    expect(await ask({ VERCEL_ENV: 'preview' })).toBe(true);
+  });
 });

@@ -193,6 +193,9 @@ export function localReply(text, ctx = {}) {
   if (category) {
     let pool = catalog.filter(p => p.category === category);
     if (budget) pool = pool.filter(p => p.price <= budget);
+    const word = t.match(CATEGORIES[category])[0].replace(/s$/, '');       // the item they named: "sneakers" should bring sneakers before boots
+    const named = pool.filter(p => p.name.toLowerCase().includes(word));
+    if (named.length) pool = named;
     pool = pool.sort((a, b) => score(b, { aesthetic, occasion, color }) - score(a, { aesthetic, occasion, color }) || a.price - b.price).slice(0, 3);
     if (!pool.length) {
       return { reply: `I couldn't find ${category === 'footwear' ? 'shoes' : category} ${budget ? 'under ' + fmt(budget) : 'for that'} in our catalogue yet. Try a higher budget or another item.`, products: [] };

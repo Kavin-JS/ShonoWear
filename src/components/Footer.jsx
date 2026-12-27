@@ -15,7 +15,7 @@ export default function Footer() {
   if (pathname.startsWith('/admin')) return null;
   return (
     <footer style={{ borderTop: '1px solid var(--border)', marginTop: 40, background: 'var(--bg2)' }}>
-      <div className="container" style={{ padding: '40px 0 28px', display: 'grid', gap: 28, gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))' }}>
+      <div className="container" style={{ paddingTop: 40, paddingBottom: 28, display: 'grid', gap: 28, gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))' }}>
         <div style={{ gridColumn: 'span 2', minWidth: 200 }}>
           <Logo height={28} />
           <p style={{ color: 'var(--muted)', fontSize: 13, maxWidth: 300, marginTop: 8 }}>{SELLS_OWN ? 'Outfits matched to you. Shop what we ship, or buy from Amazon and Myntra through our links.' : 'Outfits matched to you. Buy each piece from Amazon or Myntra through our links.'}</p>
@@ -47,7 +47,7 @@ export default function Footer() {
         </nav>
       </div>
       <div style={{ borderTop: '1px solid var(--border)' }}>
-        <div className="container" style={{ padding: '14px 0 20px', display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'space-between', fontSize: 12, color: 'var(--muted)' }}>
+        <div className="container" style={{ paddingTop: 14, paddingBottom: 20, display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'space-between', fontSize: 12, color: 'var(--muted)' }}>
           <span>© {new Date().getFullYear()} {OWNER_NAME}</span>
           <span>Amazon and Myntra links are affiliate links. {AMAZON_STATEMENT}</span>
         </div>

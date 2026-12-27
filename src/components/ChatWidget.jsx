@@ -154,7 +154,7 @@ function Bubble({ message, onRetry, onNavigate }) {
       {!isUser && message.shopLink && (
         <Link to={message.shopLink} onClick={onNavigate}
           style={{ fontSize: '12px', color: 'var(--red-text)', textDecoration: 'underline' }}>
-          {message.shopLink === '/bag' ? 'Open my bag →' : 'See all in the shop →'}
+          {message.shopLink === '/bag' ? 'Open my bag →' : message.shopLink.startsWith('/shop') ? 'See all in the shop →' : 'Read more →'}
         </Link>
       )}
 
@@ -256,6 +256,8 @@ export default function ChatWidget() {
   }
 
   const hideLauncherOnPhone = location.pathname === '/upload' || location.pathname.startsWith('/product/') || location.pathname === '/checkout'; // keeps it off the form's submit button
+
+  if (location.pathname.startsWith('/admin')) return null;
 
   return (
     <>
@@ -392,7 +394,7 @@ export default function ChatWidget() {
 
       <style>{`
         .sw-chat-launcher {
-          position: fixed; right: 20px; bottom: 20px; z-index: 200;
+          position: fixed; right: 20px; bottom: calc(20px + var(--tab-offset) + var(--bar-offset)); z-index: 200;
           display: flex; align-items: center; gap: 8px;
           background: var(--red); color: #fff; border: none; cursor: pointer;
           height: 52px; padding: 0 20px; border-radius: 999px;
@@ -404,8 +406,8 @@ export default function ChatWidget() {
         .sw-chat-launcher:hover { background: var(--red-hover); transform: translateY(-2px); }
 
         .sw-chat-panel {
-          position: fixed; right: 20px; bottom: 84px; z-index: 200;
-          width: 384px; height: min(580px, calc(100dvh - 110px));
+          position: fixed; right: 20px; bottom: calc(84px + var(--tab-offset) + var(--bar-offset)); z-index: 200;
+          width: 384px; height: min(580px, calc(100dvh - 110px - var(--tab-offset) - var(--bar-offset)));
           display: flex; flex-direction: column;
           background: var(--bg2); border: 1px solid var(--border2);
           border-radius: 14px; overflow: hidden;
@@ -428,8 +430,9 @@ export default function ChatWidget() {
         .sw-typing span:nth-child(3) { animation-delay: 0.3s; }
         @keyframes sw-bounce { 0%, 80%, 100% { opacity: 0.3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-4px); } }
 
+        @media (max-width: 960px) { .sw-chat-launcher { bottom: calc(12px + var(--tab-offset) + var(--bar-offset) + var(--notice-offset)); } }   /* the notice is wide enough to reach it */
         @media (max-width: 600px) {
-          .sw-chat-launcher { right: 16px; bottom: 80px; width: 52px; padding: 0; justify-content: center; }
+          .sw-chat-launcher { right: 16px; width: 52px; padding: 0; justify-content: center; }
           .sw-chat-launcher-label { display: none; }
           .sw-chat-launcher.sw-open { display: none; }       /* panel is full screen; it has its own close */
           .sw-chat-launcher.sw-hide-phone { display: none; }

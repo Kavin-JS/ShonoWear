@@ -15,6 +15,7 @@ import { inr } from '../lib/store.js';
 import { saleFor } from '../lib/offers.js';
 import InstagramStrip from '../components/InstagramStrip.jsx';
 import { Countdown } from '../components/Price.jsx';
+import { useCheckoutConfig } from '../lib/checkoutConfig.js';
 import { useT } from '../i18n/index.jsx';
 import Reveal from '../components/Reveal.jsx';
 import { LookCard } from './Looks.jsx';
@@ -186,6 +187,7 @@ const TRUST = SELLS_OWN ? [
 
 export default function Home() {
   const t = useT();
+  const cfg = useCheckoutConfig();
   const homeLooks = activeLooks().slice(0, 3);
   const featured = catalog.slice(0, 10);
   const onSale = catalog.filter(p => saleFor(p));
@@ -280,14 +282,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="container" style={{ marginTop: 44, marginBottom: 56 }} aria-label="Email updates">
+      {cfg?.signupsEnabled && <section className="container" style={{ marginTop: 44 }} aria-label="Email updates">
         <div style={{ border: '1px solid var(--border)', borderRadius: 20, padding: 'clamp(22px, 4vw, 40px)', background: 'var(--bg2)', textAlign: 'center' }}>
           <h2 className="section-title" style={{ fontFamily: 'var(--font-body)', marginBottom: 6 }}>New drops, straight to your inbox</h2>
           <p style={{ color: 'var(--muted)', fontSize: 13, marginBottom: 18 }}>No spam. Unsubscribe any time.</p>
           <div style={{ maxWidth: 480, margin: '0 auto' }}><EmailCapture /></div>
         </div>
-      </section>
-      <div style={{ marginBottom: 40 }}><InstagramStrip /></div>
+      </section>}
+      <div style={{ marginTop: 56, marginBottom: 40 }}><InstagramStrip /></div>
     </main>
   );
 }

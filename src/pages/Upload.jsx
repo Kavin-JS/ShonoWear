@@ -174,7 +174,7 @@ function StepPhysical({ data, onChange, onNext }) {
 
   return (
     <div>
-      <PageHeader eyebrow="Step 1 of 2" title="YOUR" italic="Body" sub="Helps the AI understand your frame. Shapes every pick." />
+      <PageHeader eyebrow="Step 1 of 2" title="YOUR" italic="Body" sub="Your frame shapes every pick." />
 
       <div className="fade-up fade-up-1" style={{ marginBottom: '32px' }}>
         <Label>Gender</Label>
