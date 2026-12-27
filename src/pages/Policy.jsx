@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { waLink } from '../lib/courier.js';
-import { STORE } from '../data/storeConfig.js';
+import { STORE, SELLS_OWN, OWNER_NAME, CONTACT_EMAIL } from '../data/storeConfig.js';
 
 const wrap = (title, children) => (
   <main id="main" className="page" style={{ paddingTop: '100px' }}>
@@ -36,10 +36,11 @@ export function Returns() {
 }
 export function Contact() {
   return wrap('CONTACT', <>
-    <p><strong style={{ color: 'var(--text)' }}>{STORE.legalName}</strong><br />{STORE.address}</p>
-    <p>Email: <a href={`mailto:${STORE.supportEmail}`} style={{ textDecoration: 'underline' }}>{STORE.supportEmail}</a>{STORE.supportPhone ? <><br />Phone: {STORE.supportPhone}</> : null}</p>
+    <p><strong style={{ color: 'var(--text)' }}>{OWNER_NAME}</strong>{SELLS_OWN && <><br />{STORE.address}</>}</p>
+    {!SELLS_OWN && <p>Items on Shonowear are sold by Amazon and Myntra. For an order, delivery or return, contact the store you bought from.</p>}
+    <p>{CONTACT_EMAIL ? <>Email: <a href={`mailto:${CONTACT_EMAIL}`} style={{ textDecoration: 'underline' }}>{CONTACT_EMAIL}</a></> : 'Our contact email is being set up.'}{STORE.supportPhone ? <><br />Phone: {STORE.supportPhone}</> : null}</p>
     {STORE.gstin && <p>GSTIN: {STORE.gstin}</p>}
     {waLink(STORE.whatsapp, 'Hi Shonowear') && <p><a href={waLink(STORE.whatsapp, 'Hi Shonowear')} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline' }}>Chat with us on WhatsApp</a></p>}
-    <p>We reply within 2 business days. Please include your order number.</p>
+    <p>We reply within 2 business days.{SELLS_OWN && ' Please include your order number.'}</p>
   </>);
 }

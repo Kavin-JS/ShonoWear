@@ -58,8 +58,8 @@ export default function QuickView({ product, onClose }) {
             </>
           ) : (
             <div style={{ display: 'grid', gap: 8 }}>
-              <BagButton product={product} />
-              <BuyLink product={product} style={{ justifyContent: 'center' }} />
+              <BuyLink product={product} className="btn-primary" style={{ justifyContent: 'center' }} />
+              <BagButton product={product} quiet style={{ justifyContent: 'center' }} />
             </div>
           )}
           <Link to={`/product/${product.id}`} onClick={() => { onClose(); navigate(`/product/${product.id}`); }} style={{ fontSize: 13, color: 'var(--red-text)', fontWeight: 600 }}>View full details →</Link>

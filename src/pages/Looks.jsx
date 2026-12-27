@@ -6,6 +6,8 @@ import { unitPrice } from '../lib/offers.js';
 import Tilt from '../components/Tilt.jsx';
 import Reveal from '../components/Reveal.jsx';
 import NotFound from './NotFound.jsx';
+import ShareButton from '../components/ShareButton.jsx';
+import { allPriced } from '../lib/affiliate.js';
 import Img from '../components/Img.jsx';
 
 export function Collage({ products, height = 220 }) {
@@ -25,7 +27,7 @@ export function LookCard({ look }) {
       <div style={{ padding: '12px 14px' }}>
         <div style={{ fontSize: 11, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--muted)' }}>{look.occasion}</div>
         <div style={{ fontWeight: 600, margin: '2px 0' }}>{look.title}</div>
-        <div style={{ fontSize: 13, color: 'var(--muted)' }}>{look.products.length} pieces · {inr(lookPrice(look))}</div>
+        <div style={{ fontSize: 13, color: 'var(--muted)' }}>{look.products.length} pieces{allPriced(look.products) ? ` · ${inr(lookPrice(look))}` : ''}</div>
       </div>
     </Link></Tilt>
   );
@@ -61,6 +63,7 @@ export function LookPage() {
         <p style={{ color: 'var(--muted)', marginBottom: 16 }}>{look.blurb}</p>
         <div style={{ borderRadius: 14, overflow: 'hidden', marginBottom: 16 }}><Collage products={look.products} height={260} /></div>
         <LookBoard products={look.products} />
+        <ShareButton title={look.title} label="Share this look" style={{ marginTop: 16 }} />
         <p style={{ marginTop: 16, fontSize: 13 }}>Want to swap a piece? <Link to={`/build?${new URLSearchParams(Object.fromEntries(look.products.map(p => [p.category, p.id]))).toString()}`} style={{ textDecoration: 'underline' }}>Open this look in the builder</Link>.</p>
       </div>
     </main>

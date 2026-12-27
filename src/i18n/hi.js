@@ -62,6 +62,7 @@ export const HI = {
   'Add to bag': 'बैग में डालें',
   'Pre-order · add to bag': 'प्री-ऑर्डर · बैग में डालें',
   'Buy now': 'अभी ख़रीदें',
+  'Free outfit stylist. Buy each piece on Amazon or Myntra.': 'मुफ़्त आउटफ़िट स्टाइलिस्ट। हर आइटम Amazon या Myntra पर ख़रीदें।',
   'Sold out': 'स्टॉक ख़त्म',
   'Complete the look': 'लुक पूरा करें',
   'You may also like': 'आपको ये भी पसंद आ सकता है',

@@ -1,0 +1,3 @@
+id,name,brand,category,price,image,link,platform,tags,explanation
+example-black-tee,Example black oversized tee,Example brand,top,599,https://example.com/your-own-photo.jpg,https://www.amazon.in/dp/EXAMPLE123,Amazon,streetwear|casual|low|black|oversized,One line on why it works in an outfit.
+example-cargo,Example olive cargo pants,Example brand,bottom,1299,https://example.com/your-own-photo.jpg,https://www.myntra.com/EXAMPLE,Myntra,streetwear|casual|mid|olive|relaxed,One line on why it works in an outfit.

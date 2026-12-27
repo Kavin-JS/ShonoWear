@@ -10,6 +10,7 @@ import { STORE } from '../data/storeConfig.js';
 import { useStock } from '../lib/useStock.js';
 import { useCheckoutConfig } from '../lib/checkoutConfig.js';
 import { useT } from '../i18n/index.jsx';
+import { showsPrice } from '../lib/affiliate.js';
 import Img from '../components/Img.jsx';
 
 function missingPieces(items) {
@@ -173,7 +174,7 @@ export default function Bag() {
                     <div style={{ fontSize: '10px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--red-text)' }}>{p.brand} · {p.platform}</div>
                     <Link to={`/product/${p.id}`} style={{ fontSize: '14px', color: 'var(--text)' }}>{p.name}</Link>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginTop: 'auto' }}>
-                      <strong>{inr(p.price)}</strong>
+                      {showsPrice(p) && <strong>{inr(p.price)}</strong>}
                       <BuyLink product={p} className="btn-primary" style={{ fontSize: '11px', padding: '8px 14px' }} />
                       <button type="button" onClick={() => removeFromBag(p.id)} style={{ background: 'none', border: 'none', color: 'var(--muted)', cursor: 'pointer', fontSize: '12px', textDecoration: 'underline' }}>{t('Remove')}</button>
                     </div>

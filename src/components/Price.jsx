@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { inr, discountPct } from '../lib/store.js';
+import { showsPrice } from '../lib/affiliate.js';
 import { saleFor, unitPrice, countdown } from '../lib/offers.js';
 
 /** The price a customer pays right now: the flash-sale price (with the usual price struck through) or the catalogue price with its real MRP. */
 export function Price({ product, size = 17, small = 12, gap = 8 }) {
+  if (!showsPrice(product)) return <span style={{ fontSize: Math.min(size, 16), fontWeight: 600 }}>See price on {product.platform}</span>;
   const sale = saleFor(product);
   const off = discountPct(product);
   return (

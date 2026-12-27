@@ -3,6 +3,7 @@
     match(p)  decides which products belong. Collections with no products are hidden automatically.
     sort      'relevance' | 'newest' | 'price-asc' | 'price-desc'
 */
+import { showsPrice } from '../lib/affiliate.js';
 import { saleFor, preorderDate } from '../lib/offers.js';
 
 export const collections = [
@@ -14,5 +15,5 @@ export const collections = [
   { slug: 'college-fits', title: 'College fits', blurb: 'Easy, casual pieces that don\'t cost a semester\'s pocket money.', sort: 'price-asc', match: p => p.tags.includes('casual') && p.price <= 1500 },
   { slug: 'streetwear', title: 'Streetwear', blurb: 'Oversized fits, cargos and sneakers.', sort: 'relevance', match: p => p.tags.includes('streetwear') },
   { slug: 'office-ready', title: 'Office ready', blurb: 'Clean, minimal looks for work.', sort: 'relevance', match: p => p.tags.includes('work') || p.tags.includes('minimal') },
-  { slug: 'under-1000', title: 'Under ₹1,000', blurb: 'Good-looking and easy on the wallet.', sort: 'price-asc', match: p => p.price <= 1000 },
+  { slug: 'under-1000', title: 'Under ₹1,000', blurb: 'Good-looking and easy on the wallet.', sort: 'price-asc', match: p => showsPrice(p) && p.price <= 1000 },
 ];

@@ -226,6 +226,10 @@ export default function Results() {
 
         <StyleDNA rules={stylingRules} />
 
+        <p style={{ fontSize: '12px', color: 'var(--muted)', marginBottom: '16px', maxWidth: '640px' }}>
+          Budgets are matched on approximate prices, so check the live price on the store. Amazon and Myntra links are affiliate links: we may earn a commission at no extra cost to you.
+        </p>
+
         <div style={{
           display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
           gap: '20px', marginBottom: '64px',

@@ -138,7 +138,16 @@ I built Shonowear from scratch as an online fashion shop for India. Two kinds of
 | Kind | How it sells | Fields |
 |---|---|---|
 | **Own stock** | Customer pays you on this site; you ship it. | `fulfilment: 'own'`, `platform: 'Shonowear'`, `sizes: { M: 8, L: 5 }`, no `affiliateUrl` |
-| **Affiliate** | "Buy" opens Amazon/Myntra through your affiliate link; you earn a commission. | `affiliateUrl`, `platform` |
+| **Affiliate** | "Buy" opens Amazon/Myntra through your affiliate link; you earn a commission. | `affiliateUrl` (the plain product page), `platform` |
+
+**The live site is affiliate-only** (`sellOwnStock: false` in `src/data/storeConfig.js`). Own-stock products, checkout, COD, gift cards, accounts and the delivery and returns promises are hidden. Set it to `true` when you have stock to sell.
+
+**Your affiliate IDs live in one file**, `src/data/affiliateConfig.js`: `amazonTag` (from Amazon.in Associates) and `myntraTemplate` (the deep-link format from your network). They are added to every link at build time.
+
+- Amazon prices are never shown, because Amazon only allows prices that come live from its own API. `price` is still needed: it is a rough figure for matching budgets.
+- Do not copy product photos from Amazon. Use your own photos, or ones you have permission to use. Stock photos are labelled "Photo shows the style".
+- Add many products at once: copy `docs/affiliate-products-example.csv`, fill it in, then `npm run import:products -- your-file.csv`.
+- Journal posts can carry `picks: ['product-id', ...]` to show buyable products under the article.
 
 No fake ratings or discounts are shown. The strike-through price appears only if you add a real `mrp` to a product.
 
@@ -150,7 +159,7 @@ No fake ratings or discounts are shown. The strike-through price appears only if
   </picture>
 </p>
 
-Needs Node 20 or newer. Commands are written for fish; in bash use `&&` instead of `; and`.
+Needs Node 22 or newer (Vercel runs 26). Commands are written for fish; in bash use `&&` instead of `; and`.
 
 ```fish
 npm install
@@ -160,7 +169,7 @@ npm run build; and npm run dev:api   # site + API on http://localhost:8787 (in-m
 npm run verify               # tests + catalogue check + build
 ```
 
-Browser tests (need `npm i -D playwright` and `npx playwright install chromium`): `npm run e2e`.
+Browser tests (need `npm i -D playwright` and `npx playwright install chromium`): `npm run e2e`. It builds the full shop, tests it, then builds the live affiliate-only site and tests that.
 
 
 <p align="center">
@@ -171,7 +180,7 @@ Browser tests (need `npm i -D playwright` and `npx playwright install chromium`)
 </p>
 
 1. **Fill `src/data/storeConfig.js`**: legal name, address, support email/phone, GSTIN, shipping fee and times, return days, bundle discount.
-2. **Catalogue**: delete the `[SAMPLE]` products, add your own with real photos (put images in `public/`), real prices and per-size stock. Replace the placeholder Amazon tag `shonowear-21` with your Associates tag. Add `public/og-image.jpg` (1200×630).
+2. **Catalogue**: delete the `[SAMPLE]` products, add your own with real photos (put images in `public/`), real prices and per-size stock. Fill in `src/data/affiliateConfig.js`. Add `public/og-image.jpg` (1200×630).
 3. `npm run check:launch` must pass. It fails on samples, placeholders and the placeholder tag.
 4. **Accounts**
    - **Upstash**: create a Redis database (region near you), copy the REST URL and token.

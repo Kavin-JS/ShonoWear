@@ -7,6 +7,8 @@ import { lookSummary, addLookToBag } from '../lib/looks.js';
 import { showToast } from '../lib/toast.js';
 import { Analytics } from '../lib/analytics.js';
 import Img from './Img.jsx';
+import { BuyLink } from './ProductCard.jsx';
+import { showsPrice, allPriced } from '../lib/affiliate.js';
 
 /** The items of a look with size pickers, the honest total, and "Add to bag". Used by /looks/:slug and /build. */
 export default function LookBoard({ products, onRemove }) {
@@ -47,7 +49,7 @@ export default function LookBoard({ products, onRemove }) {
             <Link to={`/product/${p.id}`} aria-label={p.name}><Img src={p.image} sizes="84px" widths={[168, 252]} style={{ width: 84, height: 112, objectFit: 'cover', borderRadius: 8, display: 'block', background: 'var(--bg3)' }} /></Link>
             <div style={{ minWidth: 0 }}>
               <Link to={`/product/${p.id}`} style={{ fontWeight: 600, fontSize: 14 }}>{p.name}</Link>
-              <div style={{ fontSize: 13, margin: '2px 0 6px' }}>{inr(unitPrice(p))}{unitPrice(p) < p.price && <s style={{ color: 'var(--muted2)', marginLeft: 6 }}>{inr(p.price)}</s>} <span style={{ color: 'var(--muted2)' }}>· {own ? 'ships from us' : `on ${p.platform}`}</span></div>
+              <div style={{ fontSize: 13, margin: '2px 0 6px' }}>{showsPrice(p) ? inr(unitPrice(p)) : 'See price'}{unitPrice(p) < p.price && <s style={{ color: 'var(--muted2)', marginLeft: 6 }}>{inr(p.price)}</s>} <span style={{ color: 'var(--muted2)' }}>{showsPrice(p) ? '· ' : ''}{own ? 'ships from us' : `on ${p.platform}`}</span></div>
               {pre && <div style={{ fontSize: 12, color: 'var(--muted)' }}>Pre-order · ships by {prettyDate(pre)}</div>}
               {own ? (
                 <div role="group" aria-label={`Size for ${p.name}`} style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 4 }}>
@@ -58,7 +60,7 @@ export default function LookBoard({ products, onRemove }) {
                   })}
                 </div>
               ) : (
-                <a href={p.affiliateUrl} target="_blank" rel="noopener noreferrer sponsored" onClick={() => Analytics.buyClicked(p.id, p.name, p.platform, p.price)} className="btn" style={{ display: 'inline-block', marginTop: 4, minHeight: 36, fontSize: 13 }}>Buy on {p.platform} ↗</a>
+                <BuyLink product={p} className="btn-primary" style={{ marginTop: 4, padding: '9px 14px', fontSize: 13 }} />
               )}
               {onRemove && <button type="button" onClick={() => onRemove(p)} style={{ marginLeft: 10, background: 'none', border: 0, color: 'var(--muted)', textDecoration: 'underline', cursor: 'pointer', fontSize: 12 }}>Remove</button>}
             </div>
@@ -75,10 +77,10 @@ export default function LookBoard({ products, onRemove }) {
             {sum.sized === sum.ownCount && <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 600 }}><span>You pay us</span><span>{inr(t.subtotal - t.discount)}</span></div>}
             <div style={{ fontSize: 12, color: 'var(--muted2)' }}>Delivery and cash-on-delivery fees are worked out at checkout.</div>
           </>)}
-          {sum.partnerCount > 0 && <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--muted)' }}><span>Partner items ({sum.partnerCount}), paid on their site</span><span>{inr(sum.partnerTotal)}</span></div>}
+          {sum.partnerCount > 0 && <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--muted)' }}><span>Partner items ({sum.partnerCount}), paid on their site</span>{allPriced(products.filter(p => !isOwn(p))) && <span>{inr(sum.partnerTotal)}</span>}</div>}
           {sum.ownCount > 0 && <button type="button" className="btn" onClick={addAll} style={{ minHeight: 48, marginTop: 6 }}>Add {sum.ownCount > 1 ? `${sum.ownCount} items` : 'item'} to bag</button>}
           {msg && <div role="alert" style={{ color: 'var(--red-text)', fontSize: 13 }}>{msg}</div>}
-          {sum.ownCount === 0 && <div style={{ fontSize: 12, color: 'var(--muted)' }}>These pieces are sold by our partners. Prices and stock are theirs and may differ when you check out.</div>}
+          {sum.ownCount === 0 && <div style={{ fontSize: 12, color: 'var(--muted)' }}>These pieces are sold by our partners through affiliate links: we may earn a commission at no extra cost to you. Prices and stock are theirs.</div>}
         </div>
       )}
     </div>
