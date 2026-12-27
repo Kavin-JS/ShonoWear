@@ -9,6 +9,9 @@ import { captureClient, health } from '../server/monitor.js';
 import { refreshOverrides, publicOverrides } from '../server/overrides.js';
 import { isConfigured, isTestMode } from '../server/razorpay.js';
 
+/** The newsletter form shows only when an email provider can take the address (local runs accept it without one, see api/subscribe.js). */
+const signupsOpen = () => Boolean((process.env.RESEND_API_KEY && process.env.RESEND_AUDIENCE_ID) || (process.env.MAILCHIMP_API_KEY && process.env.MAILCHIMP_LIST_ID)) || process.env.VERCEL_ENV !== 'production';
+
 export default async function handler(req, res) {
   if (!preflight(req, res, { methods: ['GET', 'POST'], maxBytes: 512 })) return;
   if (req.method === 'POST') {
@@ -33,5 +36,5 @@ export default async function handler(req, res) {
   }
   let overrides = {};
   if (storeAvailable()) { await refreshOverrides(); overrides = publicOverrides(); }
-  res.status(200).json({ checkoutEnabled: isConfigured() && storeAvailable(), testMode: isTestMode(), overrides });
+  res.status(200).json({ checkoutEnabled: isConfigured() && storeAvailable(), testMode: isTestMode(), signupsEnabled: signupsOpen() && storeAvailable(), overrides });
 }

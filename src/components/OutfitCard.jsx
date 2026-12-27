@@ -45,7 +45,7 @@ export default function OutfitCard({ product, animationDelay = 0 }) {
             width: '100%', height: '100%', display: 'flex', flexDirection: 'column',
             alignItems: 'center', justifyContent: 'center', gap: '8px', color: 'var(--muted2)',
           }}>
-            <span style={{ fontSize: '44px' }}>👕</span>
+            <span style={{ fontSize: '13px' }}>Photo coming soon</span>
             <span style={{ fontSize: '11px', letterSpacing: '0.08em' }}>{product.platform}</span>
           </div>
         ) : (

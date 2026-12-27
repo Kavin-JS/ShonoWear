@@ -67,7 +67,7 @@ export default function ProductCard({ product, delay = 0, width }) {
       <div style={{ position: 'relative' }}>
         <Link to={`/product/${product.id}`} aria-label={product.name} style={{ display: 'block', aspectRatio: '3 / 4', background: 'var(--bg3)', overflow: 'hidden' }}>
           {imgError ? (
-            <div style={{ height: '100%', display: 'grid', placeItems: 'center', color: 'var(--muted2)', fontSize: '40px' }}>👕</div>
+            <div style={{ height: '100%', display: 'grid', placeItems: 'center', textAlign: 'center', padding: 16, color: 'var(--muted)', fontSize: 13 }}>Photo coming soon</div>
           ) : (
             <Img src={product.image} sizes="(max-width: 600px) 50vw, 280px" onError={() => setImgError(true)}
               style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transition: 'transform .4s' }}
@@ -91,7 +91,7 @@ export default function ProductCard({ product, delay = 0, width }) {
         <div style={{ marginTop: '2px' }}><Price product={product} /></div>
         {preorderDate(product) && <div style={{ fontSize: 11, color: 'var(--muted)' }}>Pre-order · ships by {prettyDate(preorderDate(product))}</div>}
         <div style={{ display: 'grid', gap: '8px', marginTop: 'auto', paddingTop: '10px' }}>
-          <BuyLink product={product} className="btn-primary" style={{ padding: '10px 12px', fontSize: '12px', justifyContent: 'center' }} />
+          <BuyLink product={product} className="btn-primary" style={{ padding: '10px 6px', fontSize: '12px', letterSpacing: '0.02em', textAlign: 'center' }} />
           <BagButton product={product} quiet={!own} style={{ padding: '10px 12px', fontSize: '12px', justifyContent: 'center' }} />
         </div>
       </div>

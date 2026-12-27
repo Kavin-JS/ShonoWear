@@ -59,7 +59,7 @@ export default function Builder() {
           <>
             <LookBoard products={chosen} onRemove={(p) => set(p.category, null)} />
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 14, alignItems: 'center' }}>
-              <input aria-label="Name this look" value={name} maxLength={40} onChange={e => setName(e.target.value)} placeholder="Name this look" style={{ flex: '1 1 160px', minHeight: 42 }} />
+              <input aria-label="Name this look" value={name} maxLength={40} onChange={e => setName(e.target.value)} placeholder="Name this look" style={{ flex: '1 1 160px', minHeight: 44, background: 'var(--bg2)', color: 'var(--text)', border: '1px solid var(--border2)', borderRadius: 8, padding: '0 12px', fontSize: 14 }} />
               <button type="button" className="btn" onClick={save} style={{ minHeight: 42 }}>Save look</button>
               <button type="button" className="btn" onClick={share} style={{ minHeight: 42 }}>Copy link</button>
             </div>

@@ -9,6 +9,7 @@ import { parseFilters, filterProducts, CATEGORY_LABELS } from '../lib/shopFilter
 import { inr } from '../lib/store.js';
 import { Heart, Bag, Search } from './Icons.jsx';
 import Logo from './Logo.jsx';
+import Img from './Img.jsx';
 import { LangToggle, useT } from '../i18n/index.jsx';
 
 const HAS_BUDGET = catalog.some(p => showsPrice(p) && p.price <= 1000);
@@ -64,7 +65,7 @@ function SearchBox() {
             <li key={p.id} id={`sr-${i}`} role="option" aria-selected={i === active}>
               <button type="button" onClick={() => go(`/product/${p.id}`)} onMouseEnter={() => setActive(i)}
                 style={{ display: 'flex', alignItems: 'center', gap: 12, width: '100%', textAlign: 'left', padding: '8px 12px', border: 'none', cursor: 'pointer', color: 'var(--text)', background: i === active ? 'var(--bg2)' : 'transparent', fontFamily: 'inherit' }}>
-                <img src={p.image} alt="" width="36" height="46" loading="lazy" style={{ objectFit: 'cover', borderRadius: 4, background: 'var(--bg3)' }} />
+                <Img src={p.image} sizes="36px" widths={[72, 108]} style={{ width: 36, height: 46, objectFit: 'cover', borderRadius: 4, background: 'var(--bg3)' }} />
                 <span style={{ flex: 1, minWidth: 0, fontSize: 13, lineHeight: 1.3 }}>{p.name}<br /><span style={{ color: 'var(--muted)', fontSize: 11 }}>{p.brand}</span></span>
                 <span style={{ fontSize: 13, fontWeight: 600 }}>{showsPrice(p) ? inr(p.price) : p.platform}</span>
               </button>

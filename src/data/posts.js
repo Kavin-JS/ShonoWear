@@ -27,7 +27,7 @@ Still between sizes? Read the reviews on the store page: buyers often say whethe
     title: 'How to wash heavyweight cotton so it lasts',
     picks: ['sw-001', 'sw-003', 'mn-005', 'sw-005'],
     description: 'Cold water, inside out, and shade-drying: the three habits that keep heavyweight tees and hoodies from shrinking and fading.',
-    date: '2026-11-05', image: 'https://images.unsplash.com/photo-1622445275576-721325763afe?w=1200&h=630&fit=crop',
+    date: '2026-11-05', image: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=1200&h=630&fit=crop',
     body: `Heavyweight cotton is built to last, and a few small habits keep it that way.
 
 ## Three habits

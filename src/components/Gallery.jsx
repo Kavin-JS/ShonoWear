@@ -33,7 +33,7 @@ export default function Gallery({ images, alt, overlay }) {
               onMouseMove={k === i ? move : undefined} onMouseLeave={() => setZoom(z => ({ ...z, on: false }))}
               style={{ flex: '0 0 100%', scrollSnapAlign: 'start', border: 'none', padding: 0, background: 'none', cursor: 'zoom-in', overflow: 'hidden' }}>
               {bad[k]
-                ? <span style={{ display: 'grid', placeItems: 'center', height: '100%', fontSize: 56 }}>👕</span>
+                ? <span style={{ display: 'grid', placeItems: 'center', height: '100%', fontSize: 14, color: 'var(--muted)' }}>Photo coming soon</span>
                 : <Img src={src} alt={k === 0 ? alt : `${alt}, photo ${k + 1}`} priority={k === 0} sizes="(max-width: 900px) 100vw, 560px" onError={() => setBad(b => ({ ...b, [k]: 1 }))}
                     style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transition: 'transform .15s',
                       transform: zoom.on && k === i ? 'scale(1.8)' : 'none', transformOrigin: `${zoom.x}% ${zoom.y}%` }} />}

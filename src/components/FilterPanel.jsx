@@ -5,6 +5,7 @@ import { CATEGORY_LABELS, STYLES, OCCASIONS, COLORS, PRICE_CAPS } from '../lib/s
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const OCC_LABEL = { casual: 'Casual', datenight: 'Date night', work: 'Work', festival: 'Festival' };
 import { SELLS_OWN } from '../data/storeConfig.js';
+import { showsPrice } from '../lib/affiliate.js';
 import { SWATCH } from '../lib/colors.js';
 
 function Group({ title, children }) {
@@ -20,6 +21,7 @@ const Opt = ({ on, onClick, children }) => (
 );
 
 const BRANDS = [...new Set(catalog.map(p => p.brand))].sort((a, b) => a.localeCompare(b));
+const CAPS = PRICE_CAPS.filter(c => catalog.some(p => showsPrice(p) && p.price <= c));   // skip a cap that has nothing under it
 const SIZES = [...new Set(catalog.filter(p => p.sizes).flatMap(p => sizesOf(p)))];
 
 /** Shared by the desktop sidebar and the mobile bottom sheet. `set` patches the URL filters. */
@@ -35,7 +37,7 @@ export default function FilterPanel({ f, set }) {
       </Group>
       <Group title="Price">
         <span style={{ flexBasis: '100%', fontSize: 12, color: 'var(--muted)' }}>Amazon items are left out: their live price is on Amazon.</span>
-        {PRICE_CAPS.map(c => <Opt key={c} on={f.max === c} onClick={() => set({ max: f.max === c ? '' : c })}>Under ₹{c.toLocaleString('en-IN')}</Opt>)}
+        {CAPS.map(c => <Opt key={c} on={f.max === c} onClick={() => set({ max: f.max === c ? '' : c })}>Under ₹{c.toLocaleString('en-IN')}</Opt>)}
       </Group>
       <Group title="Sold by">
         {SELLS_OWN && <Opt on={f.platform === 'Shonowear'} onClick={() => toggle('platform', 'Shonowear')}>Ships from us</Opt>}

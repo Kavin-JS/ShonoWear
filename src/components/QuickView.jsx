@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useNavigate } from 'react-router-dom';
 import { BagButton, BuyLink, inr } from './ProductCard.jsx';
 import { addToBag } from '../lib/bag.js';
@@ -27,7 +28,8 @@ export default function QuickView({ product, onClose }) {
   }, [onClose]);
   const left = (s) => (stock?.[product.id]?.[s] ?? (failed || !stock ? product.sizes?.[s] : 0) ?? 0);
 
-  return (
+  // Drawn on the page body: a hovered card moves slightly, which would trap a fixed window inside it.
+  return createPortal(
     <div role="dialog" aria-modal="true" aria-label={`Quick view: ${product.name}`} style={{ position: 'fixed', inset: 0, zIndex: 250, display: 'grid', placeItems: 'center', padding: 12 }}>
       <div onClick={onClose} style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,.55)' }} />
       <div style={{ position: 'relative', background: 'var(--bg)', color: 'var(--text)', borderRadius: 16, width: 'min(760px, 100%)', maxHeight: '92vh', overflowY: 'auto', boxShadow: 'var(--shadow-lg)', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
@@ -65,6 +67,7 @@ export default function QuickView({ product, onClose }) {
           <Link to={`/product/${product.id}`} onClick={() => { onClose(); navigate(`/product/${product.id}`); }} style={{ fontSize: 13, color: 'var(--red-text)', fontWeight: 600 }}>View full details →</Link>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

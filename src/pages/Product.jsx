@@ -12,6 +12,7 @@ import { useStock } from '../lib/useStock.js';
 import { showToast } from '../lib/toast.js';
 import { WishButton } from '../components/ProductCard.jsx';
 import { discountPct } from '../lib/store.js';
+import Img from '../components/Img.jsx';
 import Gallery from '../components/Gallery.jsx';
 import SizeGuide from '../components/SizeGuide.jsx';
 import { chartFor } from '../lib/sizeGuide.js';
@@ -221,7 +222,7 @@ export default function Product() {
                     {look.map(it => (
                       <Link key={it.id} to={`/product/${it.id}`} title={it.name}
                         style={{ flex: 1, aspectRatio: '3 / 4', borderRadius: '4px', overflow: 'hidden', background: 'var(--bg3)', outline: it.id === product.id ? '2px solid var(--red)' : 'none' }}>
-                        <img src={it.image} alt={it.name} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                        <Img src={it.image} alt={it.name} sizes="140px" widths={[140, 280, 420]} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                       </Link>
                     ))}
                   </div>

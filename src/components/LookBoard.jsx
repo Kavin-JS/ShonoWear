@@ -78,7 +78,7 @@ export default function LookBoard({ products, onRemove }) {
             <div style={{ fontSize: 12, color: 'var(--muted2)' }}>Delivery and cash-on-delivery fees are worked out at checkout.</div>
           </>)}
           {sum.partnerCount > 0 && <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--muted)' }}><span>Partner items ({sum.partnerCount}), paid on their site</span>{allPriced(products.filter(p => !isOwn(p))) && <span>{inr(sum.partnerTotal)}</span>}</div>}
-          {sum.ownCount > 0 && <button type="button" className="btn" onClick={addAll} style={{ minHeight: 48, marginTop: 6 }}>Add {sum.ownCount > 1 ? `${sum.ownCount} items` : 'item'} to bag</button>}
+          {sum.ownCount > 0 && <button type="button" className="btn-primary" onClick={addAll} style={{ minHeight: 48, marginTop: 6 }}>Add {sum.ownCount > 1 ? `${sum.ownCount} items` : 'item'} to bag</button>}
           {msg && <div role="alert" style={{ color: 'var(--red-text)', fontSize: 13 }}>{msg}</div>}
           {sum.ownCount === 0 && <div style={{ fontSize: 12, color: 'var(--muted)' }}>These pieces are sold by our partners through affiliate links: we may earn a commission at no extra cost to you. Prices and stock are theirs.</div>}
         </div>

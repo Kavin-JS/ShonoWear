@@ -1,4 +1,4 @@
-import { STORE, CONTACT_EMAIL } from '../data/storeConfig.js';
+import { STORE, SELLS_OWN, CONTACT_EMAIL } from '../data/storeConfig.js';
 import { Link } from 'react-router-dom';
 
 function Section({ title, children }) {
@@ -32,7 +32,7 @@ export default function Terms() {
             </em>
           </h1>
           <p style={{ color: 'var(--muted)', fontSize: '13px', marginTop: '12px' }}>
-            Last updated: {new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' })}
+            Last updated: 27 December 2026
           </p>
         </div>
 
@@ -41,19 +41,20 @@ export default function Terms() {
         </Section>
 
         <Section title="What Shonowear does">
-          Shonowear is an online shop and outfit recommendation website. Items marked "Ships from us" are sold and shipped by
-          us and paid for on this site through Razorpay; see our Shipping and Returns policies. Other items are sold by third-party
-          stores such as Amazon and Myntra, and those purchases are completed there under their own terms.
+          {SELLS_OWN ? `Shonowear is an online shop and outfit recommendation website. Items marked "Ships from us" are sold and shipped by us and paid for on this site through Razorpay; see our Shipping and Returns policies. Other items are sold by third-party stores such as Amazon and Myntra, and those purchases are completed there under their own terms.`
+            : 'Shonowear is an outfit recommendation website. The products are sold by third-party stores such as Amazon and Myntra, and you buy them there under those stores\' own terms.'}{' '}
           Suggestions come from a rule-based style assistant, not a human stylist, and are for informational and
           entertainment purposes only. We do not guarantee that any product will be suitable, available, or correctly
           priced, and prices shown may be out of date.
         </Section>
 
+        {SELLS_OWN && <>
         <Section title="Orders and payment">
           Prices are in Indian rupees. An order is accepted when payment is confirmed. We hold stock for a short time while you pay;
           if payment is not completed, the hold is released. If an item cannot be supplied after payment, we will refund you in full.
           We may cancel orders we suspect are fraudulent or that were priced in error, and will refund any payment taken.
         </Section>
+        </>}
 
         <Section title="Affiliate disclosure">
           Product links on Shonowear may be affiliate links. When you purchase through these links, Shonowear may
@@ -78,13 +79,15 @@ export default function Terms() {
 
         <Section title="Disclaimers">
           The Service is provided "as is" without warranties of any kind. We do not warrant that the Service
-          will be uninterrupted, error-free, or that AI recommendations will be accurate. Fashion advice from AI
+          will be uninterrupted, error-free, or that recommendations will be accurate. Fashion advice
           is subjective and may not suit your personal needs.
         </Section>
 
+        {SELLS_OWN && <>
         <Section title="Offers, codes and gift cards">
           <p>Promo codes, referral codes and flash-sale prices are subject to their stated dates, minimum order values and usage limits, and cannot be combined unless stated. Sale items may be excluded from other discounts. We may cancel orders obtained through misuse of codes. Referral rewards are issued as gift cards once the referred order is delivered. Gift cards expire after {STORE.giftCards?.validMonths} months, are for use on this store only and are not redeemable for cash.</p>
         </Section>
+        </>}
 
         <Section title="Limitation of liability">
           To the maximum extent permitted by law, Shonowear shall not be liable for any indirect, incidental,

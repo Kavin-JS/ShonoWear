@@ -41,6 +41,10 @@ export function metaFor(pathname, { siteUrl = '' } = {}) {
     set(l.title, `${l.blurb} ${l.products.length} pieces.`); out.image = abs(l.products[0].image); out.summary = `${l.blurb} ${l.products.map(p => p.name).join(', ')}.`;
     out.jsonLd.push(crumbs([['Home', '/'], ['Shop the look', '/looks'], [l.title, path]]));
   }
+  else if (path === '/bag') set('Your bag', 'The pieces you picked, each with a link to buy it.');
+  else if (path === '/wishlist') set('Wishlist', 'Pieces you saved for later.');
+  else if (path === '/saved') set('Saved outfits', 'Outfits you saved on this device.');
+  else if (path === '/results') set('Your outfits', 'Complete outfits matched to your answers.');
   else if (path === '/upload') set('Free outfit stylist', 'Answer a few questions and get outfits built around your build, skin tone and budget. Free, no account needed.');
   else if (path === '/gift-cards') set('Gift cards', `Give a ${STORE.name} gift card. Delivered by email, valid for ${STORE.giftCards?.validMonths || 12} months.`);
   else if (path === '/privacy') set('Privacy policy', `How ${STORE.name} handles your data.`);
