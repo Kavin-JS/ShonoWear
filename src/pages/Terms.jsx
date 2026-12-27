@@ -1,4 +1,4 @@
-import { STORE } from '../data/storeConfig.js';
+import { STORE, CONTACT_EMAIL } from '../data/storeConfig.js';
 import { Link } from 'react-router-dom';
 
 function Section({ title, children }) {
@@ -104,7 +104,7 @@ export default function Terms() {
         </Section>
 
         <Section title="Contact">
-          Questions about these Terms? Email <a href={`mailto:${STORE.supportEmail}`} style={{ color: 'var(--red-text)' }}>{STORE.supportEmail}</a>.
+          Questions about these Terms? {CONTACT_EMAIL ? <>Email <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: 'var(--red-text)' }}>{CONTACT_EMAIL}</a>.</> : <>See the <Link to="/contact" style={{ color: 'var(--red-text)', textDecoration: 'underline' }}>contact page</Link>.</>}
         </Section>
       </div>
     </main>

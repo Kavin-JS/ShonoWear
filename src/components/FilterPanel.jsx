@@ -4,6 +4,7 @@ import { CATEGORY_LABELS, STYLES, OCCASIONS, COLORS, PRICE_CAPS } from '../lib/s
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const OCC_LABEL = { casual: 'Casual', datenight: 'Date night', work: 'Work', festival: 'Festival' };
+import { SELLS_OWN } from '../data/storeConfig.js';
 import { SWATCH } from '../lib/colors.js';
 
 function Group({ title, children }) {
@@ -26,17 +27,18 @@ export default function FilterPanel({ f, set }) {
   const toggle = (k, v) => set({ [k]: f[k] === v ? '' : v });
   return (
     <div>
-      <Group title="Availability">
+      {SELLS_OWN && <Group title="Availability">
         <Opt on={f.instock === '1'} onClick={() => set({ instock: f.instock ? '' : '1' })}>In stock only</Opt>
-      </Group>
+      </Group>}
       <Group title="Category">
         {Object.entries(CATEGORY_LABELS).map(([k, l]) => <Opt key={k} on={f.cat === k} onClick={() => toggle('cat', k)}>{l}</Opt>)}
       </Group>
       <Group title="Price">
+        <span style={{ flexBasis: '100%', fontSize: 12, color: 'var(--muted)' }}>Amazon items are left out: their live price is on Amazon.</span>
         {PRICE_CAPS.map(c => <Opt key={c} on={f.max === c} onClick={() => set({ max: f.max === c ? '' : c })}>Under ₹{c.toLocaleString('en-IN')}</Opt>)}
       </Group>
       <Group title="Sold by">
-        <Opt on={f.platform === 'Shonowear'} onClick={() => toggle('platform', 'Shonowear')}>Ships from us</Opt>
+        {SELLS_OWN && <Opt on={f.platform === 'Shonowear'} onClick={() => toggle('platform', 'Shonowear')}>Ships from us</Opt>}
         <Opt on={f.platform === 'Amazon'} onClick={() => toggle('platform', 'Amazon')}>Amazon</Opt>
         <Opt on={f.platform === 'Myntra'} onClick={() => toggle('platform', 'Myntra')}>Myntra</Opt>
       </Group>

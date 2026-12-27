@@ -1,5 +1,8 @@
 /* SHONOWEAR — content pages. Edit the text freely; it is plain data. `body` uses the small markdown subset described in src/lib/miniMd.jsx. */
-export const PAGES = {
+import { AMAZON_STATEMENT } from '../lib/affiliate.js';
+import { SELLS_OWN } from './storeConfig.js';
+
+const SHOP_PAGES = {
   about: {
     path: '/about', title: 'About Shonowear',
     description: 'Shonowear is an Indian streetwear label and outfit stylist: heavyweight basics, honest prices, and outfits built around your frame and budget.',
@@ -48,3 +51,37 @@ Write to us any time. We reply within 2 business days.`,
 - Wash inside out, and iron on the reverse side.`,
   },
 };
+
+/* Shown instead while STORE.sellOwnStock is false, so the site never promises delivery, COD or returns that nobody handles. */
+const AFFILIATE_PAGES = {
+  about: {
+    ...SHOP_PAGES.about,
+    description: 'Shonowear is a free outfit stylist for India: complete looks built around your frame, occasion and budget, with links to buy each piece.',
+    body: `## What we do
+Shonowear helps you put outfits together around your build, skin tone and budget. The stylist is free and needs no account.
+
+## How we make money
+- Products on this site are sold by Amazon and Myntra. We link to them.
+- If you buy through our links, the store may pay us a commission. You pay the same price.
+${AMAZON_STATEMENT ? `- ${AMAZON_STATEMENT}\n` : ''}
+## What we show
+- Prices and stock belong to the store. For Amazon items we send you there to see the live price.
+- We do not publish made-up ratings, discounts or reviews.`,
+  },
+  faq: {
+    ...SHOP_PAGES.faq,
+    description: 'How Shonowear works: buying through Amazon and Myntra, delivery, returns, prices and the free outfit stylist.',
+    faq: [
+      ['Who do I buy from?', 'From Amazon or Myntra. The button on each product takes you to the store, and you pay there.'],
+      ['Who handles delivery, returns and refunds?', 'The store you bought from, under its own policy. Check your orders in that store\'s app.'],
+      ['Do I pay more by using your links?', 'No. The store may pay us a commission, at no extra cost to you.'],
+      ['Why is there no price on some items?', 'Amazon prices change often, so we send you to Amazon to see the live one.'],
+      ['How do I find my size?', 'Use the size chart on the store\'s product page. Sizes differ between brands, so check it each time.'],
+      ['What does the bag do?', 'It keeps your picks together on this device. You still buy each piece on its own store.'],
+      ['Is the stylist free?', 'Yes, and it needs no account. It is a set of styling rules matched to our catalogue. Your photo never leaves your device.'],
+    ],
+  },
+  care: SHOP_PAGES.care,
+};
+
+export const PAGES = SELLS_OWN ? SHOP_PAGES : AFFILIATE_PAGES;

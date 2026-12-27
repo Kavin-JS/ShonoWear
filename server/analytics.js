@@ -5,6 +5,7 @@
  * Anything not on the whitelist is ignored.
  */
 import { catalog } from '../src/data/catalog.js';
+import { SELLS_OWN } from '../src/data/storeConfig.js';
 import { store, hgetall } from './guard.js';
 
 export const EVENTS = ['pv_home', 'pv_shop', 'pv_product', 'pv_collection', 'pv_content', 'pv_other', 'add_to_bag', 'checkout_start', 'buy_click', 'stylist_used', 'email_signup', 'search'];
@@ -40,7 +41,10 @@ export async function funnel({ days = 30, now = Date.now() } = {}) {
   });
   const pageViews = EVENTS.filter(e => e.startsWith('pv_')).reduce((n, e) => n + totals[e], 0);
   const name = new Map(catalog.map(p => [p.id, p.name]));
-  const products = [...prod.values()].map(p => ({ ...p, name: name.get(p.id) || p.id })).sort((a, b) => b.views - a.views).slice(0, 8);
+  const products = [...prod.values()].map(p => ({ ...p, name: name.get(p.id) || p.id })).sort((a, b) => (SELLS_OWN ? 0 : b.buys - a.buys) || b.views - a.views).slice(0, 8);
   return { days, pageViews, totals, series, products,
-    steps: [['Product views', totals.pv_product], ['Added to bag', totals.add_to_bag], ['Started checkout', totals.checkout_start]] };
+    sellsOwn: SELLS_OWN,
+    steps: SELLS_OWN
+      ? [['Product views', totals.pv_product], ['Added to bag', totals.add_to_bag], ['Started checkout', totals.checkout_start]]
+      : [['Product views', totals.pv_product], ['Clicks to Amazon or Myntra', totals.buy_click]] };
 }

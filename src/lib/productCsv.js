@@ -4,6 +4,8 @@
  *   id, name, category, price, image, sizes, tags       ← required.  sizes like  S:5|M:10|L:8  (units in stock)
  *   tags (| separated, at least one: they drive the AI stylist)
  *   mrp, brand, images (| separated URLs), colorGroup, explanation, sizeChart, preorder (YYYY-MM-DD)
+ * AFFILIATE products: add a `link` column with the plain Amazon.in or Myntra product page (or a network tracking link, plus a
+ *   `platform` column: Amazon or Myntra). Leave `sizes` empty. Your IDs are added from src/data/affiliateConfig.js.
  * Photos must be images you own; paste their web addresses (https://…).
  */
 import { parseCsv } from './csv.js';
@@ -17,7 +19,8 @@ export function rowsToProducts(text, { existingIds = [] } = {}) {
   const rows = parseCsv(text), errors = [], out = [];
   if (rows.length < 2) return { products: [], errors: ['The file has no rows.'] };
   const head = rows[0].map(h => h.toLowerCase());
-  for (const need of ['id', 'name', 'category', 'price', 'image', 'sizes', 'tags']) if (!head.includes(need)) errors.push(`Missing column "${need}".`);
+  for (const need of ['id', 'name', 'category', 'price', 'image', 'tags']) if (!head.includes(need)) errors.push(`Missing column "${need}".`);
+  if (!head.includes('sizes') && !head.includes('link')) errors.push('Missing column "sizes" (items you ship) or "link" (affiliate items).');
   if (errors.length) return { products: [], errors };
   const seen = new Set(existingIds);
   rows.slice(1).forEach((r, i) => {
@@ -33,6 +36,19 @@ export function rowsToProducts(text, { existingIds = [] } = {}) {
     if (g('mrp') && (!/^\d{1,6}$/.test(g('mrp')) || Number(g('mrp')) <= Number(g('price')))) return bad('mrp must be a whole number above the price.');
     if (!url(g('image'))) return bad('image must be a full https:// web address.');
     const images = list(g('images')); if (images.some(x => !url(x))) return bad('every address in images must start with https://.');
+    if (g('link')) {
+      const link = g('link');
+      if (!url(link)) return bad('link must start with https://.');
+      const host = new URL(link).hostname;
+      const platform = /(^|\.)amazon\.in$/.test(host) ? 'Amazon' : /(^|\.)myntra\.com$/.test(host) ? 'Myntra' : g('platform');
+      if (!['Amazon', 'Myntra'].includes(platform)) return bad('platform must be Amazon or Myntra when the link is a network tracking link.');
+      if (platform === 'Amazon' && !/(^|\.)amazon\.in$/.test(host)) return bad('use the full amazon.in address, not a short link: Amazon does not allow links that hide where they go.');
+      if (!list(g('tags')).length) return bad('give at least one tag (for example: streetwear|casual|black).');
+      if (!g('brand')) return bad('give the brand.');
+      out.push({ id, name: g('name'), brand: g('brand'), category: g('category'), image: g('image'), ...(images.length ? { images } : {}), addedAt: new Date().toISOString().slice(0, 10),
+        price: Number(g('price')), affiliateUrl: link, platform, tags: list(g('tags')), explanation: g('explanation') || `${g('name')} from ${g('brand')}.` });
+      return undefined;
+    }
     const sizes = {};
     for (const part of list(g('sizes'))) {
       const m = /^([A-Za-z0-9.]{1,6}):(\d{1,5})$/.exec(part);

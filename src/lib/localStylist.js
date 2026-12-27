@@ -9,7 +9,8 @@
 
 import { catalog } from '../data/catalog.js';
 import { composeLooks } from './outfitRules.js';
-import { STORE } from '../data/storeConfig.js';
+import { STORE, SELLS_OWN } from '../data/storeConfig.js';
+import { allPriced } from './affiliate.js';
 
 const OCCASIONS = {
   work:      /\b(work|office|interview|meeting|formal|professional)\b/,
@@ -114,6 +115,9 @@ export function localReply(text, ctx = {}) {
   }
 
   // Store questions: answered from storeConfig, never invented.
+  if (!SELLS_OWN && /\b(ship(ping)?|deliver(y|ed)?|how long|return|refund|exchange|cancel|pay|payment|upi|cod|cash on delivery|card|track|where is my order|order status)\b/.test(t) && !/\b(outfit|wear)\b/.test(t)) {
+    return { reply: 'You buy on Amazon or Myntra, so payment, delivery, tracking and returns are handled by that store. Open your orders in its app for help.', products: [], shopLink: '/faq' };
+  }
   if (/\b(ship(ping)?|deliver(y|ed)?|how long)\b/.test(t) && !/\b(outfit|wear)\b/.test(t)) {
     return { reply: `Items marked "Ships from us" arrive in ${STORE.deliveryEstimate}. Shipping is free over ₹${STORE.freeShippingOver}, otherwise ₹${STORE.shippingFee}. Partner items (Amazon, Myntra) follow their store's delivery.`, products: [], shopLink: '/policies/shipping' };
   }
@@ -121,7 +125,7 @@ export function localReply(text, ctx = {}) {
     return { reply: `You can return unused items we ship within ${STORE.returnDays} days of delivery. Refunds go back to your original payment method. Partner items follow Amazon's or Myntra's policy.`, products: [], shopLink: '/policies/returns' };
   }
   if (/\b(pay|payment|upi|cod|cash on delivery|card)\b/.test(t)) {
-    return { reply: 'Items we ship are paid for securely online through Razorpay (UPI, cards, netbanking, wallets). We never see your card details. Cash on delivery is not available.', products: [] };
+    return { reply: 'Items we ship are paid for securely online through Razorpay (UPI, cards, netbanking, wallets). We never see your card details. ' + (STORE.cod?.enabled ? `Cash on delivery is offered on orders up to ₹${STORE.cod.maxOrder}, for a ₹${STORE.cod.fee} fee.` : 'Cash on delivery is not available.'), products: [] };
   }
   if (/\b(track|where is my order|order status)\b/.test(t)) {
     return { reply: 'Open the order link from your confirmation email, or use Track order in the footer. It shows the courier and tracking number once your order ships.', products: [], shopLink: '/track' };
@@ -139,7 +143,7 @@ export function localReply(text, ctx = {}) {
     if (!has('set')) { if (!has('top')) need.push('top'); if (!has('bottom')) need.push('bottom'); }
     if (!has('footwear')) need.push('footwear');
     const total = items.reduce((n, i) => n + i.price, 0);
-    const base = `You have ${items.length} item${items.length > 1 ? 's' : ''} in your bag (${fmt(total)}).`;
+    const base = `You have ${items.length} item${items.length > 1 ? 's' : ''} in your bag${allPriced(items) ? ` (${fmt(total)})` : ''}.`;
     if (!need.length) {
       return { reply: `${base} That's a complete outfit. A watch or cap would be the finishing touch.`, products: [], shopLink: '/bag' };
     }
@@ -194,7 +198,7 @@ export function localReply(text, ctx = {}) {
       return { reply: `I couldn't find ${category === 'footwear' ? 'shoes' : category} ${budget ? 'under ' + fmt(budget) : 'for that'} in our catalogue yet. Try a higher budget or another item.`, products: [] };
     }
     return {
-      reply: `Here ${pool.length === 1 ? 'is a pick' : 'are my picks'}${budget ? ' under ' + fmt(budget) : ''}${aesthetic ? ', matched to ' + aesthetic : ''}.`,
+      reply: `Here ${pool.length === 1 ? 'is a pick' : 'are my picks'}${budget ? (allPriced(pool) ? ' under ' : ' for a budget of about ') + fmt(budget) : ''}${aesthetic ? ', matched to ' + aesthetic : ''}.${allPriced(pool) ? '' : ' Check the live price on the store.'}`,
       products: pool.map(card),
       shopLink: shopLinkFor({ cat: category, max: budget, color, style: first(AESTHETICS, t) }),
     };
@@ -209,14 +213,14 @@ export function localReply(text, ctx = {}) {
     if (!fitting.length) {
       const cheapest = looks.map(l => l.reduce((n, i) => n + i.price, 0)).sort((a, b) => a - b)[0];
       return {
-        reply: `I can't build a complete outfit (top, bottom and shoes) under ${fmt(budget)} from our catalogue yet. The cheapest complete look I have is ${fmt(cheapest)}. You can also ask for one item at a time, like "shoes under ${fmt(Math.min(budget, 4000))}".`,
+        reply: `I can't build a complete outfit (top, bottom and shoes) under ${fmt(budget)} from our catalogue yet. ${looks.every(allPriced) ? `The cheapest complete look I have is ${fmt(cheapest)}. ` : ''}You can also ask for one item at a time, like "shoes under ${fmt(Math.min(budget, 4000))}".`,
         products: [],
       };
     }
     const look = (color ? fitting.find(l => l.some(i => i.tags.includes(color))) : null) || fitting[0];
     const total = look.reduce((n, i) => n + i.price, 0);
     return {
-      reply: `For ${prof.occasion === 'datenight' ? 'a date' : prof.occasion}, in a ${prof.aesthetic} style, try this look (${fmt(total)} in total): ${look.map(i => i.name).join(', ')}. Add a watch or cap if you want a finishing touch.`,
+      reply: `For ${prof.occasion === 'datenight' ? 'a date' : prof.occasion}, in a ${prof.aesthetic} style, try this look${allPriced(look) ? ` (${fmt(total)} in total)` : ''}: ${look.map(i => i.name).join(', ')}. Add a watch or cap if you want a finishing touch.${allPriced(look) ? '' : ' Check the live prices on the store.'}`,
       products: look.slice(0, 4).map(card),
       shopLink: shopLinkFor({ max: budget, color, style: first(AESTHETICS, t), occasion: first(OCCASIONS, t) }),
     };

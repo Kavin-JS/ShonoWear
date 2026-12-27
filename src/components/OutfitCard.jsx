@@ -2,11 +2,12 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { saveOutfit, unsaveOutfit, isOutfitSaved } from '../lib/savedOutfits.js';
 import { Analytics } from '../lib/analytics.js';
+import { showsPrice, allPriced } from '../lib/affiliate.js';
 
 export default function OutfitCard({ product, animationDelay = 0 }) {
   const [saved, setSaved]       = useState(() => isOutfitSaved(product.id));
   const [imgError, setImgError] = useState(false);
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(true);     // the buy links are the point, so they start open
   const navigate = useNavigate();
 
   function handleSave(e) {
@@ -19,12 +20,14 @@ export default function OutfitCard({ product, animationDelay = 0 }) {
     // Own-stock products have no outside link: they are bought on our own product page.
     if (!url) { navigate(`/product/${id}`); return; }
     Analytics.buyClicked(id, name, platform, price);
-    window.open(url, '_blank', 'noopener,noreferrer');
+    window.open(url, '_blank', 'noopener');
   }
 
   // Support both single-product (Phase 1) and multi-item outfit (Phase 3)
   const items = product.items || [product];
   const totalPrice = product.price; // already summed in backend for outfits
+  const priced = allPriced(items);
+  const multi = items.length > 1;
   const hasRating = product.rating != null;
 
   return (
@@ -140,7 +143,7 @@ export default function OutfitCard({ product, animationDelay = 0 }) {
               <div style={{ marginTop: '10px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
                 {items.map(item => (
                   <div key={item.id} style={{
-                    display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+                    display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px',
                     padding: '8px 12px', background: 'var(--bg3)',
                     borderRadius: '4px', fontSize: '12px',
                   }}>
@@ -151,19 +154,19 @@ export default function OutfitCard({ product, animationDelay = 0 }) {
                       <span style={{ color: 'var(--text)' }}>{item.name}</span>
                     </div>
                     <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                      <span style={{ color: 'var(--muted)', fontSize: '11px' }}>₹{item.price.toLocaleString('en-IN')}</span>
+                      <span style={{ color: 'var(--muted)', fontSize: '11px', whiteSpace: 'nowrap' }}>{showsPrice(item) ? `₹${item.price.toLocaleString('en-IN')}` : item.platform}</span>
                       <button
                         type="button"
                         onClick={() => handleBuy(item.affiliateUrl, item.id, item.platform, item.price, item.name)}
                         style={{
-                          background: 'var(--border2)', color: 'var(--text)',
-                          border: 'none', borderRadius: '2px', padding: '4px 10px',
+                          background: 'var(--red)', color: '#fff',
+                          border: 'none', borderRadius: '2px', padding: '9px 14px',
                           fontSize: '10px', fontWeight: 600, letterSpacing: '0.06em',
                           textTransform: 'uppercase', cursor: 'pointer',
                           transition: 'background 0.15s',
                         }}
-                        onMouseEnter={e => e.currentTarget.style.background = 'var(--red)'}
-                        onMouseLeave={e => e.currentTarget.style.background = 'var(--border2)'}
+                        onMouseEnter={e => e.currentTarget.style.background = 'var(--red-hover)'}
+                        onMouseLeave={e => e.currentTarget.style.background = 'var(--red)'}
                       >
                         {item.affiliateUrl ? 'Buy' : 'View'}
                       </button>
@@ -185,14 +188,14 @@ export default function OutfitCard({ product, animationDelay = 0 }) {
               fontFamily: "'Bebas Neue', sans-serif", fontSize: '26px',
               letterSpacing: '0.02em', color: 'var(--text)', lineHeight: 1,
             }}>
-              ₹{totalPrice.toLocaleString('en-IN')}
+              {priced ? `₹${totalPrice.toLocaleString('en-IN')}` : items.length > 1 ? `${items.length} pieces` : `On ${product.platform}`}
             </div>
             {items.length > 1 && (
-              <div style={{ fontSize: '10px', color: 'var(--muted2)', marginTop: '1px' }}>full outfit</div>
+              <div style={{ fontSize: '10px', color: 'var(--muted2)', marginTop: '1px' }}>{priced ? 'full outfit' : 'buy each piece above'}</div>
             )}
           </div>
 
-          <button
+          {!multi && <button
             onClick={() => handleBuy(product.affiliateUrl, (product.items?.[0] || product).id, product.platform, product.price, product.name)}
             style={{
               display: 'flex', alignItems: 'center', gap: '6px',
@@ -211,7 +214,7 @@ export default function OutfitCard({ product, animationDelay = 0 }) {
               <polyline points="15,3 21,3 21,9"/>
               <line x1="10" y1="14" x2="21" y2="3"/>
             </svg>
-          </button>
+          </button>}
         </div>
       </div>
     </div>
