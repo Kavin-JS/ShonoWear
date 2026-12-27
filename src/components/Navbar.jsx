@@ -3,12 +3,15 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useBag, bagCount } from '../lib/bag.js';
 import { useWishlist } from '../lib/wishlist.js';
 import { catalog } from '../data/catalog.js';
-import { STORE } from '../data/storeConfig.js';
+import { STORE, SELLS_OWN } from '../data/storeConfig.js';
+import { showsPrice } from '../lib/affiliate.js';
 import { parseFilters, filterProducts, CATEGORY_LABELS } from '../lib/shopFilters.js';
 import { inr } from '../lib/store.js';
 import { Heart, Bag, Search } from './Icons.jsx';
 import Logo from './Logo.jsx';
 import { LangToggle, useT } from '../i18n/index.jsx';
+
+const HAS_BUDGET = catalog.some(p => showsPrice(p) && p.price <= 1000);
 
 function SearchBox() {
   const t = useT();
@@ -63,7 +66,7 @@ function SearchBox() {
                 style={{ display: 'flex', alignItems: 'center', gap: 12, width: '100%', textAlign: 'left', padding: '8px 12px', border: 'none', cursor: 'pointer', color: 'var(--text)', background: i === active ? 'var(--bg2)' : 'transparent', fontFamily: 'inherit' }}>
                 <img src={p.image} alt="" width="36" height="46" loading="lazy" style={{ objectFit: 'cover', borderRadius: 4, background: 'var(--bg3)' }} />
                 <span style={{ flex: 1, minWidth: 0, fontSize: 13, lineHeight: 1.3 }}>{p.name}<br /><span style={{ color: 'var(--muted)', fontSize: 11 }}>{p.brand}</span></span>
-                <span style={{ fontSize: 13, fontWeight: 600 }}>{inr(p.price)}</span>
+                <span style={{ fontSize: 13, fontWeight: 600 }}>{showsPrice(p) ? inr(p.price) : p.platform}</span>
               </button>
             </li>
           ))}
@@ -101,7 +104,9 @@ export default function Navbar() {
     <>
       <a href="#main" className="skip-link" onClick={e => { const m = document.getElementById("main"); if (m) { e.preventDefault(); if (!m.hasAttribute("tabindex")) m.setAttribute("tabindex", "-1"); m.focus({ preventScroll: true }); m.scrollIntoView(); } }}>{t('Skip to content')}</a>
       <div style={{ background: 'var(--text)', color: 'var(--bg)', fontSize: 12, textAlign: 'center', padding: '7px 16px', letterSpacing: '0.02em' }}>
-        {t('Free shipping over {amount} on items we ship', { amount: inr(STORE.freeShippingOver) })}<span className="hdr-hide-mobile"> · {t('{days}-day returns', { days: STORE.returnDays })} · {t('Secure payments')}</span>
+        {SELLS_OWN
+          ? <>{t('Free shipping over {amount} on items we ship', { amount: inr(STORE.freeShippingOver) })}<span className="hdr-hide-mobile"> · {t('{days}-day returns', { days: STORE.returnDays })} · {t('Secure payments')}</span></>
+          : t('Free outfit stylist. Buy each piece on Amazon or Myntra.')}
       </div>
       <header style={{ position: 'sticky', top: 0, zIndex: 100, background: 'var(--bg)', borderBottom: '1px solid var(--border)' }}>
         <div className="container" style={{ display: 'flex', alignItems: 'center', gap: 16, height: 64, flexWrap: 'wrap' }}>
@@ -122,9 +127,9 @@ export default function Navbar() {
             <Link key={k} to={`/shop?cat=${k}`} style={{ flexShrink: 0, fontSize: 13, fontWeight: 500, padding: '12px 2px', whiteSpace: 'nowrap', color: 'var(--muted)', borderBottom: '2px solid transparent' }}>{t(label)}</Link>
           ))}
           <Link to="/collections" style={{ flexShrink: 0, fontSize: 13, fontWeight: 500, padding: '12px 2px', whiteSpace: 'nowrap', color: 'var(--muted)' }}>{t('Collections')}</Link>
-          <Link to="/shop?max=1000" style={{ flexShrink: 0, fontSize: 13, fontWeight: 600, padding: '12px 2px', color: 'var(--red-text)', whiteSpace: 'nowrap' }}>{t('Under ₹1,000')}</Link>
-          <Link to="/account" className="hdr-hide-mobile" style={{ marginLeft: 'auto', flexShrink: 0, fontSize: 13, padding: '12px 8px', color: 'var(--muted)' }}>{t('My account')}</Link>
-          <Link to="/track" className="hdr-hide-mobile" style={{ flexShrink: 0, fontSize: 13, padding: '12px 2px', color: 'var(--muted)' }}>{t('Track order')}</Link>
+          {HAS_BUDGET && <Link to="/shop?max=1000" style={{ flexShrink: 0, fontSize: 13, fontWeight: 600, padding: '12px 2px', color: 'var(--red-text)', whiteSpace: 'nowrap' }}>{t('Under ₹1,000')}</Link>}
+          {SELLS_OWN && <><Link to="/account" className="hdr-hide-mobile" style={{ marginLeft: 'auto', flexShrink: 0, fontSize: 13, padding: '12px 8px', color: 'var(--muted)' }}>{t('My account')}</Link>
+          <Link to="/track" className="hdr-hide-mobile" style={{ flexShrink: 0, fontSize: 13, padding: '12px 2px', color: 'var(--muted)' }}>{t('Track order')}</Link></>}
         </nav>
       </header>
       <style>{`

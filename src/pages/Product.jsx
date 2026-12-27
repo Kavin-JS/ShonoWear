@@ -26,6 +26,8 @@ import { Price, SaleBanner } from '../components/Price.jsx';
 import { preorderDate, prettyDate, unitPrice } from '../lib/offers.js';
 import { useT } from '../i18n/index.jsx';
 import { looksWith } from '../lib/looks.js';
+import { allPriced, isStylePhoto, AMAZON_STATEMENT } from '../lib/affiliate.js';
+import ShareButton from '../components/ShareButton.jsx';
 
 const index = byId(catalog);
 
@@ -171,12 +173,14 @@ export default function Product() {
                   ))}
                 </div>
                 <div style={{ display: 'grid', gap: '10px', marginTop: '8px', maxWidth: '360px' }}>
-                  <BagButton product={product} />
-                  <BuyLink product={product} style={{ justifyContent: 'center' }} />
+                  <BuyLink product={product} className="btn-primary" style={{ justifyContent: 'center' }} />
+                  <BagButton product={product} quiet style={{ justifyContent: 'center' }} />
+                  <ShareButton title={product.name} style={{ justifyContent: 'center' }} />
                 </div>
+                {isStylePhoto(product) && <p style={{ fontSize: '12px', color: 'var(--muted)', maxWidth: '420px' }}>Photo shows the style. See the exact item on {product.platform}.</p>}
                 <p style={{ fontSize: '11px', color: 'var(--muted2)', maxWidth: '420px' }}>
                   You'll buy on {product.platform}. Price and stock are theirs and may differ by the time you check out.
-                  This is an affiliate link: we may earn a commission at no extra cost to you.
+                  This is an affiliate link: we may earn a commission at no extra cost to you.{product.platform === 'Amazon' && AMAZON_STATEMENT && ` ${AMAZON_STATEMENT}`}
                 </p>
               </>
             )}
@@ -188,6 +192,13 @@ export default function Product() {
           <div className="buybar" style={{ alignItems: 'center', gap: 12 }}>
             <div style={{ lineHeight: 1.2 }}><strong style={{ fontSize: 18 }}>{inr(unitPrice(product))}</strong><div style={{ fontSize: 11, color: 'var(--muted)' }}>{size ? `Size ${size}` : 'Select a size'}</div></div>
             <button type="button" className="btn-primary" style={{ flex: 1 }} onClick={() => { if (!size) { setSizeError(true); window.scrollTo({ top: 200, behavior: 'smooth' }); } else add(false); }}>{pre ? 'Pre-order' : 'Add to bag'}</button>
+          </div>
+        )}
+
+        {!own && (
+          <div className="buybar" style={{ alignItems: 'center', gap: 12 }}>
+            <div style={{ lineHeight: 1.2, flex: 1, minWidth: 0 }}><Price product={product} size={16} /><div style={{ fontSize: 11, color: 'var(--muted)' }}>Affiliate link</div></div>
+            <BuyLink product={product} className="btn-primary" style={{ justifyContent: 'center' }} />
           </div>
         )}
 
@@ -216,7 +227,7 @@ export default function Product() {
                   </div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)', marginBottom: '10px' }}>{look.map(i => i.name).join(' · ')}</div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <strong style={{ fontSize: '16px' }}>{inr(totalOf(look))}</strong>
+                    {allPriced(look) ? <strong style={{ fontSize: '16px' }}>{inr(totalOf(look))}</strong> : <span style={{ fontSize: '13px', color: 'var(--muted)' }}>{look.length} pieces</span>}
                     <AddAll items={look} />
                   </div>
                 </div>

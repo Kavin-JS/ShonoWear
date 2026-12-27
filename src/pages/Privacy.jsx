@@ -1,4 +1,4 @@
-import { STORE } from '../data/storeConfig.js';
+import { STORE, CONTACT_EMAIL } from '../data/storeConfig.js';
 import { Link } from 'react-router-dom';
 
 function Section({ title, children }) {
@@ -32,7 +32,7 @@ export default function Privacy() {
             </em>
           </h1>
           <p style={{ color: 'var(--muted)', fontSize: '13px', marginTop: '12px' }}>
-            Last updated: 7 November 2026
+            Last updated: 27 December 2026
           </p>
         </div>
 
@@ -70,7 +70,7 @@ export default function Privacy() {
         </Section>
 
         <Section title="Affiliate links">
-          <p>Shonowear participates in the Amazon Associates Programme and may participate in other affiliate programmes.
+          <p>Shonowear may take part in affiliate programmes, including Amazon Associates and networks that work with Myntra.
           When you click a product link and make a purchase, we may earn a small commission at no additional cost to you.
           These commissions help us keep the service free.</p>
           <p style={{ marginTop: '8px' }}>Affiliate partners may set their own cookies when you click through. Their privacy
@@ -104,7 +104,7 @@ export default function Privacy() {
         </Section>
 
         <Section title="Contact">
-          Questions? Email us at <a href={`mailto:${STORE.supportEmail}`} style={{ color: 'var(--red-text)' }}>{STORE.supportEmail}</a>.
+          Questions? {CONTACT_EMAIL ? <>Email <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: 'var(--red-text)' }}>{CONTACT_EMAIL}</a>.</> : <>See the <Link to="/contact" style={{ color: 'var(--red-text)', textDecoration: 'underline' }}>contact page</Link>.</>}
         </Section>
       </div>
     </main>

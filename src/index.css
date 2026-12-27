@@ -245,7 +245,7 @@ html[lang='hi'] h1, html[lang='hi'] h2, html[lang='hi'] h3 { font-family: 'Noto 
 @keyframes pageIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.45); } 100% { transform: scale(1); } }
 @keyframes sheen { from { background-position: -200% 0; } to { background-position: 200% 0; } }
-.page { animation: pageIn .28s ease-out both; }
+.page { animation: pageIn .28s ease-out backwards; }   /* not `both`: a leftover transform would pin fixed bars to the page instead of the screen */
 .bump { animation: bump .35s ease-out; }
 [data-reveal='pending'] { opacity: 0; transform: translateY(22px); }
 [data-reveal='in'] { opacity: 1; transform: none; transition: opacity .6s ease var(--reveal-delay, 0s), transform .6s cubic-bezier(.2,.7,.2,1) var(--reveal-delay, 0s); }
@@ -259,4 +259,4 @@ html[lang='hi'] h1, html[lang='hi'] h2, html[lang='hi'] h3 { font-family: 'Noto 
 }
 
 /* ── ACCESSIBILITY ── links inside running text must not rely on colour alone */
-main p a:not(.btn):not(.card), main li a:not(.btn):not(.card), main dd a, main a[href^="mailto:"], main a[target="_blank"]:not(.btn):not(.card) { text-decoration: underline; text-underline-offset: 3px; }
+main p a:not(.btn):not(.card):not(.btn-primary):not(.btn-ghost), main li a:not(.btn):not(.card), main dd a, main a[href^="mailto:"], main a[target="_blank"]:not(.btn):not(.card):not(.btn-primary):not(.btn-ghost) { text-decoration: underline; text-underline-offset: 3px; }

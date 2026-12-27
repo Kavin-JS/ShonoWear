@@ -4,6 +4,7 @@ import { catalog } from '../data/catalog.js';
 import ProductCard from '../components/ProductCard.jsx';
 import FilterPanel from '../components/FilterPanel.jsx';
 import { Filter, Close } from '../components/Icons.jsx';
+import { AMAZON_STATEMENT } from '../lib/affiliate.js';
 import { useT } from '../i18n/index.jsx';
 import {
   parseFilters, filtersToParams, filterProducts, activeFilterCount, CATEGORY_LABELS, SORTS,
@@ -101,7 +102,7 @@ export default function Shop() {
         </div>
 
         <p style={{ fontSize: 11, color: 'var(--muted2)', maxWidth: 640, margin: '40px 0 0' }}>
-          Items marked “on Amazon” or “on Myntra” are sold by those stores: price and availability are theirs and can change. Those links are affiliate links, so we may earn a commission at no extra cost to you.
+          Items marked “on Amazon” or “on Myntra” are sold by those stores: price and availability are theirs and can change. Those links are affiliate links, so we may earn a commission at no extra cost to you. {AMAZON_STATEMENT}
           Not sure what to pick? <Link to="/upload" style={{ color: 'var(--red-text)' }}>{t('Get outfits matched to you')}</Link>.
         </p>
       </div>

@@ -6,6 +6,10 @@
 export const STORE = {
   name: 'Shonowear',
 
+  // false = affiliate links only: your own products, checkout, COD, gift cards, returns and delivery promises are all hidden.
+  // Set to true when you have your own stock to sell. Nothing has been deleted, it all comes back.
+  sellOwnStock: false,
+
   // Shown on the Contact / Policies pages and in order emails. Payment gateways require them.
   legalName:    'YOUR LEGAL BUSINESS NAME',
   gstin:        '',                              // leave empty if not GST-registered
@@ -52,5 +56,13 @@ export const STORE = {
   holdMinutes: 15,
 };
 
-export const hasPlaceholders = () =>
-  Object.values(STORE).some(v => typeof v === 'string' && /YOUR/.test(v));
+// Tests set VITE_SELL_OWN=1 so the whole shop stays covered while the live site is affiliate-only.
+const forced = (typeof process !== 'undefined' && process.env?.VITE_SELL_OWN) || import.meta.env?.VITE_SELL_OWN;
+export const SELLS_OWN = STORE.sellOwnStock || forced === '1';
+if (!SELLS_OWN) for (const k of ['cod', 'giftCards', 'referral', 'abandonedBag', 'returns', 'accounts', 'reviews']) STORE[k].enabled = false;
+
+const isPlaceholder = (v) => typeof v === 'string' && /YOUR/.test(v);
+export const hasPlaceholders = () => (SELLS_OWN ? Object.values(STORE).some(isPlaceholder) : isPlaceholder(STORE.supportEmail));
+/** What to print as the owner's name, and the contact email (empty until it is a real one). */
+export const OWNER_NAME = isPlaceholder(STORE.legalName) ? STORE.name : STORE.legalName;
+export const CONTACT_EMAIL = isPlaceholder(STORE.supportEmail) ? '' : STORE.supportEmail;

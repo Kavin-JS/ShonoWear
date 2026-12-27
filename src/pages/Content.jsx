@@ -5,7 +5,10 @@ import Mark3D from '../components/Mark3D.jsx';
 import { MiniMd } from '../lib/miniMd.jsx';
 import InstagramStrip from '../components/InstagramStrip.jsx';
 import NotFound from './NotFound.jsx';
-import { STORE } from '../data/storeConfig.js';
+import { STORE, CONTACT_EMAIL } from '../data/storeConfig.js';
+import { catalog } from '../data/catalog.js';
+import ProductCard from '../components/ProductCard.jsx';
+import ShareButton from '../components/ShareButton.jsx';
 
 const shell = (title, children, extra = null) => (
   <main id="main" className="page" style={{ paddingTop: 100 }}>
@@ -19,7 +22,7 @@ const shell = (title, children, extra = null) => (
 );
 
 export function About() {
-  return shell(PAGES.about.title, <><Mark3D height={220} /><MiniMd source={PAGES.about.body} /><p style={{ marginTop: 18 }}>Email <a href={`mailto:${STORE.supportEmail}`} style={{ textDecoration: 'underline' }}>{STORE.supportEmail}</a>, or see <Link to="/faq" style={{ textDecoration: 'underline' }}>Help and FAQ</Link>.</p></>, <InstagramStrip />);
+  return shell(PAGES.about.title, <><Mark3D height={220} /><MiniMd source={PAGES.about.body} /><p style={{ marginTop: 18 }}>{CONTACT_EMAIL && <>Email <a href={`mailto:${CONTACT_EMAIL}`} style={{ textDecoration: 'underline' }}>{CONTACT_EMAIL}</a>. </>}See <Link to="/faq" style={{ textDecoration: 'underline' }}>Help and FAQ</Link>.</p></>, <InstagramStrip />);
 }
 export function Care() { return shell(PAGES.care.title, <MiniMd source={PAGES.care.body} />); }
 export function Faq() {
@@ -56,6 +59,7 @@ export function BlogIndex() {
 export function BlogPost({ slug }) {
   const p = postBySlug(slug);
   if (!p) return <NotFound />;
+  const picks = (p.picks || []).map(id => catalog.find(x => x.id === id)).filter(Boolean);
   return (
     <main id="main" className="page" style={{ paddingTop: 100 }}>
       <article className="container" style={{ maxWidth: 720 }}>
@@ -64,7 +68,14 @@ export function BlogPost({ slug }) {
         <div style={{ fontSize: 13, color: 'var(--muted2)', marginBottom: 18 }}>{fmt(p.date)} · {STORE.name}</div>
         <img src={p.image} alt="" style={{ width: '100%', borderRadius: 14, marginBottom: 20, aspectRatio: '16 / 9', objectFit: 'cover' }} />
         <MiniMd source={p.body} />
-        <p style={{ marginTop: 26 }}><Link to="/shop" className="btn-primary">Shop the collection</Link></p>
+        {picks.length > 0 && (
+          <section aria-label="Shop this guide" style={{ marginTop: 30 }}>
+            <h2 className="section-title" style={{ fontFamily: 'var(--font-body)', marginBottom: 6 }}>Shop this guide</h2>
+            <p style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 14 }}>Affiliate links: we may earn a commission at no extra cost to you.</p>
+            <div className="product-grid">{picks.map(x => <ProductCard key={x.id} product={x} />)}</div>
+          </section>
+        )}
+        <p style={{ marginTop: 26, display: 'flex', gap: 10, flexWrap: 'wrap' }}><Link to="/shop" className="btn-primary">Browse the shop</Link><ShareButton title={p.title} /></p>
       </article>
     </main>
   );

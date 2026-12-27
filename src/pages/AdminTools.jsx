@@ -34,9 +34,9 @@ function Traffic({ t, orders }) {
       </svg>
       <div><strong>Shopping funnel</strong>
         {t.steps.map(([label, n], i) => <div key={label}>{label}: {n}{i > 0 && top > 0 ? ` (${Math.round((n / top) * 100)}% of product views)` : ''}</div>)}
-        <div>Orders placed: {orders}{t.totals.checkout_start > 0 ? ` (${Math.round((orders / t.totals.checkout_start) * 100)}% of checkouts started)` : ''}</div>
+        {t.sellsOwn !== false && <div>Orders placed: {orders}{t.totals.checkout_start > 0 ? ` (${Math.round((orders / t.totals.checkout_start) * 100)}% of checkouts started)` : ''}</div>}
       </div>
-      {t.products.length > 0 && <div><strong>Most viewed</strong>{t.products.map(p => <div key={p.id}>{p.name}: {p.views} views · {p.adds} added to bag</div>)}</div>}
+      {t.products.length > 0 && <div><strong>{t.sellsOwn === false ? 'Most clicked' : 'Most viewed'}</strong>{t.products.map(p => <div key={p.id}>{p.name}: {p.views} views · {p.adds} added to bag · {p.buys} buy clicks</div>)}</div>}
     </div>
   );
 }

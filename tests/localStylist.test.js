@@ -23,7 +23,9 @@ describe('localReply', () => {
   });
   it('outfit total stays within the stated budget', () => {
     const r = localReply('streetwear outfit under 8000');
-    if (r.products.length) expect(r.reply).toMatch(/₹/);
+    // Amazon prices may not be shown, so a look with Amazon items sends people to the store for the price instead of a total
+    if (r.products.length) expect(r.reply).toMatch(r.products.some(p => p.platform === 'Amazon') ? /live prices on the store/ : /₹/);
+    expect(r.products.reduce((n, p) => n + p.price, 0)).toBeLessThanOrEqual(8000);
   });
   it('uses skin tone from the profile', () => {
     expect(localReply('colours for my skin', { profile: { skinTone: 'deep' } }).reply).toMatch(/Deep skin/);
@@ -44,7 +46,7 @@ describe('store questions', () => {
     const { localReply } = await import('../src/lib/localStylist.js');
     expect(localReply('how long does delivery take').reply).toMatch(/business days/);
     expect(localReply('what is your return policy').reply).toMatch(/return/i);
-    expect(localReply('do you have cod').reply).toMatch(/not available/);
+    expect(localReply('do you have cod').reply).toMatch(/Cash on delivery is offered on orders up to ₹5000/);   // it used to say COD was unavailable while checkout offered it
     expect(localReply('where is my order').shopLink).toBe('/track');
     expect(localReply('what should i wear to a wedding').reply).not.toMatch(/Razorpay/);
   });

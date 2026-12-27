@@ -3,6 +3,7 @@ import { useLocation, useNavigate, Link } from 'react-router-dom';
 import { useBag, addToBag, removeFromBag, getBagIds } from '../lib/bag.js';
 import { localReply, SUGGESTIONS as LOCAL_SUGGESTIONS } from '../lib/localStylist.js';
 import { loadLastProfile, loadLastResults, loadSessionProfile } from '../lib/session.js';
+import { showsPrice } from '../lib/affiliate.js';
 import { Analytics } from '../lib/analytics.js';
 
 /*
@@ -73,7 +74,7 @@ function ProductCard({ product, onNavigate }) {
   function shop() {
     Analytics.chatProductClicked(product.id, product.name, product.platform, product.price);
     if (own) { navigate(`/product/${product.id}`); onNavigate?.(); return; }
-    window.open(product.affiliateUrl, '_blank', 'noopener,noreferrer');
+    window.open(product.affiliateUrl, '_blank', 'noopener');
   }
 
   return (
@@ -100,7 +101,7 @@ function ProductCard({ product, onNavigate }) {
           {product.name}
         </Link>
         <div style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: '17px', letterSpacing: '0.02em', lineHeight: 1.1 }}>
-          ₹{Number(product.price).toLocaleString('en-IN')}
+          {showsPrice(product) ? `₹${Number(product.price).toLocaleString('en-IN')}` : `On ${product.platform}`}
         </div>
       </div>
       {!own && <button

@@ -8,7 +8,8 @@ import RecentlyViewed from '../components/RecentlyViewed.jsx';
 import { Chevron, Truck, Shield, Return, Rupee } from '../components/Icons.jsx';
 import { catalog } from '../data/catalog.js';
 import { collections } from '../data/collections.js';
-import { STORE } from '../data/storeConfig.js';
+import { STORE, SELLS_OWN } from '../data/storeConfig.js';
+import { showsPrice } from '../lib/affiliate.js';
 import { CATEGORY_LABELS } from '../lib/shopFilters.js';
 import { inr } from '../lib/store.js';
 import { saleFor } from '../lib/offers.js';
@@ -111,11 +112,12 @@ function EmailCapture() {
 
 
 const pickImg = (fn) => (catalog.find(fn) || catalog[0]).image;
+const UNDER = catalog.filter(p => showsPrice(p) && p.price <= 1000);
 const SLIDES = [
   { id: 'stylist', kicker: 'AI Stylist · free', title: ['Your body.', 'Your vibe.', 'Your outfit.'], text: 'Tell us your build, skin tone and budget. Get complete head-to-toe looks from real products.', cta: 'Get my outfits', to: '/upload', img: pickImg(p => p.tags.includes('streetwear')), bg: 'linear-gradient(120deg,#0b0b14 0%,#1a1030 60%,#3a0d1f 100%)', hero3d: true },
   { id: 'under', kicker: 'Budget picks', title: ['Looks under', '₹1,000.'], text: 'Tees, caps and more that don\'t cost the earth.', cta: 'Shop under ₹1,000', to: '/shop?max=1000', img: pickImg(p => p.price <= 1000 && p.category === 'top'), bg: 'linear-gradient(120deg,#e8153a 0%,#b50f2c 100%)' },
   { id: 'street', kicker: 'Streetwear', title: ['Street', 'essentials.'], text: 'Oversized fits, cargos and sneakers that go together.', cta: 'Shop streetwear', to: '/shop?style=streetwear', img: pickImg(p => p.category === 'footwear'), bg: 'linear-gradient(120deg,#10213f 0%,#0b0b14 100%)' },
-];
+].filter(s => s.id !== 'under' || UNDER.length);
 
 function Banner() {
   const track = useRef(null);
@@ -172,11 +174,14 @@ const OCCASIONS = [
   ['festival', 'Festival & bold', p => p.tags.includes('festival') || p.tags.includes('bold')],
 ];
 
-const TRUST = [
+const TRUST = SELLS_OWN ? [
   [<Truck key="t" />, 'Free shipping', `On items we ship over ${inr(STORE.freeShippingOver)}`],
   [<Return key="r" />, `${STORE.returnDays}-day returns`, 'On items we ship'],
   [<Shield key="s" />, 'Secure payments', 'UPI, cards, netbanking via Razorpay'],
   [<Rupee key="u" />, 'Prices in ₹', 'Made for shoppers in India'],
+] : [
+  [<Shield key="s" />, 'Buy where you already shop', 'Checkout, delivery and returns are handled by Amazon or Myntra'],
+  [<Rupee key="u" />, 'Free to use', 'We may earn a commission from the store, at no extra cost to you'],
 ];
 
 export default function Home() {
@@ -185,7 +190,7 @@ export default function Home() {
   const featured = catalog.slice(0, 10);
   const onSale = catalog.filter(p => saleFor(p));
   const sale = onSale.length ? saleFor(onSale[0]) : null;
-  const under = [...catalog].filter(p => p.price <= 1000).sort((a, b) => a.price - b.price).slice(0, 10);
+  const under = [...UNDER].sort((a, b) => a.price - b.price).slice(0, 10);
   const own = catalog.filter(p => p.fulfilment === 'own');
   const cats = Object.entries(CATEGORY_LABELS).map(([k, label]) => [k, label, (catalog.find(p => p.category === k) || {}).image]);
 

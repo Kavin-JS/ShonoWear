@@ -18,6 +18,7 @@
  * so and return the lowest-priced complete looks instead of pretending.
  */
 
+import { allPriced } from './affiliate.js';
 import { catalog as defaultCatalog } from '../data/catalog.js';
 
 export const BUDGET_CEILING = { low: 1500, mid: 5000, high: Infinity };
@@ -289,7 +290,8 @@ export function budgetWarning(profile, { overBudget, minPrice, short, outfits })
     return `Only ${n} complete outfit${n === 1 ? '' : 's'} in our catalogue fit ${BUDGET_LABEL[profile.budget]} right now. We'd rather show fewer than stretch your budget.`;
   }
   if (!overBudget) return null;
-  const from = minPrice ? ` (from ₹${minPrice.toLocaleString('en-IN')})` : '';
+  const visible = outfits.every(o => allPriced(o.items || [o]));       // never print a figure built on Amazon prices
+  const from = minPrice && visible ? ` (from ₹${minPrice.toLocaleString('en-IN')})` : '';
   return `We don't have a complete outfit ${BUDGET_LABEL[profile.budget]} yet. Showing our lowest-priced complete looks${from} instead.`;
 }
 

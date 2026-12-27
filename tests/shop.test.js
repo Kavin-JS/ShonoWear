@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { catalog } from '../src/data/catalog.js';
+import { showsPrice } from '../src/lib/affiliate.js';
 import { parseFilters, filterProducts, filtersToParams, activeFilterCount } from '../src/lib/shopFilters.js';
 import { looksContaining, validateItems } from '../src/lib/outfitRules.js';
 import { localReply } from '../src/lib/localStylist.js';
@@ -21,9 +22,9 @@ describe('shop filters', () => {
     expect(r.every(p => p.category === 'footwear' || /sneaker/i.test(p.name))).toBe(true);
   });
   it('sorts by price', () => {
-    const asc = filterProducts(catalog, f('sort=price-asc')).map(p => p.price);
+    const asc = filterProducts(catalog, f('sort=price-asc')).filter(showsPrice).map(p => p.price);
     expect(asc).toEqual([...asc].sort((a, b) => a - b));
-    const desc = filterProducts(catalog, f('sort=price-desc')).map(p => p.price);
+    const desc = filterProducts(catalog, f('sort=price-desc')).filter(showsPrice).map(p => p.price);
     expect(desc).toEqual([...desc].sort((a, b) => b - a));
   });
   it('ignores junk in the URL instead of trusting it', () => {

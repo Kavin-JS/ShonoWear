@@ -1,4 +1,6 @@
 import { importedProducts } from './catalogImported.js';
+import { SELLS_OWN } from './storeConfig.js';
+import { earningUrl } from '../lib/affiliate.js';
 /*
   SHONOWEAR PRODUCT CATALOG — Phase 3
   ─────────────────────────────────────────────────────────────
@@ -10,7 +12,7 @@ import { importedProducts } from './catalogImported.js';
 
   HOW TO ADD MORE PRODUCTS:
   Copy any object, give it a unique id, set the right category,
-  add a color tag, and add your real affiliate URL.
+  add a color tag, and paste the plain product page address as affiliateUrl (your IDs are added for you).
 
   TWO KINDS OF PRODUCT
   1. Affiliate (default): has affiliateUrl + platform ('Amazon' | 'Myntra'). The customer buys on that store.
@@ -29,11 +31,12 @@ import { importedProducts } from './catalogImported.js';
   Products with  sample: true  are for testing checkout only and BLOCK the launch check. Delete them before going live.
 
   HOW TO GET AFFILIATE LINKS:
-  Amazon:  affiliate-program.amazon.in → Get link → copy ?tag=YOUR-TAG-21
-  Myntra:  admitad.com or vcommission.com → find Myntra advertiser → generate tracking link
+  Paste the normal product page address. Your Amazon tag and Myntra network link are added from src/data/affiliateConfig.js.
+  A ready-made network tracking link also works and is left alone.
+  Amazon prices are never shown (Amazon's rules); `price` is still needed, as a rough figure for matching budgets.
 */
 
-export const catalog = [
+const products = [
 
   /* ── STREETWEAR TOPS ── */
   {
@@ -43,7 +46,7 @@ export const catalog = [
     category: 'top',
     image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=400&h=500&fit=crop',
     price: 849,
-    affiliateUrl: 'https://www.amazon.in/s?k=oversized+graphic+tee+men&tag=shonowear-21',
+    affiliateUrl: 'https://www.amazon.in/s?k=oversized+graphic+tee+men',
     platform: 'Amazon',
     tags: ['streetwear', 'casual', 'festival', 'low', 'mid', 'black', 'oversized'],
     explanation: 'The dropped shoulder creates width at the top, balancing your frame naturally.',
@@ -67,7 +70,7 @@ export const catalog = [
     category: 'top',
     image: 'https://images.unsplash.com/photo-1622445275576-721325763afe?w=400&h=500&fit=crop',
     price: 999,
-    affiliateUrl: 'https://www.amazon.in/s?k=acid+wash+oversized+tee+men&tag=shonowear-21',
+    affiliateUrl: 'https://www.amazon.in/s?k=acid+wash+oversized+tee+men',
     platform: 'Amazon',
     tags: ['streetwear', 'bold', 'casual', 'festival', 'low', 'grey', 'oversized'],
     explanation: 'Acid-wash texture adds visual complexity without any extra effort.',
@@ -81,7 +84,7 @@ export const catalog = [
     category: 'bottom',
     image: 'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=400&h=500&fit=crop',
     price: 1299,
-    affiliateUrl: 'https://www.amazon.in/s?k=cargo+jogger+pants+men&tag=shonowear-21',
+    affiliateUrl: 'https://www.amazon.in/s?k=cargo+jogger+pants+men',
     platform: 'Amazon',
     tags: ['streetwear', 'casual', 'festival', 'low', 'mid', 'olive', 'tapered'],
     explanation: 'Cargo joggers add visual weight at the bottom for a grounded streetwear look.',
@@ -93,7 +96,7 @@ export const catalog = [
     category: 'bottom',
     image: 'https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=400&h=500&fit=crop',
     price: 1999,
-    affiliateUrl: 'https://www.amazon.in/s?k=adidas+colourblock+track+pants&tag=shonowear-21',
+    affiliateUrl: 'https://www.amazon.in/s?k=adidas+colourblock+track+pants',
     platform: 'Amazon',
     tags: ['streetwear', 'bold', 'casual', 'festival', 'mid', 'black', 'tapered'],
     explanation: 'Colourblock panels break the silhouette in all the right places.',
@@ -107,7 +110,7 @@ export const catalog = [
     category: 'footwear',
     image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=500&fit=crop',
     price: 3499,
-    affiliateUrl: 'https://www.amazon.in/s?k=converse+high+top+sneakers&tag=shonowear-21',
+    affiliateUrl: 'https://www.amazon.in/s?k=converse+high+top+sneakers',
     platform: 'Amazon',
     tags: ['streetwear', 'casual', 'festival', 'mid', 'white', 'high-top'],
     explanation: 'High-tops add height and a clean finishing line to any streetwear outfit.',
@@ -133,7 +136,7 @@ export const catalog = [
     category: 'top',
     image: 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400&h=500&fit=crop',
     price: 1499,
-    affiliateUrl: 'https://www.amazon.in/s?k=white+oxford+shirt+men&tag=shonowear-21',
+    affiliateUrl: 'https://www.amazon.in/s?k=white+oxford+shirt+men',
     platform: 'Amazon',
     tags: ['minimal', 'classic', 'work', 'mid', 'low', 'white', 'slim'],
     explanation: 'A white Oxford shirt is the cleanest canvas in menswear.',
@@ -145,7 +148,7 @@ export const catalog = [
     category: 'top',
     image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=500&fit=crop',
     price: 799,
-    affiliateUrl: 'https://www.amazon.in/s?k=slim+crew+neck+cotton+tee+men&tag=shonowear-21',
+    affiliateUrl: 'https://www.amazon.in/s?k=slim+crew+neck+cotton+tee+men',
     platform: 'Amazon',
     tags: ['minimal', 'casual', 'low', 'mid', 'white', 'slim'],
     explanation: 'The slim cut traces the body without clinging — effortlessly clean.',
@@ -157,7 +160,7 @@ export const catalog = [
     category: 'top',
     image: 'https://images.unsplash.com/photo-1607345366928-199ea26cfe3e?w=400&h=500&fit=crop',
     price: 1199,
-    affiliateUrl: 'https://www.amazon.in/s?k=linen+half+sleeve+shirt+men&tag=shonowear-21',
+    affiliateUrl: 'https://www.amazon.in/s?k=linen+half+sleeve+shirt+men',
     platform: 'Amazon',
     tags: ['minimal', 'classic', 'casual', 'datenight', 'low', 'mid', 'beige', 'regular'],
     explanation: 'Linen breathes well and drapes with natural ease — zero maintenance, full look.',
@@ -221,7 +224,7 @@ export const catalog = [
     category: 'bottom',
     image: 'https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&h=500&fit=crop',
     price: 2499,
-    affiliateUrl: 'https://www.amazon.in/s?k=levi+s+raw+denim+straight+jeans&tag=shonowear-21',
+    affiliateUrl: 'https://www.amazon.in/s?k=levi+s+raw+denim+straight+jeans',
     platform: 'Amazon',
     tags: ['classic', 'casual', 'datenight', 'mid', 'indigo', 'straight'],
     explanation: 'Raw denim straight-legs are the gold standard of classic casual.',
@@ -233,7 +236,7 @@ export const catalog = [
     category: 'bottom',
     image: 'https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=400&h=500&fit=crop',
     price: 1799,
-    affiliateUrl: 'https://www.amazon.in/s?k=colourblock+wide+leg+trousers+men&tag=shonowear-21',
+    affiliateUrl: 'https://www.amazon.in/s?k=colourblock+wide+leg+trousers+men',
     platform: 'Amazon',
     tags: ['bold', 'casual', 'festival', 'mid', 'low', 'multicolour', 'wide'],
     explanation: 'Wide-leg colourblock trousers create a strong horizontal at the waist.',
@@ -247,7 +250,7 @@ export const catalog = [
     category: 'footwear',
     image: 'https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=400&h=500&fit=crop',
     price: 2799,
-    affiliateUrl: 'https://www.amazon.in/s?k=leather+derby+shoes+men+formal&tag=shonowear-21',
+    affiliateUrl: 'https://www.amazon.in/s?k=leather+derby+shoes+men+formal',
     platform: 'Amazon',
     tags: ['minimal', 'classic', 'work', 'datenight', 'mid', 'brown', 'slim'],
     explanation: 'Clean leather Derbies ground the minimal aesthetic perfectly.',
@@ -259,7 +262,7 @@ export const catalog = [
     category: 'footwear',
     image: 'https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=400&h=500&fit=crop',
     price: 4999,
-    affiliateUrl: 'https://www.amazon.in/s?k=leather+chelsea+boots+men&tag=shonowear-21',
+    affiliateUrl: 'https://www.amazon.in/s?k=leather+chelsea+boots+men',
     platform: 'Amazon',
     tags: ['classic', 'casual', 'datenight', 'work', 'high', 'black', 'slim'],
     explanation: 'Chelsea boots elevate any outfit from the ground up.',
@@ -271,7 +274,7 @@ export const catalog = [
     category: 'footwear',
     image: 'https://images.unsplash.com/photo-1585232350009-56db37c52fe6?w=400&h=500&fit=crop',
     price: 3999,
-    affiliateUrl: 'https://www.amazon.in/s?k=adidas+white+leather+sneakers+men&tag=shonowear-21',
+    affiliateUrl: 'https://www.amazon.in/s?k=adidas+white+leather+sneakers+men',
     platform: 'Amazon',
     tags: ['minimal', 'classic', 'casual', 'mid', 'high', 'white', 'slim'],
     explanation: 'White leather sneakers are the cleanest finishing piece for any minimal look.',
@@ -285,7 +288,7 @@ export const catalog = [
     category: 'top',
     image: 'https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=400&h=500&fit=crop',
     price: 2799,
-    affiliateUrl: 'https://www.amazon.in/s?k=crew+neck+merino+sweater+men&tag=shonowear-21',
+    affiliateUrl: 'https://www.amazon.in/s?k=crew+neck+merino+sweater+men',
     platform: 'Amazon',
     tags: ['classic', 'casual', 'work', 'datenight', 'mid', 'high', 'navy', 'slim'],
     explanation: 'A merino crew-neck is the most versatile piece in a classic wardrobe.',
@@ -299,7 +302,7 @@ export const catalog = [
     category: 'set',
     image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&h=500&fit=crop',
     price: 2199,
-    affiliateUrl: 'https://www.amazon.in/s?k=coord+set+men+printed&tag=shonowear-21',
+    affiliateUrl: 'https://www.amazon.in/s?k=coord+set+men+printed',
     platform: 'Amazon',
     tags: ['bold', 'casual', 'festival', 'datenight', 'mid', 'multicolour', 'regular'],
     explanation: 'Matching coord sets create a cohesive, intentional silhouette effortlessly.',
@@ -313,7 +316,7 @@ export const catalog = [
     category: 'accessory',
     image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&h=500&fit=crop',
     price: 899,
-    affiliateUrl: 'https://www.amazon.in/s?k=men+chain+necklace+cuff+set&tag=shonowear-21',
+    affiliateUrl: 'https://www.amazon.in/s?k=men+chain+necklace+cuff+set',
     platform: 'Amazon',
     tags: ['bold', 'streetwear', 'festival', 'casual', 'low', 'silver', 'statement'],
     explanation: 'Layered chains draw the eye upward and add dimension to any outfit.',
@@ -404,3 +407,8 @@ export const catalog = [
   },
   ...importedProducts,
 ];
+
+/** What the site and the server use: affiliate links carry your IDs, and own-stock items appear only when STORE.sellOwnStock is on. */
+export const catalog = products
+  .filter(p => SELLS_OWN || p.fulfilment !== 'own')
+  .map(p => (p.affiliateUrl ? { ...p, affiliateUrl: earningUrl(p) } : p));

@@ -2,6 +2,8 @@
   SHONOWEAR — shop filtering (pure functions, used by the Shop page, tests and the assistant)
 */
 
+import { showsPrice } from './affiliate.js';
+
 export const CATEGORY_LABELS = {
   top: 'Tops', bottom: 'Bottoms', footwear: 'Footwear',
   outerwear: 'Outerwear', set: 'Sets', accessory: 'Accessories',
@@ -54,7 +56,7 @@ export function filterProducts(catalog, f) {
   const tokens = f.q.toLowerCase().split(/\s+/).filter(Boolean);
   let list = catalog.filter(p => {
     if (f.cat && p.category !== f.cat) return false;
-    if (f.max && p.price > f.max) return false;
+    if (f.max && !(showsPrice(p) && p.price <= f.max)) return false;      // we cannot promise a price we may not show
     if (f.platform && p.platform !== f.platform) return false;
     if (f.style && !p.tags.includes(f.style)) return false;
     if (f.occasion && !p.tags.includes(f.occasion)) return false;
@@ -73,8 +75,8 @@ export function filterProducts(catalog, f) {
     const t = (p) => (p.addedAt ? Date.parse(p.addedAt) || 0 : 0);
     list = list.map((p, i) => [p, i]).sort((a, b) => t(b[0]) - t(a[0]) || a[1] - b[1]).map(x => x[0]);
   }
-  if (f.sort === 'price-asc')  list = [...list].sort((a, b) => a.price - b.price);
-  if (f.sort === 'price-desc') list = [...list].sort((a, b) => b.price - a.price);
+  if (f.sort === 'price-asc')  list = [...list].sort((a, b) => showsPrice(b) - showsPrice(a) || a.price - b.price);
+  if (f.sort === 'price-desc') list = [...list].sort((a, b) => showsPrice(b) - showsPrice(a) || b.price - a.price);
   return list;
 }
 

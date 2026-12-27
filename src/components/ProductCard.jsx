@@ -13,11 +13,11 @@ import Img from './Img.jsx';
 
 export { inr };
 
-/** Affiliate link: marked sponsored for search engines and tracked. */
+/** Affiliate link: marked sponsored for search engines and tracked. No `noreferrer`: Amazon must be able to see which site sent the shopper. */
 export function BuyLink({ product, children, className = 'btn-ghost', style }) {
   if (!product.affiliateUrl) return null;
   return (
-    <a href={product.affiliateUrl} target="_blank" rel="sponsored noopener noreferrer" className={className} style={style}
+    <a href={product.affiliateUrl} target="_blank" rel="sponsored noopener" className={className} style={style}
       onClick={() => Analytics.buyClicked(product.id, product.name, product.platform, product.price)}>
       {children || `Buy on ${product.platform}`}
     </a>
@@ -25,19 +25,19 @@ export function BuyLink({ product, children, className = 'btn-ghost', style }) {
 }
 
 /** Add-to-bag for AFFILIATE products. Own-stock products need a size, so they go through the product page. */
-export function BagButton({ product, style }) {
+export function BagButton({ product, style, quiet = false }) {
   const bag = useBag();
   if (isOwn(product)) {
     return <Link to={`/product/${product.id}`} className="btn-primary" style={style}>Choose size</Link>;
   }
   const inBag = bag.some(l => l.id === product.id);
   return (
-    <button type="button" aria-pressed={inBag} className={inBag ? 'btn-ghost' : 'btn-primary'} style={style}
+    <button type="button" aria-pressed={inBag} className={inBag || quiet ? 'btn-ghost' : 'btn-primary'} style={style}
       onClick={() => {
         if (inBag) removeFromBag(product.id);
         else { addToBag(product.id); Analytics.addedToBag(product.id, product.name); showToast('Added to bag', { href: '/bag', label: 'View bag' }); }
       }}>
-      {inBag ? '✓ In bag' : 'Add to bag'}
+      {inBag ? 'In bag' : quiet ? 'Save to bag' : 'Add to bag'}
     </button>
   );
 }
@@ -91,7 +91,8 @@ export default function ProductCard({ product, delay = 0, width }) {
         <div style={{ marginTop: '2px' }}><Price product={product} /></div>
         {preorderDate(product) && <div style={{ fontSize: 11, color: 'var(--muted)' }}>Pre-order · ships by {prettyDate(preorderDate(product))}</div>}
         <div style={{ display: 'grid', gap: '8px', marginTop: 'auto', paddingTop: '10px' }}>
-          <BagButton product={product} style={{ padding: '10px 12px', fontSize: '12px' }} />
+          <BuyLink product={product} className="btn-primary" style={{ padding: '10px 12px', fontSize: '12px', justifyContent: 'center' }} />
+          <BagButton product={product} quiet={!own} style={{ padding: '10px 12px', fontSize: '12px', justifyContent: 'center' }} />
         </div>
       </div>
       {quick && <QuickView product={product} onClose={() => setQuick(false)} />}
