@@ -28,10 +28,6 @@ export async function load(path, env = {}) {
   return import(path);
 }
 
-export function claudeReply(text, usage = { input_tokens: 1500, output_tokens: 600 }) {
-  return { ok: true, status: 200, json: async () => ({ content: [{ type: 'text', text }], usage }) };
-}
-
 export const PROFILE = {
   gender: 'male', height: 175, weight: 68, bodyType: 'lean', skinTone: 'medium brown',
   aesthetic: 'streetwear', occasion: 'casual', budget: 'high',

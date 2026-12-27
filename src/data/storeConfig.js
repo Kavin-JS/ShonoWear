@@ -14,7 +14,7 @@ export const STORE = {
   legalName:    'YOUR LEGAL BUSINESS NAME',
   gstin:        '',                              // leave empty if not GST-registered
   address:      'YOUR REGISTERED BUSINESS ADDRESS',
-  supportEmail: 'support@YOUR-DOMAIN.com',
+  supportEmail: 'kavinjs.dev@gmail.com',
   supportPhone: '',
 
   // Pricing and fulfilment (rupees)
