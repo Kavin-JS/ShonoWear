@@ -21,7 +21,7 @@ export function mockReq(body, { origin = 'https://shonowear.test', host = 'shono
 export async function load(path, env = {}) {
   const { vi } = await import('vitest');
   vi.resetModules();
-  for (const k of ['VERCEL_ENV', 'NODE_ENV', 'UPSTASH_REDIS_REST_URL', 'UPSTASH_REDIS_REST_TOKEN', 'ANTHROPIC_API_KEY',
+  for (const k of ['VERCEL_ENV', 'NODE_ENV', 'UPSTASH_REDIS_REST_URL', 'UPSTASH_REDIS_REST_TOKEN',
     'AI_ENABLED', 'CHAT_ENABLED', 'AI_DAILY_BUDGET_USD', 'RESEND_API_KEY', 'RESEND_AUDIENCE_ID',
     'MAILCHIMP_API_KEY', 'MAILCHIMP_LIST_ID', 'SITE_URL', 'ALLOWED_ORIGINS', 'RAZORPAY_KEY_ID', 'RAZORPAY_KEY_SECRET', 'ADMIN_TOKEN']) delete process.env[k];
   Object.assign(process.env, env);
