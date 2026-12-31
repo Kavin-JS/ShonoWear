@@ -66,6 +66,14 @@ export async function requestReturn(email, { orderId, kind, items, reason, note,
   const id = crypto.randomBytes(6).toString('hex');
   const [lock] = await store([['SET', `retopen:${order.id}`, id, 'NX']]);
   if (lock !== 'OK') return { ok: false, status: 409, error: 'There is already a return or exchange request for this order.' };
+  // units already refunded or exchanged cannot be sent back a second time (checked while holding the lock)
+  const [past] = await store([['LRANGE', `retby:${order.id}`, 0, -1]]);
+  const done = [];
+  for (const rid of past || []) { const r = await getReturn(rid); if (r && ['refunded', 'exchanged'].includes(r.status)) done.push(...r.items); }
+  if (lines.some(l => done.reduce((n, d) => n + (d.id === l.id && d.size === l.size ? d.qty : 0), l.qty) > order.items.find(i => i.id === l.id && i.size === l.size).qty)) {
+    await store([['DEL', `retopen:${order.id}`]]);
+    return { ok: false, status: 409, error: 'That item has already been returned or exchanged.' };
+  }
   const rec = { id, orderId: order.id, number: order.number, email: normEmail(email), name: order.customer.name, kind, items: lines, exchangeSize, reason,
     note: clean(note, 300), status: 'requested', createdAt: new Date().toISOString(), suggestedRefund: kind === 'return' ? suggestedRefund(order, lines) : 0,
     cod: order.payment?.method === 'cod', history: [{ status: 'requested', at: new Date().toISOString() }] };
@@ -104,6 +112,6 @@ export async function updateReturn(id, status, { note, refundAmount } = {}) {
   }
   await store([['SET', retKey(id), JSON.stringify(next)]]);
   // rejected or finished: the order can have a new request later (a rejected one may be re-filed)
-  if (status === 'rejected') await store([['DEL', `retopen:${r.orderId}`]]);
+  if (!OPEN.includes(status)) await store([['DEL', `retopen:${r.orderId}`]]);
   return { ok: true, request: next };
 }

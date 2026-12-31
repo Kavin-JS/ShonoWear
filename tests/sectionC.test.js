@@ -247,6 +247,15 @@ describe('returns and exchanges', () => {
     expect((await adminCall(m, { action: 'return-update', rid, status: 'refunded', refundAmount: 100 })).statusCode).toBe(409);
     expect((await adminCall(m, { action: 'return-update', rid, status: 'exchanged' })).statusCode).toBe(200);
   });
+  it('after a finished return the other items can still be returned, but not the same units again', async () => {
+    const m = await setup();
+    const id = await deliveredOrder(m, customer, cartOf([TEE, 'M', 1], [PANTS, '32', 1]));
+    const cookie = await signIn(m);
+    const rid = (await acct(m, ret(id), cookie)).body.request.id;
+    for (const status of ['approved', 'received', 'refunded']) await adminCall(m, { action: 'return-update', rid, status, refundAmount: 100 });
+    expect((await acct(m, ret(id), cookie)).statusCode).toBe(409);
+    expect((await acct(m, ret(id, { items: [{ id: PANTS, size: '32', qty: 1 }] }), cookie)).statusCode).toBe(200);
+  });
   it('the suggested refund shares the order discount across the returned items', async () => {
     const m = await setup();
     const id = await deliveredOrder(m, customer, cartOf([TEE, 'M', 1], [PANTS, '32', 1]));
