@@ -324,6 +324,12 @@ describe('csv', () => {
     expect(await bad('id\n' + Array(600).fill(TEE).join('\n'))).toBe(400);
     expect(await bad('')).toBe(400);
   });
+  it('a price that clashes with an earlier MRP edit is refused, not silently skipped', async () => {
+    const m = await setup();
+    await adminCall(m, { action: 'csv-import', csv: `id,price,mrp\n${TEE},550,799\n`, dryRun: false });
+    const r = await adminCall(m, { action: 'csv-import', csv: `id,price\n${TEE},900\n`, dryRun: false });
+    expect(r.statusCode).toBe(400); expect(r.body.errors[0]).toMatch(/MRP/);
+  });
   it('export lists every own size with what is available now', async () => {
     const m = await setup();
     const csv = (await adminCall(m, null, { view: 'export-products' })).body.csv;

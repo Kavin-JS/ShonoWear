@@ -140,7 +140,9 @@ export async function importCsv(text, { dryRun = true } = {}) {
     plan.set(id, p2);
   });
   if (!errors.length) {
-    for (const [id, v] of plan) { const c = cleanOverride(id, { price: v.price, mrp: v.mrp, stock: v.stock }); if (!c.ok) errors.push(`${id}: ${c.error}`); }
+    await refreshOverrides({ force: true });
+    // check against the earlier edits too, as updateProduct will: a new price can clash with a saved MRP
+    for (const [id, v] of plan) { const cur = currentOverrides()[id]; const c = cleanOverride(id, { price: v.price ?? cur?.price, mrp: v.mrp ?? cur?.mrp, stock: v.stock }); if (!c.ok) errors.push(`${id}: ${c.error}`); }
   }
   if (errors.length) return { ok: false, status: 400, errors: errors.slice(0, 20) };
   const summary = [...plan].map(([id, v]) => ({ id, price: v.price ?? null, mrp: v.mrp ?? null, sizes: Object.keys(v.stock).length }));
