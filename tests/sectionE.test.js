@@ -7,8 +7,6 @@ import { mockRes, mockReq } from './helpers.js';
 import { metaFor, publicPaths } from '../src/lib/seoMeta.js';
 import { parseBlocks, inline } from '../src/lib/miniMd.jsx';
 import { toText } from '../src/lib/textUtil.js';
-import { translate } from '../src/i18n/index.jsx';
-import { HI } from '../src/i18n/hi.js';
 import { catalog } from '../src/data/catalog.js';
 import { POSTS } from '../src/data/posts.js';
 
@@ -198,31 +196,5 @@ describe('E4 · installable app', () => {
     expect(v.buildCommand).toBe('npm run build');
     const h = v.headers.find(x => x.source === '/sw.js').headers;
     expect(h.find(x => x.key === 'Cache-Control').value).toBe('no-cache');
-  });
-});
-
-describe('E5 · Hindi', () => {
-  it('translates, falls back to English, and fills placeholders', () => {
-    expect(translate('hi', 'Add to bag')).toBe(HI['Add to bag']);
-    expect(translate('en', 'Add to bag')).toBe('Add to bag');
-    expect(translate('hi', 'A string nobody translated')).toBe('A string nobody translated');
-    expect(translate('hi', '{days}-day returns', { days: 7 })).toContain('7');
-    expect(translate('en', 'Free shipping over {amount} on items we ship', { amount: '₹999' })).toBe('Free shipping over ₹999 on items we ship');
-  });
-  it('every string passed to t() in the code has a Hindi entry', () => {
-    const missing = [];
-    const walk = (d) => { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); if (f.isDirectory()) { if (f.name !== 'i18n') walk(p); } else if (/\.jsx?$/.test(f.name)) { const s = fs.readFileSync(p, 'utf8'); for (const m of s.matchAll(/\bt\('((?:[^'\\]|\\.)*)'/g)) { const k = m[1].replace(/\\'/g, "'"); if (!(k in HI)) missing.push(`${f.name}: ${k}`); } } } };
-    walk(path.join(ROOT, 'src'));
-    expect(missing).toEqual([]);
-  });
-  it('labels passed through variables are covered too (nav, footer, tabs, categories, checkout fields)', () => {
-    for (const k of ['Home', 'Shop', 'Stylist', 'Wishlist', 'Bag', 'Tops', 'Bottoms', 'Footwear', 'Outerwear', 'Sets', 'Accessories', 'Mobile number', 'Full name', 'Pincode', 'City', 'State', 'Gift card']) expect(HI[k], k).toBeTruthy();
-  });
-  it('placeholders match between English and Hindi and Hindi is really Devanagari', () => {
-    for (const [en, hi] of Object.entries(HI)) {
-      expect((en.match(/\{\w+\}/g) || []).sort(), en).toEqual((hi.match(/\{\w+\}/g) || []).sort());
-      expect(hi.trim().length, en).toBeGreaterThan(0);
-      if (!/^[\W\d_]*$/.test(en)) expect(/[ऀ-ॿ]/.test(hi), en).toBe(true);
-    }
   });
 });

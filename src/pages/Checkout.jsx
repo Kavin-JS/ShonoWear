@@ -11,7 +11,6 @@ import { listAddresses, saveAddress, removeAddress } from '../lib/addresses.js';
 import { openPayment, postJson } from '../lib/payFlow.js';
 import { savedPin } from '../components/PincodeCheck.jsx';
 import { STORE } from '../data/storeConfig.js';
-import { useT } from '../i18n/index.jsx';
 
 const DRAFT = 'shonowear_checkout_draft';
 const input = { width: '100%', background: 'var(--bg3)', color: 'var(--text)', border: '1px solid var(--border2)', borderRadius: '4px', padding: '12px', fontSize: '15px', fontFamily: 'inherit' };
@@ -20,7 +19,6 @@ const heading = { fontSize: '12px', letterSpacing: '0.14em', textTransform: 'upp
 const row = { display: 'flex', justifyContent: 'space-between', gap: 8 };
 
 function Field({ label, error, children, id }) {
-  const t = useT(); label = t(label);
   return (
     <div style={{ display: 'grid', gap: '4px' }}>
       <label htmlFor={id} style={{ fontSize: '12px', color: 'var(--muted)' }}>{label}</label>

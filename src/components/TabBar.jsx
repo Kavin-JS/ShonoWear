@@ -2,10 +2,8 @@ import { NavLink, useLocation } from 'react-router-dom';
 import { useBag, bagCount } from '../lib/bag.js';
 import { useWishlist } from '../lib/wishlist.js';
 import { Home, Grid, Sparkle, Heart, Bag } from './Icons.jsx';
-import { useT } from '../i18n/index.jsx';
 
 function Tab({ to, label, icon, badge, end, primary }) {
-  const t = useT(); label = t(label);
   return (
     <NavLink to={to} end={end} aria-label={badge ? `${label}, ${badge} items` : label}
       style={({ isActive }) => ({

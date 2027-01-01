@@ -122,7 +122,7 @@ const roadmap = t => {
     ['B', 'Selling tools', 'Coupons, COD, abandoned-bag emails, saved addresses, gift cards, referrals, pre-orders, flash sales', false],
     ['C', 'Customers', 'Accounts, reviews, Q&A, returns and exchanges, WhatsApp and email updates, live courier tracking', false],
     ['D', 'Back office', 'Dashboard, edit products in the browser, refunds, GST invoices, CSV import, customer list', false],
-    ['E–H', 'Content, AI, polish, reliability', 'Blog, SEO pre-render, PWA, Hindi, real AI chat, brand and 3D work, monitoring, backups', false]];
+    ['E–H', 'Content, AI, polish, reliability', 'Blog, SEO pre-render, PWA, real AI chat, brand and 3D work, monitoring, backups', false]];
   let b = `<line x1="46" y1="24" x2="46" y2="${24 + (rows.length - 1) * 74}" stroke="${t.border}" stroke-width="2"/>`;
   rows.forEach(([k, a, d, done], i) => {
     const y = 24 + i * 74;

@@ -81,14 +81,14 @@ describe('G4 · fonts come from our own site', () => {
   it('every font family the CSS asks for is bundled, with the weights used', () => {
     const main = read('src/main.jsx');
     for (const w of ['300', '400', '500', '600']) expect(main).toContain(`@fontsource/poppins/${w}.css`);
-    for (const f of ['@fontsource/bebas-neue/400.css', '@fontsource/dm-serif-display/400.css', '@fontsource/noto-sans-devanagari/400.css', '@fontsource/noto-sans-devanagari/700.css']) expect(main).toContain(f);
+    for (const f of ['@fontsource/bebas-neue/400.css', '@fontsource/dm-serif-display/400.css']) expect(main).toContain(f);
     const css = read('index.html') + read('src/index.css');
-    for (const fam of ['Bebas Neue', 'DM Serif Display', 'Poppins', 'Noto Sans Devanagari']) expect(css).toContain(fam);
+    for (const fam of ['Bebas Neue', 'DM Serif Display', 'Poppins']) expect(css).toContain(fam);
   });
   it('the files exist in the installed packages (npm ci installs them)', () => {
-    for (const p of ['poppins/400.css', 'poppins/600.css', 'bebas-neue/400.css', 'dm-serif-display/400-italic.css', 'noto-sans-devanagari/600.css']) expect(fs.existsSync(path.join(ROOT, 'node_modules/@fontsource', p)), p).toBe(true);
+    for (const p of ['poppins/400.css', 'poppins/600.css', 'bebas-neue/400.css', 'dm-serif-display/400-italic.css']) expect(fs.existsSync(path.join(ROOT, 'node_modules/@fontsource', p)), p).toBe(true);
     const deps = JSON.parse(read('package.json')).dependencies;
-    for (const k of ['poppins', 'bebas-neue', 'dm-serif-display', 'noto-sans-devanagari']) expect(deps[`@fontsource/${k}`], k).toMatch(/^\d/);   // pinned exactly
+    for (const k of ['poppins', 'bebas-neue', 'dm-serif-display']) expect(deps[`@fontsource/${k}`], k).toMatch(/^\d/);   // pinned exactly
   });
 });
 

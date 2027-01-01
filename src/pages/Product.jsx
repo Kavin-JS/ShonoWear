@@ -25,7 +25,6 @@ import NotifyMe from '../components/NotifyMe.jsx';
 import NotFound from './NotFound.jsx';
 import { Price, SaleBanner } from '../components/Price.jsx';
 import { preorderDate, prettyDate, unitPrice } from '../lib/offers.js';
-import { useT } from '../i18n/index.jsx';
 import { looksWith } from '../lib/looks.js';
 import { allPriced, isStylePhoto, AMAZON_STATEMENT } from '../lib/affiliate.js';
 import ShareButton from '../components/ShareButton.jsx';
@@ -33,7 +32,6 @@ import ShareButton from '../components/ShareButton.jsx';
 const index = byId(catalog);
 
 export default function Product() {
-  const t = useT();
   const { id } = useParams();
   const curated = looksWith(id);
   const product = index.get(id);
@@ -150,11 +148,11 @@ export default function Product() {
 
                 <div style={{ display: 'grid', gap: '10px', marginTop: '8px', maxWidth: '360px' }}>
                   {allSoldOut ? (
-                    <button type="button" className="btn-ghost" disabled style={{ justifyContent: 'center' }}>{t('Sold out')}</button>
+                    <button type="button" className="btn-ghost" disabled style={{ justifyContent: 'center' }}>Sold out</button>
                   ) : (
                     <>
-                      <button type="button" className="btn-primary" style={{ justifyContent: 'center' }} onClick={() => add(false)}>{pre ? t('Pre-order · add to bag') : t('Add to bag')}</button>
-                      <button type="button" className="btn-ghost" style={{ justifyContent: 'center' }} onClick={() => add(true)}>{t('Buy now')}</button>
+                      <button type="button" className="btn-primary" style={{ justifyContent: 'center' }} onClick={() => add(false)}>{pre ? 'Pre-order · add to bag' : 'Add to bag'}</button>
+                      <button type="button" className="btn-ghost" style={{ justifyContent: 'center' }} onClick={() => add(true)}>Buy now</button>
                     </>
                   )}
                 </div>
@@ -214,7 +212,7 @@ export default function Product() {
 
         {looks.length > 0 && (
           <section style={{ marginBottom: '56px' }}>
-            <div className="eyebrow" style={{ marginBottom: '16px' }}>{t('Complete the look')}</div>
+            <div className="eyebrow" style={{ marginBottom: '16px' }}>Complete the look</div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '16px' }}>
               {looks.map((look, i) => (
                 <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: '8px', padding: '16px' }}>
@@ -239,7 +237,7 @@ export default function Product() {
 
         {similar.length > 0 && (
           <section style={{ marginBottom: '64px' }}>
-            <div className="eyebrow" style={{ marginBottom: '16px' }}>{t('You may also like')}</div>
+            <div className="eyebrow" style={{ marginBottom: '16px' }}>You may also like</div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '16px' }}>
               {similar.map(p => <ProductCard key={p.id} product={p} />)}
             </div>

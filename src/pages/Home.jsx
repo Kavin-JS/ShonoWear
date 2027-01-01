@@ -15,7 +15,6 @@ import { saleFor } from '../lib/offers.js';
 import InstagramStrip from '../components/InstagramStrip.jsx';
 import { Countdown } from '../components/Price.jsx';
 import { useCheckoutConfig } from '../lib/checkoutConfig.js';
-import { useT } from '../i18n/index.jsx';
 import Reveal from '../components/Reveal.jsx';
 import { LookCard } from './Looks.jsx';
 import { activeLooks } from '../lib/looks.js';
@@ -132,7 +131,6 @@ const TRUST = SELLS_OWN ? [
 ];
 
 export default function Home() {
-  const t = useT();
   const cfg = useCheckoutConfig();
   const homeLooks = activeLooks().slice(0, 3);
   const featured = catalog.slice(0, 10);
@@ -165,14 +163,14 @@ export default function Home() {
 
       <RecentlyViewed />
       {sale && <Rail title="⚡ Flash sale" hint={<Countdown endsAt={sale.endsAt} prefix="Ends in " />} to="/collection/flash-sale" items={onSale} />}
-      <Rail title={t('Featured')} hint="Hand-picked from the catalogue" to="/shop" items={featured} />
+      <Rail title="Featured" hint="Hand-picked from the catalogue" to="/shop" items={featured} />
       {own.length > 0 && <Rail title="Ships from us" hint={`Delivered in ${STORE.deliveryEstimate}`} to="/shop?platform=Shonowear" items={own} />}
       <Rail title="Under ₹1,000" to="/shop?max=1000" items={under} />
 
       <section className="container" style={{ marginTop: 44 }} aria-label="Collections">
         <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 14 }}>
-          <h2 className="section-title">{t('Collections')}</h2>
-          <Link to="/collections" style={{ fontSize: 13, fontWeight: 600, color: 'var(--red-text)' }}>{t('View all')}</Link>
+          <h2 className="section-title">Collections</h2>
+          <Link to="/collections" style={{ fontSize: 13, fontWeight: 600, color: 'var(--red-text)' }}>View all</Link>
         </div>
         <div className="rail hide-scroll">
           {collections.map(c => ({ c, items: catalog.filter(c.match) })).filter(x => x.items.length).map(({ c, items }) => (
@@ -189,7 +187,7 @@ export default function Home() {
         <Reveal as="section" className="container" style={{ marginTop: 44 }} aria-label="Shop the look">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 14 }}>
             <h2 className="section-title">Shop the look</h2>
-            <Link to="/looks" style={{ fontSize: 13 }}>{t('View all')}</Link>
+            <Link to="/looks" style={{ fontSize: 13 }}>View all</Link>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 14 }}>
             {homeLooks.map(l => <LookCard key={l.slug} look={l} />)}
@@ -198,13 +196,13 @@ export default function Home() {
       )}
 
       <Reveal as="section" className="container" style={{ marginTop: 44 }} aria-label="Shop by occasion">
-        <h2 className="section-title" style={{ marginBottom: 14 }}>{t('Shop by occasion')}</h2>
+        <h2 className="section-title" style={{ marginBottom: 14 }}>Shop by occasion</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 14 }}>
           {OCCASIONS.map(([k, label, fn]) => (
             <Link key={k} to={`/shop?occasion=${k}`} className="tile" style={{ position: 'relative', aspectRatio: '4 / 3', overflow: 'hidden', background: 'var(--bg3)', color: '#fff', display: 'block' }}>
               <Img src={pickImg(fn)} sizes="(max-width: 600px) 50vw, 280px" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               <span style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,.05) 60%)' }} />
-              <span style={{ position: 'absolute', left: 16, bottom: 14, font: '400 32px/1 var(--font-display)', textTransform: 'uppercase' }}>{label}<br /><span style={{ fontSize: 12, fontWeight: 500, opacity: .85 }}>{t('Shop now →')}</span></span>
+              <span style={{ position: 'absolute', left: 16, bottom: 14, font: '400 32px/1 var(--font-display)', textTransform: 'uppercase' }}>{label}<br /><span style={{ fontSize: 12, fontWeight: 500, opacity: .85 }}>Shop now →</span></span>
             </Link>
           ))}
         </div>
@@ -213,11 +211,11 @@ export default function Home() {
       <section className="container" style={{ marginTop: 44 }} aria-label="AI stylist">
         <div style={{ background: '#c00e2e', color: '#fff', outline: '2px dashed rgba(255,255,255,.7)', outlineOffset: -12, padding: 'clamp(24px, 5vw, 48px)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24, flexWrap: 'wrap' }}>
           <div style={{ maxWidth: 560 }}>
-            <div style={{ fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#fff', fontWeight: 600, marginBottom: 10 }}>{t('✦ Not sure what to wear?')}</div>
-            <h2 style={{ fontSize: 'clamp(44px, 7vw, 92px)', lineHeight: .9, marginBottom: 12 }}>{t('Let the stylist build it for you')}</h2>
+            <div style={{ fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#fff', fontWeight: 600, marginBottom: 10 }}>✦ Not sure what to wear?</div>
+            <h2 style={{ fontSize: 'clamp(44px, 7vw, 92px)', lineHeight: .9, marginBottom: 12 }}>Let the stylist build it for you</h2>
             <p style={{ opacity: .85, lineHeight: 1.7, fontSize: 14 }}>Four complete outfits matched to your build, skin tone, occasion and budget. Photos never leave your device. Or just chat with Shono, the assistant in the corner.</p>
           </div>
-          <Link to="/upload" className="btn-primary" style={{ background: '#fff', color: '#14141f', borderColor: '#fff' }}>{t('Get my outfits — free')}</Link>
+          <Link to="/upload" className="btn-primary" style={{ background: '#fff', color: '#14141f', borderColor: '#fff' }}>Get my outfits — free</Link>
         </div>
       </section>
 

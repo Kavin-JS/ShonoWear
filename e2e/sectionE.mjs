@@ -1,4 +1,4 @@
-// Browser checks for Section E: SEO files, blog and content pages, privacy notice, Hindi switch, install files, visit counters.
+// Browser checks for Section E: SEO files, blog and content pages, privacy notice, install files, visit counters.
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
@@ -56,24 +56,6 @@ try {
   await p.goto(B + '/'); await p.waitForSelector('h1');
   ok('instagram: nothing shown until a handle is set', await p.getByLabel(/Instagram/i).count() === 0);
 
-  // Hindi (phone width, where the tab bar is visible)
-  await p.setViewportSize({ width: 390, height: 800 });
-  await p.goto(B + '/'); await p.waitForSelector('h1');
-  const nav = p.getByRole('navigation', { name: 'Main' });
-  ok('language: English by default', (await nav.innerText()).includes('Home') && await p.evaluate(() => document.documentElement.lang) === 'en');
-  await p.getByRole('button', { name: 'हिन्दी' }).click();
-  ok('language: tab bar switches to Hindi', (await nav.innerText()).includes('होम') && (await nav.innerText()).includes('बैग'));
-  ok('language: html lang is hi', await p.evaluate(() => document.documentElement.lang) === 'hi');
-  await p.reload(); await p.waitForSelector('h1');
-  ok('language: choice is remembered', (await p.getByRole('navigation', { name: 'Main' }).innerText()).includes('होम'));
-  await p.goto(B + '/product/own-sample-tee'); await p.waitForSelector('h1');
-  ok('language: product page button in Hindi', await p.getByRole('button', { name: 'बैग में डालें' }).count() === 1);
-  await p.goto(B + '/bag'); await p.waitForSelector('h1');
-  ok('language: empty bag in Hindi', (await p.locator('main').innerText()).includes('आपका बैग ख़ाली है'));
-  await p.goto(B + '/'); await p.waitForSelector('h1');
-  ok('language: phone width, no horizontal scroll in Hindi', await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
-  await p.getByRole('button', { name: 'English' }).click();
-  ok('language: back to English', (await p.getByRole('navigation', { name: 'Main' }).innerText()).includes('Home'));
 
   // visit counters → admin panel
   for (const body of [{ e: 'pv_home' }, { e: 'pv_product', id: 'own-sample-tee' }, { e: 'add_to_bag', id: 'own-sample-tee' }, { e: 'checkout_start' }]) await post(body);

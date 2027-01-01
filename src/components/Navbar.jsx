@@ -10,12 +10,10 @@ import { inr } from '../lib/store.js';
 import { Heart, Bag, Search } from './Icons.jsx';
 import Logo from './Logo.jsx';
 import Img from './Img.jsx';
-import { LangToggle, useT } from '../i18n/index.jsx';
 
 const HAS_BUDGET = catalog.some(p => showsPrice(p) && p.price <= 1000);
 
 function SearchBox() {
-  const t = useT();
   const navigate = useNavigate();
   const { pathname, search } = useLocation();
   const [q, setQ] = useState('');
@@ -52,9 +50,9 @@ function SearchBox() {
 
   return (
     <form ref={box} role="search" onSubmit={submit} style={{ position: 'relative', flex: 1, minWidth: 0, maxWidth: '620px' }}>
-      <label htmlFor="site-search" className="sr-only" style={{ position: 'absolute', left: '-9999px' }}>{t('Search products')}</label>
+      <label htmlFor="site-search" className="sr-only" style={{ position: 'absolute', left: '-9999px' }}>Search products</label>
       <span style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', color: 'var(--muted)', display: 'grid' }}><Search /></span>
-      <input id="site-search" type="search" value={q} autoComplete="off" placeholder={t('Search for tees, sneakers, brands…')}
+      <input id="site-search" type="search" value={q} autoComplete="off" placeholder="Search for tees, sneakers, brands…"
         role="combobox" aria-expanded={open && results.length > 0} aria-controls="search-list" aria-autocomplete="list"
         aria-activedescendant={active >= 0 ? `sr-${active}` : undefined}
         onChange={e => { setQ(e.target.value); setOpen(true); setActive(-1); }} onFocus={() => setOpen(true)} onKeyDown={onKey}
@@ -79,7 +77,6 @@ function SearchBox() {
 }
 
 function IconLink({ to, label, count, children, hideOnMobile }) {
-  const t = useT(); label = t(label);
   return (
     <Link to={to} aria-label={count ? `${label}, ${count} items` : label} className={hideOnMobile ? 'hdr-hide-mobile' : undefined}
       style={{ position: 'relative', display: 'grid', placeItems: 'center', width: 42, height: 42, borderRadius: 2, color: 'var(--text)' }}>
@@ -90,7 +87,6 @@ function IconLink({ to, label, count, children, hideOnMobile }) {
 }
 
 export default function Navbar() {
-  const t = useT();
   const bag = bagCount(useBag());
   const wished = useWishlist().length;
   const { pathname } = useLocation();
@@ -103,11 +99,11 @@ export default function Navbar() {
   );
   return (
     <>
-      <a href="#main" className="skip-link" onClick={e => { const m = document.getElementById("main"); if (m) { e.preventDefault(); if (!m.hasAttribute("tabindex")) m.setAttribute("tabindex", "-1"); m.focus({ preventScroll: true }); m.scrollIntoView(); } }}>{t('Skip to content')}</a>
+      <a href="#main" className="skip-link" onClick={e => { const m = document.getElementById("main"); if (m) { e.preventDefault(); if (!m.hasAttribute("tabindex")) m.setAttribute("tabindex", "-1"); m.focus({ preventScroll: true }); m.scrollIntoView(); } }}>Skip to content</a>
       <div style={{ background: '#c00e2e', color: '#fff', fontSize: 12, textAlign: 'center', padding: '7px 16px', letterSpacing: '0.02em' }}>
         {SELLS_OWN
-          ? <>{t('Free shipping over {amount} on items we ship', { amount: inr(STORE.freeShippingOver) })}<span className="hdr-hide-mobile"> · {t('{days}-day returns', { days: STORE.returnDays })} · {t('Secure payments')}</span></>
-          : t('Free outfit stylist. Buy each piece on Amazon or Myntra.')}
+          ? <>Free shipping over {inr(STORE.freeShippingOver)} on items we ship<span className="hdr-hide-mobile"> · {STORE.returnDays}-day returns · Secure payments</span></>
+          : 'Free outfit stylist. Buy each piece on Amazon or Myntra.'}
       </div>
       <header style={{ position: 'sticky', top: 0, zIndex: 100, background: 'var(--bg)', borderBottom: '2px solid var(--text)' }}>
         <div className="container" style={{ display: 'flex', alignItems: 'center', gap: 16, height: 64, flexWrap: 'wrap' }}>
@@ -116,21 +112,20 @@ export default function Navbar() {
           </Link>
           <div className="hdr-search" style={{ display: 'flex', flex: 1, minWidth: 0, justifyContent: 'center' }}><SearchBox /></div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 2, marginLeft: 'auto' }}>
-            <Link to="/upload" className="hdr-hide-mobile" style={{ fontSize: 13, fontWeight: 600, color: 'var(--red-text)', padding: '0 12px' }}>{t('✦ AI Stylist')}</Link>
-            <LangToggle />
+            <Link to="/upload" className="hdr-hide-mobile" style={{ fontSize: 13, fontWeight: 600, color: 'var(--red-text)', padding: '0 12px' }}>✦ AI Stylist</Link>
             <IconLink to="/wishlist" label="Wishlist" count={wished} hideOnMobile><Heart /></IconLink>
             <IconLink to="/bag" label="Bag" count={bag}><Bag /></IconLink>
           </div>
         </div>
         <nav aria-label="Categories" className="container hide-scroll cat-bar" style={{ display: 'flex', gap: 22, overflowX: 'auto', alignItems: 'center' }}>
-          {catLink('/shop', t('All'))}
+          {catLink('/shop', 'All')}
           {Object.entries(CATEGORY_LABELS).map(([k, label]) => (
-            <Link key={k} to={`/shop?cat=${k}`} style={{ flexShrink: 0, fontSize: 13, fontWeight: 500, padding: '12px 2px', whiteSpace: 'nowrap', color: 'var(--muted)', borderBottom: '2px solid transparent' }}>{t(label)}</Link>
+            <Link key={k} to={`/shop?cat=${k}`} style={{ flexShrink: 0, fontSize: 13, fontWeight: 500, padding: '12px 2px', whiteSpace: 'nowrap', color: 'var(--muted)', borderBottom: '2px solid transparent' }}>{label}</Link>
           ))}
-          <Link to="/collections" style={{ flexShrink: 0, fontSize: 13, fontWeight: 500, padding: '12px 2px', whiteSpace: 'nowrap', color: 'var(--muted)' }}>{t('Collections')}</Link>
-          {HAS_BUDGET && <Link to="/shop?max=1000" style={{ flexShrink: 0, fontSize: 13, fontWeight: 600, padding: '12px 2px', color: 'var(--red-text)', whiteSpace: 'nowrap' }}>{t('Under ₹1,000')}</Link>}
-          {SELLS_OWN && <><Link to="/account" className="hdr-hide-mobile" style={{ marginLeft: 'auto', flexShrink: 0, fontSize: 13, padding: '12px 8px', color: 'var(--muted)' }}>{t('My account')}</Link>
-          <Link to="/track" className="hdr-hide-mobile" style={{ flexShrink: 0, fontSize: 13, padding: '12px 2px', color: 'var(--muted)' }}>{t('Track order')}</Link></>}
+          <Link to="/collections" style={{ flexShrink: 0, fontSize: 13, fontWeight: 500, padding: '12px 2px', whiteSpace: 'nowrap', color: 'var(--muted)' }}>Collections</Link>
+          {HAS_BUDGET && <Link to="/shop?max=1000" style={{ flexShrink: 0, fontSize: 13, fontWeight: 600, padding: '12px 2px', color: 'var(--red-text)', whiteSpace: 'nowrap' }}>Under ₹1,000</Link>}
+          {SELLS_OWN && <><Link to="/account" className="hdr-hide-mobile" style={{ marginLeft: 'auto', flexShrink: 0, fontSize: 13, padding: '12px 8px', color: 'var(--muted)' }}>My account</Link>
+          <Link to="/track" className="hdr-hide-mobile" style={{ flexShrink: 0, fontSize: 13, padding: '12px 2px', color: 'var(--muted)' }}>Track order</Link></>}
         </nav>
       </header>
       <style>{`
