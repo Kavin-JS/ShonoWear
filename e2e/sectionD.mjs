@@ -38,6 +38,7 @@ try {
   await p.goto(B + '/admin');
   await p.getByLabel('Admin token').fill(ADMIN); await p.getByRole('button', { name: 'Load' }).click();
   await p.getByRole('region', { name: 'Dashboard' }).waitFor({ timeout: 8000 });
+  await p.getByRole('img', { name: /Daily revenue/ }).waitFor({ timeout: 8000 }); // the region also holds the loading state
   const dash = await p.getByRole('region', { name: 'Dashboard' }).innerText();
   ok('dashboard: orders and revenue shown', /Orders\s*\n?\s*2/.test(dash) && /Revenue/.test(dash));
   ok('dashboard: chart has a text label', await p.getByRole('img', { name: /Daily revenue/ }).count() === 1);

@@ -28,7 +28,7 @@ export default function PrivacyNotice() {
   if (!open) return null;
   const ok = () => { save({ marketing: false, noticed: true }); setOpen(false); };
   return (
-    <div ref={box} role="region" aria-label="Privacy notice" style={{ position: 'fixed', left: 12, right: 12, bottom: 'calc(4px + var(--tab-offset) + var(--bar-offset))', zIndex: 115, maxWidth: 520, margin: '0 auto', background: 'var(--bg2, #14141c)', border: '1px solid var(--border, #2a2a35)', borderRadius: 12, padding: '12px 14px', fontSize: 13, display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+    <div ref={box} role="region" aria-label="Privacy notice" style={{ position: 'fixed', left: 12, right: 12, bottom: 'calc(4px + var(--tab-offset) + var(--bar-offset))', zIndex: 115, maxWidth: 520, margin: '0 auto', background: 'var(--bg2, #14141c)', border: '1px solid var(--border, #2a2a35)', borderRadius: 2, padding: '12px 14px', fontSize: 13, display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <span style={{ flex: '1 1 220px' }}>{SELLS_OWN ? 'We set a cookie only if you sign in, and count visits anonymously. No ad trackers.' : 'No cookies and no ad trackers. We only count visits, anonymously.'} <Link to="/privacy" style={{ color: 'var(--red-text)' }}>Details</Link></span>
       <button type="button" className="btn" onClick={ok} style={{ minHeight: 40 }}>Got it</button>
     </div>

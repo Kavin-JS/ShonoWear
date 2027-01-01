@@ -22,7 +22,7 @@ export const lookPrice = (l) => l.products.reduce((n, p) => n + unitPrice(p), 0)
 
 export function LookCard({ look }) {
   return (
-    <Tilt><Link to={`/looks/${look.slug}`} className="card" style={{ display: 'block', overflow: 'hidden', borderRadius: 14, background: 'var(--bg2)', border: '1px solid var(--border)' }}>
+    <Tilt><Link to={`/looks/${look.slug}`} className="card" style={{ display: 'block', overflow: 'hidden', borderRadius: 2, background: 'var(--bg2)', border: '1px solid var(--border)' }}>
       <Collage products={look.products} />
       <div style={{ padding: '12px 14px' }}>
         <div style={{ fontSize: 11, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--muted)' }}>{look.occasion}</div>
@@ -61,7 +61,7 @@ export function LookPage() {
         <div style={{ fontSize: 11, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--muted)', marginTop: 14 }}>{look.occasion}</div>
         <h1 style={{ fontSize: 'clamp(32px, 6vw, 52px)', margin: '4px 0 10px' }}>{look.title}</h1>
         <p style={{ color: 'var(--muted)', marginBottom: 16 }}>{look.blurb}</p>
-        <div style={{ borderRadius: 14, overflow: 'hidden', marginBottom: 16 }}><Collage products={look.products} height={260} /></div>
+        <div style={{ borderRadius: 2, overflow: 'hidden', marginBottom: 16 }}><Collage products={look.products} height={260} /></div>
         <LookBoard products={look.products} />
         <ShareButton title={look.title} label="Share this look" style={{ marginTop: 16 }} />
         <p style={{ marginTop: 16, fontSize: 13 }}>Want to swap a piece? <Link to={`/build?${new URLSearchParams(Object.fromEntries(look.products.map(p => [p.category, p.id]))).toString()}`} style={{ textDecoration: 'underline' }}>Open this look in the builder</Link>.</p>

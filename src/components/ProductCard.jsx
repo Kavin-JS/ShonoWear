@@ -75,13 +75,13 @@ export default function ProductCard({ product, delay = 0, width }) {
           )}
         </Link>
         <WishButton product={product} style={{ position: 'absolute', top: 10, right: 10 }} />
-        {saleFor(product) && <span style={{ position: 'absolute', top: fresh ? 38 : 10, left: 10, background: '#14141f', color: '#fff', fontSize: 10, fontWeight: 700, letterSpacing: '0.06em', padding: '4px 9px', borderRadius: 999 }}>SALE</span>}
-        {preorderDate(product) && <span style={{ position: 'absolute', top: 10, right: 52, background: 'var(--surface)', color: 'var(--text)', border: '1px solid var(--border2)', fontSize: 10, fontWeight: 700, letterSpacing: '0.06em', padding: '3px 8px', borderRadius: 999 }}>PRE-ORDER</span>}
-        {fresh && <span style={{ position: 'absolute', top: 10, left: 10, background: 'var(--red)', color: '#fff', fontSize: 10, fontWeight: 700, letterSpacing: '0.06em', padding: '4px 9px', borderRadius: 999 }}>NEW</span>}
+        {saleFor(product) && <span style={{ position: 'absolute', top: fresh ? 38 : 10, left: 10, background: '#14120f', color: '#fff', fontSize: 10, fontWeight: 700, letterSpacing: '0.06em', padding: '4px 9px' }}>SALE</span>}
+        {preorderDate(product) && <span style={{ position: 'absolute', top: 10, right: 52, background: 'var(--surface)', color: 'var(--text)', border: '1px solid var(--border2)', fontSize: 10, fontWeight: 700, letterSpacing: '0.06em', padding: '3px 8px' }}>PRE-ORDER</span>}
+        {fresh && <span style={{ position: 'absolute', top: 10, left: 10, background: '#c00e2e', color: '#fff', fontSize: 10, fontWeight: 700, letterSpacing: '0.06em', padding: '4px 9px' }}>NEW</span>}
         <button type="button" className="qv-btn" onClick={() => setQuick(true)} aria-label={`Quick view ${product.name}`}>Quick view</button>
-        <span style={{
+        <span className="tag" style={{
           position: 'absolute', left: 10, bottom: 10, background: own ? 'var(--text)' : 'rgba(255,255,255,.94)', color: own ? 'var(--bg)' : '#14141f',
-          fontSize: '10px', fontWeight: 600, letterSpacing: '0.04em', padding: '4px 9px', borderRadius: '999px', boxShadow: '0 1px 4px rgba(0,0,0,.15)',
+          fontSize: '10px', fontWeight: 600, letterSpacing: '0.04em',
         }}>{own ? 'Ships from us' : `on ${product.platform}`}</span>
       </div>
 

@@ -95,7 +95,7 @@ export default function Product() {
             <h1 style={{ fontFamily: 'var(--font-body)', fontWeight: 700, fontSize: 'clamp(22px, 3.4vw, 32px)', lineHeight: 1.2, letterSpacing: '-0.01em' }}>{product.name}</h1>
             <SaleBanner product={product} />
             <Price product={product} size={30} small={14} gap={10} />
-            {pre && <div role="note" style={{ border: '1px solid var(--border2)', borderRadius: 10, padding: '8px 12px', fontSize: 13 }}><strong>Pre-order.</strong> This ships by {prettyDate(pre)}. You pay now and we deliver after that date. Quantities are limited.</div>}
+            {pre && <div role="note" style={{ border: '1px solid var(--border2)', borderRadius: 2, padding: '8px 12px', fontSize: 13 }}><strong>Pre-order.</strong> This ships by {prettyDate(pre)}. You pay now and we deliver after that date. Quantities are limited.</div>}
             {variants.length > 1 && (
               <div role="group" aria-label="Colour">
                 <div style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 8 }}>Colour: <strong style={{ color: 'var(--text)', textTransform: 'capitalize' }}>{colorOf(product)}</strong></div>
@@ -207,7 +207,7 @@ export default function Product() {
           <section style={{ marginBottom: '40px' }} aria-label="Worn in these looks">
             <div className="eyebrow" style={{ marginBottom: '12px' }}>Worn in these looks</div>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              {curated.map(l => <Link key={l.slug} to={`/looks/${l.slug}`} style={{ border: '1px solid var(--border2)', borderRadius: 20, padding: '8px 14px', fontSize: 13 }}>{l.title} →</Link>)}
+              {curated.map(l => <Link key={l.slug} to={`/looks/${l.slug}`} style={{ border: '1px solid var(--border2)', borderRadius: 2, padding: '8px 14px', fontSize: 13 }}>{l.title} →</Link>)}
             </div>
           </section>
         )}

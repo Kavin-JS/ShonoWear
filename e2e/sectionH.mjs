@@ -69,6 +69,7 @@ try {
   await p.goto(B + '/'); await p.waitForSelector('h1');
   const launcher = p.locator('.sw-chat-launcher'); await launcher.focus(); await launcher.press('Enter');
   const dialog = p.getByRole('dialog', { name: /Shono/ }); await dialog.waitFor({ timeout: 4000 });
+  await p.waitForFunction(() => document.querySelector('.sw-chat-panel')?.contains(document.activeElement), null, { timeout: 2000 }).catch(() => {}); // ChatWidget focuses after 80 ms
   ok('dialog: the chat opens as a dialog and focus moves inside it', await p.evaluate(() => !!document.querySelector('.sw-chat-panel')?.contains(document.activeElement)));
   await p.keyboard.press('Escape');
   ok('dialog: Escape closes the chat', await dialog.count() === 0);

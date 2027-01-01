@@ -19,7 +19,7 @@ export default function PincodeCheck() {
       <label htmlFor="pin" style={{ fontSize: 12, fontWeight: 600 }}>Check delivery</label>
       <div style={{ display: 'flex', gap: 8, maxWidth: 320, minWidth: 0 }}>
         <input id="pin" inputMode="numeric" autoComplete="postal-code" maxLength={6} placeholder="Enter pincode" value={pin} onChange={e => setPin(e.target.value.replace(/\D/g, ''))}
-          style={{ flex: 1, minWidth: 0, background: 'var(--bg2)', color: 'var(--text)', border: '1px solid var(--border2)', borderRadius: 8, padding: '10px 12px', fontSize: 14, fontFamily: 'inherit' }} />
+          style={{ flex: 1, minWidth: 0, background: 'var(--bg2)', color: 'var(--text)', border: '1px solid var(--border2)', borderRadius: 2, padding: '10px 12px', fontSize: 14, fontFamily: 'inherit' }} />
         <button type="submit" className="btn-ghost" style={{ padding: '10px 16px' }}>Check</button>
       </div>
       <div role="status" style={{ fontSize: 13 }}>

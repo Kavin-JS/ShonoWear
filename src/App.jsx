@@ -31,6 +31,7 @@ import Toaster from './components/Toaster.jsx';
 import { About, Care, Faq, BlogIndex, BlogPost } from './pages/Content.jsx';
 import { useRouteSeo } from './lib/useSeo.js';
 import { useLivePrices } from './lib/livePrices.js';
+import Fx from './components/Fx.jsx';
 import ChatWidget from './components/ChatWidget.jsx';
 
 const BlogRoute = () => <BlogPost slug={useParams().slug} />;
@@ -85,6 +86,7 @@ export default function App() {
       <PrivacyNotice />
       <Toaster />
       <ChatWidget />
+      <Fx />
     </>
   );
 }

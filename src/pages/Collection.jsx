@@ -18,7 +18,7 @@ export function Collections() {
         <h1 style={{ fontFamily: 'var(--font-body)', fontWeight: 700, fontSize: 'clamp(22px, 3vw, 30px)', marginBottom: 16 }}>Collections</h1>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 14 }}>
           {list.map(({ c, items }) => (
-            <Link key={c.slug} to={`/collection/${c.slug}`} style={{ position: 'relative', aspectRatio: '4 / 3', borderRadius: 16, overflow: 'hidden', background: 'var(--bg3)', color: '#fff', display: 'block' }}>
+            <Link key={c.slug} to={`/collection/${c.slug}`} style={{ position: 'relative', aspectRatio: '4 / 3', borderRadius: 2, overflow: 'hidden', background: 'var(--bg3)', color: '#fff', display: 'block' }}>
               <Img src={items[0].image} sizes="(max-width: 600px) 50vw, 280px" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               <span style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,.75), rgba(0,0,0,.05) 65%)' }} />
               <span style={{ position: 'absolute', left: 16, bottom: 14, right: 16, fontWeight: 700, fontSize: 18 }}>{c.title}<br /><span style={{ fontSize: 12, fontWeight: 500, opacity: .85 }}>{items.length} item{items.length === 1 ? '' : 's'}</span></span>
@@ -51,7 +51,7 @@ export default function Collection() {
             <h1 style={{ fontFamily: 'var(--font-body)', fontWeight: 700, fontSize: 'clamp(24px, 4vw, 36px)', letterSpacing: '-0.01em' }}>{c.title}</h1>
             <p style={{ color: 'var(--muted)', fontSize: 14, marginTop: 4, maxWidth: 560 }}>{c.blurb} · {items.length} item{items.length === 1 ? '' : 's'}</p>
           </div>
-          <select aria-label="Sort" value={sort} onChange={e => setSort(e.target.value)} style={{ background: 'var(--bg)', color: 'var(--text)', border: '1px solid var(--border2)', borderRadius: 8, padding: '9px 12px', fontSize: 13, fontFamily: 'inherit' }}>
+          <select aria-label="Sort" value={sort} onChange={e => setSort(e.target.value)} style={{ background: 'var(--bg)', color: 'var(--text)', border: '1px solid var(--border2)', borderRadius: 2, padding: '9px 12px', fontSize: 13, fontFamily: 'inherit' }}>
             {Object.entries(SORTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
           </select>
         </div>

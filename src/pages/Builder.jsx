@@ -35,7 +35,7 @@ export default function Builder() {
         <div role="tablist" aria-label="Part of the outfit" style={{ display: 'flex', gap: 6, overflowX: 'auto', paddingBottom: 6 }}>
           {SLOTS.map(s => (
             <button key={s} role="tab" type="button" aria-selected={slot === s} onClick={() => setSlot(s)}
-              style={{ flex: '0 0 auto', minHeight: 40, padding: '0 14px', borderRadius: 20, cursor: 'pointer', fontFamily: 'inherit', border: `1px solid ${slot === s ? 'var(--red)' : 'var(--border2)'}`, background: slot === s ? 'var(--red-dim)' : 'transparent', color: 'var(--text)' }}>
+              style={{ flex: '0 0 auto', minHeight: 40, padding: '0 14px', borderRadius: 2, cursor: 'pointer', fontFamily: 'inherit', border: `1px solid ${slot === s ? 'var(--red)' : 'var(--border2)'}`, background: slot === s ? 'var(--red-dim)' : 'transparent', color: 'var(--text)' }}>
               {SLOT_LABEL[s]}{sel[s] ? ' ✓' : ''}
             </button>
           ))}
@@ -46,7 +46,7 @@ export default function Builder() {
             const on = sel[slot]?.id === p.id;
             return (
               <button key={p.id} role="option" aria-selected={on} type="button" onClick={() => set(slot, on ? null : p)} aria-label={`${p.name.replace('[SAMPLE] ', '')}, ${showsPrice(p) ? inr(unitPrice(p)) : `on ${p.platform}`}${on ? ', selected' : ''}`}
-                style={{ flex: '0 0 120px', textAlign: 'left', padding: 0, cursor: 'pointer', fontFamily: 'inherit', background: 'var(--bg2)', color: 'var(--text)', borderRadius: 10, overflow: 'hidden', border: `2px solid ${on ? 'var(--red)' : 'var(--border)'}` }}>
+                style={{ flex: '0 0 120px', textAlign: 'left', padding: 0, cursor: 'pointer', fontFamily: 'inherit', background: 'var(--bg2)', color: 'var(--text)', borderRadius: 2, overflow: 'hidden', border: `2px solid ${on ? 'var(--red)' : 'var(--border)'}` }}>
                 <Img src={p.image} sizes="120px" widths={[240, 360]} style={{ width: '100%', height: 150, objectFit: 'cover', display: 'block' }} />
                 <div style={{ padding: '6px 8px', fontSize: 12 }}><div style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.name.replace('[SAMPLE] ', '')}</div>{' '}<div style={{ color: 'var(--muted)' }}>{showsPrice(p) ? inr(unitPrice(p)) : `on ${p.platform}`}</div></div>
               </button>
@@ -59,7 +59,7 @@ export default function Builder() {
           <>
             <LookBoard products={chosen} onRemove={(p) => set(p.category, null)} />
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 14, alignItems: 'center' }}>
-              <input aria-label="Name this look" value={name} maxLength={40} onChange={e => setName(e.target.value)} placeholder="Name this look" style={{ flex: '1 1 160px', minHeight: 44, background: 'var(--bg2)', color: 'var(--text)', border: '1px solid var(--border2)', borderRadius: 8, padding: '0 12px', fontSize: 14 }} />
+              <input aria-label="Name this look" value={name} maxLength={40} onChange={e => setName(e.target.value)} placeholder="Name this look" style={{ flex: '1 1 160px', minHeight: 44, background: 'var(--bg2)', color: 'var(--text)', border: '1px solid var(--border2)', borderRadius: 2, padding: '0 12px', fontSize: 14 }} />
               <button type="button" className="btn" onClick={save} style={{ minHeight: 42 }}>Save look</button>
               <button type="button" className="btn" onClick={share} style={{ minHeight: 42 }}>Copy link</button>
             </div>

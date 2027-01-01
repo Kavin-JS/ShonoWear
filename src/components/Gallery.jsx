@@ -26,7 +26,7 @@ export default function Gallery({ images, alt, overlay }) {
 
   return (
     <div style={{ display: 'grid', gap: 10, width: '100%', maxWidth: 560 }}>
-      <div style={{ position: 'relative', borderRadius: 16, overflow: 'hidden', background: 'var(--bg3)', aspectRatio: '3 / 4' }}>
+      <div style={{ position: 'relative', borderRadius: 2, overflow: 'hidden', background: 'var(--bg3)', aspectRatio: '3 / 4' }}>
         <div ref={track} onScroll={onScroll} className="hide-scroll" style={{ display: 'flex', height: '100%', overflowX: 'auto', scrollSnapType: 'x mandatory' }}>
           {list.map((src, k) => (
             <button key={src + k} type="button" aria-label={`Open photo ${k + 1} of ${n} full screen`} onClick={() => setBox(true)}
@@ -55,7 +55,7 @@ export default function Gallery({ images, alt, overlay }) {
         <div style={{ display: 'flex', gap: 8, overflowX: 'auto' }} className="hide-scroll" role="group" aria-label="Photo thumbnails">
           {list.map((src, k) => (
             <button key={src + k} type="button" aria-label={`Show photo ${k + 1}`} aria-current={k === i} onClick={() => go(k)}
-              style={{ flex: '0 0 64px', aspectRatio: '3 / 4', borderRadius: 8, overflow: 'hidden', padding: 0, cursor: 'pointer', background: 'var(--bg3)', border: `2px solid ${k === i ? 'var(--red)' : 'transparent'}` }}>
+              style={{ flex: '0 0 64px', aspectRatio: '3 / 4', borderRadius: 2, overflow: 'hidden', padding: 0, cursor: 'pointer', background: 'var(--bg3)', border: `2px solid ${k === i ? 'var(--red)' : 'transparent'}` }}>
               <Img src={src} sizes="80px" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             </button>
           ))}
@@ -90,7 +90,7 @@ function Lightbox({ list, start, alt, onClose }) {
   return (
     <div role="dialog" aria-modal="true" aria-label={`${alt}, photo ${k + 1} of ${n}`} style={{ position: 'fixed', inset: 0, zIndex: 300, background: 'rgba(0,0,0,.92)', display: 'grid', placeItems: 'center' }}>
       <button ref={close} type="button" aria-label="Close" onClick={() => onClose(k)} style={{ position: 'absolute', top: 14, right: 14, width: 44, height: 44, borderRadius: '50%', border: 'none', cursor: 'pointer', background: 'rgba(255,255,255,.15)', color: '#fff', display: 'grid', placeItems: 'center' }}><Close /></button>
-      <div onClick={(e) => setZ(z ? null : pt(e))} onMouseMove={(e) => z && setZ(pt(e))} style={{ width: 'min(92vw, 70vh * 0.75)', maxHeight: '88vh', aspectRatio: '3 / 4', overflow: 'hidden', cursor: z ? 'zoom-out' : 'zoom-in', borderRadius: 8 }}>
+      <div onClick={(e) => setZ(z ? null : pt(e))} onMouseMove={(e) => z && setZ(pt(e))} style={{ width: 'min(92vw, 70vh * 0.75)', maxHeight: '88vh', aspectRatio: '3 / 4', overflow: 'hidden', cursor: z ? 'zoom-out' : 'zoom-in', borderRadius: 2 }}>
         <img src={list[k]} alt={`${alt}, photo ${k + 1}`} style={{ width: '100%', height: '100%', objectFit: 'contain', transform: z ? 'scale(2.4)' : 'none', transformOrigin: z ? `${z.x}% ${z.y}%` : '50% 50%', transition: z ? 'none' : 'transform .2s' }} />
       </div>
       {n > 1 && <>

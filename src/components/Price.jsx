@@ -38,7 +38,7 @@ export function SaleBanner({ product }) {
   const sale = saleFor(product);
   if (!sale) return null;
   return (
-    <div role="status" style={{ background: 'var(--red-dim)', border: '1px solid var(--red)', borderRadius: 10, padding: '8px 12px', fontSize: 13, display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
+    <div role="status" style={{ background: 'var(--red-dim)', border: '1px solid var(--red)', borderRadius: 2, padding: '8px 12px', fontSize: 13, display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
       <strong>⚡ {sale.title}</strong>
       <Countdown endsAt={sale.endsAt} style={{ fontVariantNumeric: 'tabular-nums' }} />
     </div>

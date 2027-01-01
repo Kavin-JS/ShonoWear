@@ -58,9 +58,9 @@ function SearchBox() {
         role="combobox" aria-expanded={open && results.length > 0} aria-controls="search-list" aria-autocomplete="list"
         aria-activedescendant={active >= 0 ? `sr-${active}` : undefined}
         onChange={e => { setQ(e.target.value); setOpen(true); setActive(-1); }} onFocus={() => setOpen(true)} onKeyDown={onKey}
-        style={{ width: '100%', height: 44, borderRadius: 10, border: '1px solid var(--border)', background: 'var(--bg2)', color: 'var(--text)', padding: '0 14px 0 44px', fontSize: 14, fontFamily: 'inherit' }} />
+        style={{ width: '100%', height: 44, borderRadius: 2, border: '1.5px solid var(--text)', background: 'var(--surface)', color: 'var(--text)', padding: '0 14px 0 44px', fontSize: 14, fontFamily: 'inherit' }} />
       {open && results.length > 0 && (
-        <ul id="search-list" role="listbox" style={{ position: 'absolute', top: 50, left: 0, right: 0, listStyle: 'none', background: 'var(--bg)', border: '1px solid var(--border)', borderRadius: 12, boxShadow: 'var(--shadow-lg)', overflow: 'hidden', zIndex: 130 }}>
+        <ul id="search-list" role="listbox" style={{ position: 'absolute', top: 50, left: 0, right: 0, listStyle: 'none', background: 'var(--bg)', border: '1px solid var(--border)', borderRadius: 2, boxShadow: 'var(--shadow-lg)', overflow: 'hidden', zIndex: 130 }}>
           {results.map((p, i) => (
             <li key={p.id} id={`sr-${i}`} role="option" aria-selected={i === active}>
               <button type="button" onClick={() => go(`/product/${p.id}`)} onMouseEnter={() => setActive(i)}
@@ -82,7 +82,7 @@ function IconLink({ to, label, count, children, hideOnMobile }) {
   const t = useT(); label = t(label);
   return (
     <Link to={to} aria-label={count ? `${label}, ${count} items` : label} className={hideOnMobile ? 'hdr-hide-mobile' : undefined}
-      style={{ position: 'relative', display: 'grid', placeItems: 'center', width: 42, height: 42, borderRadius: 10, color: 'var(--text)' }}>
+      style={{ position: 'relative', display: 'grid', placeItems: 'center', width: 42, height: 42, borderRadius: 2, color: 'var(--text)' }}>
       {children}
       {count > 0 && <span key={count} className="bump" style={{ position: 'absolute', top: 3, right: 2, minWidth: 17, height: 17, borderRadius: 9, background: 'var(--red)', color: '#fff', fontSize: 10, fontWeight: 700, display: 'grid', placeItems: 'center', padding: '0 4px' }}>{count}</span>}
     </Link>
@@ -104,12 +104,12 @@ export default function Navbar() {
   return (
     <>
       <a href="#main" className="skip-link" onClick={e => { const m = document.getElementById("main"); if (m) { e.preventDefault(); if (!m.hasAttribute("tabindex")) m.setAttribute("tabindex", "-1"); m.focus({ preventScroll: true }); m.scrollIntoView(); } }}>{t('Skip to content')}</a>
-      <div style={{ background: 'var(--text)', color: 'var(--bg)', fontSize: 12, textAlign: 'center', padding: '7px 16px', letterSpacing: '0.02em' }}>
+      <div style={{ background: '#c00e2e', color: '#fff', fontSize: 12, textAlign: 'center', padding: '7px 16px', letterSpacing: '0.02em' }}>
         {SELLS_OWN
           ? <>{t('Free shipping over {amount} on items we ship', { amount: inr(STORE.freeShippingOver) })}<span className="hdr-hide-mobile"> · {t('{days}-day returns', { days: STORE.returnDays })} · {t('Secure payments')}</span></>
           : t('Free outfit stylist. Buy each piece on Amazon or Myntra.')}
       </div>
-      <header style={{ position: 'sticky', top: 0, zIndex: 100, background: 'var(--bg)', borderBottom: '1px solid var(--border)' }}>
+      <header style={{ position: 'sticky', top: 0, zIndex: 100, background: 'var(--bg)', borderBottom: '2px solid var(--text)' }}>
         <div className="container" style={{ display: 'flex', alignItems: 'center', gap: 16, height: 64, flexWrap: 'wrap' }}>
           <Link to="/" aria-label="Shonowear home" style={{ flexShrink: 0, lineHeight: 1 }}>
             <Logo height={30} />
@@ -122,7 +122,7 @@ export default function Navbar() {
             <IconLink to="/bag" label="Bag" count={bag}><Bag /></IconLink>
           </div>
         </div>
-        <nav aria-label="Categories" className="container hide-scroll" style={{ display: 'flex', gap: 22, overflowX: 'auto', alignItems: 'center' }}>
+        <nav aria-label="Categories" className="container hide-scroll cat-bar" style={{ display: 'flex', gap: 22, overflowX: 'auto', alignItems: 'center' }}>
           {catLink('/shop', t('All'))}
           {Object.entries(CATEGORY_LABELS).map(([k, label]) => (
             <Link key={k} to={`/shop?cat=${k}`} style={{ flexShrink: 0, fontSize: 13, fontWeight: 500, padding: '12px 2px', whiteSpace: 'nowrap', color: 'var(--muted)', borderBottom: '2px solid transparent' }}>{t(label)}</Link>

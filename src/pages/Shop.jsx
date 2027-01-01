@@ -51,7 +51,7 @@ export default function Shop() {
 
   const sort = (
     <select aria-label="Sort" value={f.sort} onChange={e => set({ sort: e.target.value })}
-      style={{ background: 'var(--bg)', color: 'var(--text)', border: '1px solid var(--border2)', borderRadius: 8, padding: '9px 12px', fontSize: 13, fontFamily: 'inherit' }}>
+      style={{ background: 'var(--bg)', color: 'var(--text)', border: '1px solid var(--border2)', borderRadius: 2, padding: '9px 12px', fontSize: 13, fontFamily: 'inherit' }}>
       {Object.entries(SORTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
     </select>
   );

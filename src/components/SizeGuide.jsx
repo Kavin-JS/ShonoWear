@@ -3,7 +3,7 @@ import { chartFor, suggestSize } from '../lib/sizeGuide.js';
 import { sizesOf } from '../lib/store.js';
 import { Close } from './Icons.jsx';
 
-const inp = { width: '100%', background: 'var(--bg2)', color: 'var(--text)', border: '1px solid var(--border2)', borderRadius: 8, padding: '10px 12px', fontSize: 14, fontFamily: 'inherit' };
+const inp = { width: '100%', background: 'var(--bg2)', color: 'var(--text)', border: '1px solid var(--border2)', borderRadius: 2, padding: '10px 12px', fontSize: 14, fontFamily: 'inherit' };
 
 function savedBody() {
   try { const p = JSON.parse(sessionStorage.getItem('shonowear_profile') || 'null'); return p ? { height: p.height || '', weight: p.weight || '' } : {}; } catch { return {}; }
@@ -31,7 +31,7 @@ export default function SizeGuide({ product, onPick, onClose }) {
   return (
     <div role="dialog" aria-modal="true" aria-label="Size guide" style={{ position: 'fixed', inset: 0, zIndex: 250, display: 'grid', placeItems: 'center', padding: 12 }}>
       <div onClick={onClose} style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,.55)' }} />
-      <div style={{ position: 'relative', background: 'var(--bg)', color: 'var(--text)', borderRadius: 16, width: 'min(520px, 100%)', maxHeight: '90vh', overflowY: 'auto', padding: 22, boxShadow: 'var(--shadow-lg)' }}>
+      <div style={{ position: 'relative', background: 'var(--bg)', color: 'var(--text)', borderRadius: 2, width: 'min(520px, 100%)', maxHeight: '90vh', overflowY: 'auto', padding: 22, boxShadow: 'var(--shadow-lg)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
           <h2 style={{ fontFamily: 'var(--font-body)', fontWeight: 700, fontSize: 20 }}>Size guide</h2>
           <button ref={closeRef} type="button" aria-label="Close size guide" onClick={onClose} style={{ background: 'none', border: 'none', color: 'var(--text)', cursor: 'pointer' }}><Close /></button>
@@ -69,7 +69,7 @@ export default function SizeGuide({ product, onPick, onClose }) {
             <button type="submit" className="btn-primary">Suggest a size</button>
             {res?.error && <p role="alert" style={{ color: 'var(--red-text)', fontSize: 13 }}>{res.error}</p>}
             {res?.size && (
-              <div role="status" style={{ background: 'var(--red-dim)', borderRadius: 10, padding: 14, fontSize: 14 }}>
+              <div role="status" style={{ background: 'var(--red-dim)', borderRadius: 2, padding: 14, fontSize: 14 }}>
                 We'd suggest <strong>{res.size}</strong> <span style={{ color: 'var(--muted)' }}>(based on {res.basis})</span>.
                 {res.note && <div style={{ fontSize: 12, marginTop: 4 }}>{res.note}</div>}
                 <div style={{ marginTop: 10 }}><button type="button" className="btn-ghost" onClick={() => { onPick(res.size); onClose(); }}>Select size {res.size}</button></div>

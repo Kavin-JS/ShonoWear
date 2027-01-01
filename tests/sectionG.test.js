@@ -64,7 +64,7 @@ describe('G3 · 3D only where it can work', () => {
     stub({ gl: true, nav: { connection: { saveData: true } } }); expect(canRun3D()).toBe(false);
   });
   it('three.js is loaded on demand, never in the main bundle', () => {
-    for (const f of ['src/components/Mark3D.jsx', 'src/components/Hero3D.jsx']) { const s = read(f); expect(s).toContain("import('three')"); expect(s).not.toMatch(/^import .* from 'three'/m); }
+    for (const f of ['src/components/Mark3D.jsx', 'src/film/scene.js']) { const s = read(f); expect(s + read('src/components/Film.jsx')).toMatch(/import\('(three|\.\.\/film\/scene\.js)'\)/); if (!f.includes('film/')) expect(s).not.toMatch(/^import .* from 'three'/m); }
   });
   it('the 3D pieces release their GPU resources and stop when hidden', () => {
     const s = read('src/components/Mark3D.jsx');

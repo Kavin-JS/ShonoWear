@@ -14,7 +14,7 @@ export default function Footer() {
   const { pathname } = useLocation();
   if (pathname.startsWith('/admin')) return null;
   return (
-    <footer style={{ borderTop: '1px solid var(--border)', marginTop: 40, background: 'var(--bg2)' }}>
+    <footer className="site-footer" style={{ marginTop: 40 }}>
       <div className="container" style={{ paddingTop: 40, paddingBottom: 28, display: 'grid', gap: 28, gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))' }}>
         <div style={{ gridColumn: 'span 2', minWidth: 200 }}>
           <Logo height={28} />
@@ -52,6 +52,7 @@ export default function Footer() {
           <span>Amazon and Myntra links are affiliate links. {AMAZON_STATEMENT}</span>
         </div>
       </div>
+      <div className="wordmark" aria-hidden="true">SHONOWEAR</div>
     </footer>
   );
 }

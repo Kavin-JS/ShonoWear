@@ -14,7 +14,7 @@ function Tab({ to, label, icon, badge, end, primary }) {
       })}>
       {primary
         ? <span style={{ width: 44, height: 44, marginTop: -18, borderRadius: '50%', background: 'var(--red)', color: '#fff', display: 'grid', placeItems: 'center', boxShadow: '0 6px 16px var(--red-glow)' }}>{icon}</span>
-        : <span style={{ position: 'relative', display: 'grid' }}>{icon}{badge > 0 && <span key={badge} className="bump" style={{ position: 'absolute', top: -4, right: -8, minWidth: 16, height: 16, borderRadius: 8, background: 'var(--red)', color: '#fff', fontSize: 10, fontWeight: 700, display: 'grid', placeItems: 'center', padding: '0 4px' }}>{badge}</span>}</span>}
+        : <span style={{ position: 'relative', display: 'grid' }}>{icon}{badge > 0 && <span key={badge} className="bump" style={{ position: 'absolute', top: -4, right: -8, minWidth: 16, height: 16, borderRadius: 2, background: 'var(--red)', color: '#fff', fontSize: 10, fontWeight: 700, display: 'grid', placeItems: 'center', padding: '0 4px' }}>{badge}</span>}</span>}
       {label}
     </NavLink>
   );

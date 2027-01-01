@@ -87,7 +87,7 @@ export default function Order() {
         {err && !order && <p role="alert" style={{ color: 'var(--muted)' }}>{err}</p>}
         {pending && <p role="status" style={{ color: 'var(--muted)', marginBottom: '16px' }}>We're confirming your payment. If you were charged, this page updates by itself and we'll email you. Please don't pay twice.</p>}
         {order && PLACED.includes(order.status) && order.kind === 'giftcard' && (
-          <div style={{ border: '1px solid var(--border2)', borderRadius: 12, padding: 16, marginBottom: 16 }}>
+          <div style={{ border: '1px solid var(--border2)', borderRadius: 2, padding: 16, marginBottom: 16 }}>
             <p style={{ color: 'var(--muted)', fontSize: 14, marginBottom: 8 }}>Your gift card is ready and has been emailed to the person you chose. Keep this code too:</p>
             {order.giftCode ? <div style={{ fontSize: 24, letterSpacing: 2, fontWeight: 700 }} aria-label="Gift card code">{order.giftCode}</div> : <p role="status">Preparing your code…</p>}
             <p style={{ fontSize: 12, color: 'var(--muted2)', marginTop: 8 }}>Anyone with the code can spend it, so share it only with the person it is for.</p>
@@ -101,7 +101,7 @@ export default function Order() {
           </p>
         )}
         {order?.referralCode && order.kind !== 'giftcard' && (
-          <div style={{ border: '1px dashed var(--border2)', borderRadius: 12, padding: 14, marginBottom: 16, fontSize: 14 }}>
+          <div style={{ border: '1px dashed var(--border2)', borderRadius: 2, padding: 14, marginBottom: 16, fontSize: 14 }}>
             <strong>Share and earn.</strong> Give a friend your code <strong style={{ letterSpacing: 1 }}>{order.referralCode}</strong>: they get {inr(STORE.referral.friendOff)} off a first order over {inr(STORE.referral.minSubtotal)}, and you get {inr(STORE.referral.referrerReward)} store credit once their order is delivered.
           </div>
         )}

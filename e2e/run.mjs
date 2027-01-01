@@ -134,11 +134,11 @@ try {
   await page.waitForSelector('text=could not find');
   ok('unknown order shows friendly message', true);
 
-  // mobile: hero skipped, no horizontal scroll
+  // mobile: the home film runs, no horizontal scroll
   const m = await browser.newContext({ viewport: { width: 390, height: 800 }, isMobile: true });
   const mp = await m.newPage();
   await mp.goto(BASE + '/'); await mp.waitForTimeout(1500);
-  ok('mobile: no 3D canvas', !(await mp.evaluate(() => Boolean(document.querySelector('[data-hero3d] canvas')))));
+  ok('mobile: film canvas lets the page scroll by touch', await mp.evaluate(() => { const c = document.querySelector('[data-hero3d] canvas'); return !c || c.style.touchAction === 'pan-y'; }));
   for (const p of ['/', '/shop', '/bag', '/checkout', '/product/own-sample-tee']) {
     await mp.goto(BASE + p); await mp.waitForTimeout(500);
     ok(`mobile: no horizontal overflow ${p}`, await mp.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));

@@ -45,8 +45,8 @@ export default function LookBoard({ products, onRemove }) {
       {products.map(p => {
         const own = isOwn(p), pre = preorderDate(p);
         return (
-          <article key={p.id} style={{ display: 'grid', gridTemplateColumns: '84px 1fr', gap: 12, background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 12, padding: 10 }}>
-            <Link to={`/product/${p.id}`} aria-label={p.name}><Img src={p.image} sizes="84px" widths={[168, 252]} style={{ width: 84, height: 112, objectFit: 'cover', borderRadius: 8, display: 'block', background: 'var(--bg3)' }} /></Link>
+          <article key={p.id} style={{ display: 'grid', gridTemplateColumns: '84px 1fr', gap: 12, background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 2, padding: 10 }}>
+            <Link to={`/product/${p.id}`} aria-label={p.name}><Img src={p.image} sizes="84px" widths={[168, 252]} style={{ width: 84, height: 112, objectFit: 'cover', borderRadius: 2, display: 'block', background: 'var(--bg3)' }} /></Link>
             <div style={{ minWidth: 0 }}>
               <Link to={`/product/${p.id}`} style={{ fontWeight: 600, fontSize: 14 }}>{p.name}</Link>
               <div style={{ fontSize: 13, margin: '2px 0 6px' }}>{showsPrice(p) ? inr(unitPrice(p)) : 'See price'}{unitPrice(p) < p.price && <s style={{ color: 'var(--muted2)', marginLeft: 6 }}>{inr(p.price)}</s>} <span style={{ color: 'var(--muted2)' }}>{showsPrice(p) ? '· ' : ''}{own ? 'ships from us' : `on ${p.platform}`}</span></div>
@@ -56,7 +56,7 @@ export default function LookBoard({ products, onRemove }) {
                   {sizesOf(p).map(s => {
                     const out = !!stock && left(p.id, s) <= 0;
                     return <button key={s} type="button" disabled={out} aria-pressed={sizes[p.id] === s} onClick={() => setSizes(v => ({ ...v, [p.id]: s }))}
-                      style={{ minWidth: 44, minHeight: 36, borderRadius: 6, cursor: out ? 'not-allowed' : 'pointer', fontSize: 13, border: `1px solid ${sizes[p.id] === s ? 'var(--red)' : 'var(--border2)'}`, background: sizes[p.id] === s ? 'var(--red-dim)' : 'transparent', color: out ? 'var(--muted2)' : 'var(--text)', textDecoration: out ? 'line-through' : 'none' }}>{s}</button>;
+                      style={{ minWidth: 44, minHeight: 36, borderRadius: 2, cursor: out ? 'not-allowed' : 'pointer', fontSize: 13, border: `1px solid ${sizes[p.id] === s ? 'var(--red)' : 'var(--border2)'}`, background: sizes[p.id] === s ? 'var(--red-dim)' : 'transparent', color: out ? 'var(--muted2)' : 'var(--text)', textDecoration: out ? 'line-through' : 'none' }}>{s}</button>;
                   })}
                 </div>
               ) : (
@@ -69,7 +69,7 @@ export default function LookBoard({ products, onRemove }) {
       })}
 
       {products.length > 0 && (
-        <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 12, padding: 14, display: 'grid', gap: 6, fontSize: 14 }} aria-live="polite">
+        <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 2, padding: 14, display: 'grid', gap: 6, fontSize: 14 }} aria-live="polite">
           {sum.ownCount > 0 && (<>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}><span>Ships from us ({sum.ownCount})</span><span>{inr(sum.ownItemsSubtotal)}</span></div>
             {t.discount > 0 && <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--ok, #3ddc84)' }}><span>Bundle discount</span><span>−{inr(t.discount)}</span></div>}

@@ -1,11 +1,10 @@
 import { useState } from 'react';
 import { Analytics } from '../lib/analytics.js';
-import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import Hero3D from '../components/Hero3D.jsx';
+import Film from '../components/Film.jsx';
 import Rail from '../components/Rail.jsx';
 import RecentlyViewed from '../components/RecentlyViewed.jsx';
-import { Chevron, Truck, Shield, Return, Rupee } from '../components/Icons.jsx';
+import { Truck, Shield, Return, Rupee } from '../components/Icons.jsx';
 import { catalog } from '../data/catalog.js';
 import { collections } from '../data/collections.js';
 import { STORE, SELLS_OWN } from '../data/storeConfig.js';
@@ -114,59 +113,6 @@ function EmailCapture() {
 
 const pickImg = (fn) => (catalog.find(fn) || catalog[0]).image;
 const UNDER = catalog.filter(p => showsPrice(p) && p.price <= 1000);
-const SLIDES = [
-  { id: 'stylist', kicker: 'AI Stylist · free', title: ['Your body.', 'Your vibe.', 'Your outfit.'], text: 'Tell us your build, skin tone and budget. Get complete head-to-toe looks from real products.', cta: 'Get my outfits', to: '/upload', img: pickImg(p => p.tags.includes('streetwear')), bg: 'linear-gradient(120deg,#0b0b14 0%,#1a1030 60%,#3a0d1f 100%)', hero3d: true },
-  { id: 'under', kicker: 'Budget picks', title: ['Looks under', '₹1,000.'], text: 'Tees, caps and more that don\'t cost the earth.', cta: 'Shop under ₹1,000', to: '/shop?max=1000', img: pickImg(p => p.price <= 1000 && p.category === 'top'), bg: 'linear-gradient(120deg,#e8153a 0%,#b50f2c 100%)' },
-  { id: 'street', kicker: 'Streetwear', title: ['Street', 'essentials.'], text: 'Oversized fits, cargos and sneakers that go together.', cta: 'Shop streetwear', to: '/shop?style=streetwear', img: pickImg(p => p.category === 'footwear'), bg: 'linear-gradient(120deg,#10213f 0%,#0b0b14 100%)' },
-].filter(s => s.id !== 'under' || UNDER.length);
-
-function Banner() {
-  const track = useRef(null);
-  const [i, setI] = useState(0);
-  const paused = useRef(false);
-  const go = (n) => { const el = track.current; if (!el) return; const k = (n + SLIDES.length) % SLIDES.length; el.scrollTo({ left: k * el.clientWidth, behavior: 'smooth' }); };
-  useEffect(() => {
-    const el = track.current; if (!el) return undefined;
-    const onScroll = () => setI(Math.round(el.scrollLeft / Math.max(1, el.clientWidth)));
-    el.addEventListener('scroll', onScroll, { passive: true });
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const t = still ? null : setInterval(() => { if (!paused.current && !document.hidden) go(Math.round(el.scrollLeft / el.clientWidth) + 1); }, 6000);
-    return () => { el.removeEventListener('scroll', onScroll); if (t) clearInterval(t); };
-  }, []);
-  return (
-    <section aria-roledescription="carousel" aria-label="Featured" style={{ position: 'relative' }}
-      onMouseEnter={() => { paused.current = true; }} onMouseLeave={() => { paused.current = false; }} onFocus={() => { paused.current = true; }} onBlur={() => { paused.current = false; }}>
-      <div ref={track} className="hide-scroll" style={{ display: 'flex', overflowX: 'auto', scrollSnapType: 'x mandatory' }}>
-        {SLIDES.map((s, k) => (
-          <div key={s.id} role="group" aria-roledescription="slide" aria-label={`${k + 1} of ${SLIDES.length}`} className="banner-slide"
-            style={{ flex: '0 0 100%', scrollSnapAlign: 'start', background: s.bg, color: '#fff', position: 'relative', overflow: 'hidden' }}>
-            {s.hero3d && <Hero3D />}
-            <div className="container banner-inner">
-              <div style={{ position: 'relative', zIndex: 1, maxWidth: 520 }}>
-                <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', opacity: .85, marginBottom: 14 }}>{s.kicker}</div>
-                {(() => { const H = k === 0 ? 'h1' : 'h2'; return <H style={{ fontSize: 'clamp(52px, 8vw, 104px)', lineHeight: .92, marginBottom: 16 }}>{s.title.map((t, n) => <span key={n} style={{ display: 'block' }}>{t}</span>)}</H>; })()}
-                <p style={{ fontSize: 'clamp(14px, 1.6vw, 17px)', opacity: .9, maxWidth: 440, marginBottom: 24, lineHeight: 1.6 }}>{s.text}</p>
-                <Link to={s.to} className="btn-primary" style={{ background: '#fff', color: '#14141f', borderColor: '#fff' }}>{s.cta} <Chevron /></Link>
-              </div>
-              <Img src={s.img} className="banner-img" priority={!k} sizes="100vw" widths={[640, 960, 1280, 1600]} />
-            </div>
-          </div>
-        ))}
-      </div>
-      <div style={{ position: 'absolute', bottom: 14, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 8 }}>
-        {SLIDES.map((s, k) => <button key={s.id} type="button" aria-label={`Go to slide ${k + 1}`} aria-current={i === k} onClick={() => go(k)} style={{ width: i === k ? 24 : 8, height: 8, borderRadius: 4, border: 'none', cursor: 'pointer', background: i === k ? '#fff' : 'rgba(255,255,255,.5)', transition: 'width .25s' }} />)}
-      </div>
-      <style>{`
-        .banner-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 440px; padding-top: 40px; padding-bottom: 56px; }
-        .banner-img { width: min(34vw, 380px); aspect-ratio: 3/4; object-fit: cover; border-radius: 20px; box-shadow: 0 30px 80px rgba(0,0,0,.45); transform: rotate(3deg); position: relative; z-index: 1; }
-        @media (max-width: 768px) {
-          .banner-inner { min-height: 0; padding-top: 28px; padding-bottom: 52px; }
-          .banner-img { position: absolute !important; right: -34px; bottom: 30px; width: 44vw; opacity: .5; transform: rotate(6deg); z-index: 0 !important; }
-        }
-      `}</style>
-    </section>
-  );
-}
 
 const OCCASIONS = [
   ['casual', 'Everyday casual', p => p.occasion?.includes?.('casual') || p.tags.includes('casual')],
@@ -198,20 +144,24 @@ export default function Home() {
 
   return (
     <main id="main">
-      <Banner />
+      <Film under={UNDER.length > 0} />
 
       <section className="container" style={{ marginTop: 28 }} aria-label="Shop by category">
         <div className="rail hide-scroll" style={{ gap: 18, justifyContent: 'flex-start' }}>
           {cats.map(([k, label, img]) => (
             <Link key={k} to={`/shop?cat=${k}`} style={{ textAlign: 'center', width: 86 }}>
-              <span style={{ display: 'block', width: 76, height: 76, margin: '0 auto 8px', borderRadius: '50%', overflow: 'hidden', background: 'var(--bg3)', border: '2px solid var(--border)' }}>
+              <span style={{ display: 'block', width: 76, height: 92, margin: '0 auto 8px', overflow: 'hidden', background: 'var(--bg3)' }} className="tile">
                 {img && <Img src={img} sizes="(max-width: 600px) 50vw, 280px" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />}
               </span>
-              <span style={{ fontSize: 12, fontWeight: 500 }}>{label}</span>
+              <span style={{ fontSize: 11, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em' }}>{label}</span>
             </Link>
           ))}
         </div>
       </section>
+
+      <div className="fx-marquee" aria-hidden="true">
+        <div>{[0, 1].map(k => <span key={k}>Your body ✦ your vibe ✦ your outfit ✦ street essentials ✦ made for India ✦&nbsp;</span>)}</div>
+      </div>
 
       <RecentlyViewed />
       {sale && <Rail title="⚡ Flash sale" hint={<Countdown endsAt={sale.endsAt} prefix="Ends in " />} to="/collection/flash-sale" items={onSale} />}
@@ -221,15 +171,15 @@ export default function Home() {
 
       <section className="container" style={{ marginTop: 44 }} aria-label="Collections">
         <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 14 }}>
-          <h2 className="section-title" style={{ fontFamily: 'var(--font-body)' }}>{t('Collections')}</h2>
+          <h2 className="section-title">{t('Collections')}</h2>
           <Link to="/collections" style={{ fontSize: 13, fontWeight: 600, color: 'var(--red-text)' }}>{t('View all')}</Link>
         </div>
         <div className="rail hide-scroll">
           {collections.map(c => ({ c, items: catalog.filter(c.match) })).filter(x => x.items.length).map(({ c, items }) => (
-            <Link key={c.slug} to={`/collection/${c.slug}`} style={{ width: 200, position: 'relative', aspectRatio: '4 / 5', borderRadius: 16, overflow: 'hidden', background: 'var(--bg3)', color: '#fff', display: 'block' }}>
+            <Link key={c.slug} to={`/collection/${c.slug}`} className="tile" style={{ width: 200, position: 'relative', aspectRatio: '4 / 5', overflow: 'hidden', background: 'var(--bg3)', color: '#fff', display: 'block' }}>
               <Img src={items[0].image} sizes="(max-width: 600px) 50vw, 280px" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               <span style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,.75), rgba(0,0,0,.05) 60%)' }} />
-              <span style={{ position: 'absolute', left: 14, bottom: 12, right: 12, fontWeight: 700, fontSize: 16 }}>{c.title}</span>
+              <span style={{ position: 'absolute', left: 14, bottom: 12, right: 12, font: '400 30px/1 var(--font-display)', textTransform: 'uppercase' }}>{c.title}</span>
             </Link>
           ))}
         </div>
@@ -238,7 +188,7 @@ export default function Home() {
       {homeLooks.length > 0 && (
         <Reveal as="section" className="container" style={{ marginTop: 44 }} aria-label="Shop the look">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 14 }}>
-            <h2 className="section-title" style={{ fontFamily: 'var(--font-body)' }}>Shop the look</h2>
+            <h2 className="section-title">Shop the look</h2>
             <Link to="/looks" style={{ fontSize: 13 }}>{t('View all')}</Link>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 14 }}>
@@ -248,23 +198,23 @@ export default function Home() {
       )}
 
       <Reveal as="section" className="container" style={{ marginTop: 44 }} aria-label="Shop by occasion">
-        <h2 className="section-title" style={{ fontFamily: 'var(--font-body)', marginBottom: 14 }}>{t('Shop by occasion')}</h2>
+        <h2 className="section-title" style={{ marginBottom: 14 }}>{t('Shop by occasion')}</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 14 }}>
           {OCCASIONS.map(([k, label, fn]) => (
-            <Link key={k} to={`/shop?occasion=${k}`} style={{ position: 'relative', aspectRatio: '4 / 3', borderRadius: 16, overflow: 'hidden', background: 'var(--bg3)', color: '#fff', display: 'block' }}>
+            <Link key={k} to={`/shop?occasion=${k}`} className="tile" style={{ position: 'relative', aspectRatio: '4 / 3', overflow: 'hidden', background: 'var(--bg3)', color: '#fff', display: 'block' }}>
               <Img src={pickImg(fn)} sizes="(max-width: 600px) 50vw, 280px" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               <span style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,.05) 60%)' }} />
-              <span style={{ position: 'absolute', left: 16, bottom: 14, fontWeight: 700, fontSize: 17 }}>{label}<br /><span style={{ fontSize: 12, fontWeight: 500, opacity: .85 }}>{t('Shop now →')}</span></span>
+              <span style={{ position: 'absolute', left: 16, bottom: 14, font: '400 32px/1 var(--font-display)', textTransform: 'uppercase' }}>{label}<br /><span style={{ fontSize: 12, fontWeight: 500, opacity: .85 }}>{t('Shop now →')}</span></span>
             </Link>
           ))}
         </div>
       </Reveal>
 
       <section className="container" style={{ marginTop: 44 }} aria-label="AI stylist">
-        <div style={{ borderRadius: 20, background: 'linear-gradient(120deg,#0b0b14,#2a0f2a 70%,#4a0f24)', color: '#fff', padding: 'clamp(24px, 5vw, 48px)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24, flexWrap: 'wrap' }}>
+        <div style={{ background: '#c00e2e', color: '#fff', outline: '2px dashed rgba(255,255,255,.7)', outlineOffset: -12, padding: 'clamp(24px, 5vw, 48px)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24, flexWrap: 'wrap' }}>
           <div style={{ maxWidth: 560 }}>
-            <div style={{ fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#ff7a93', fontWeight: 600, marginBottom: 10 }}>{t('✦ Not sure what to wear?')}</div>
-            <h2 style={{ fontSize: 'clamp(34px, 5vw, 56px)', marginBottom: 12 }}>{t('Let the stylist build it for you')}</h2>
+            <div style={{ fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#fff', fontWeight: 600, marginBottom: 10 }}>{t('✦ Not sure what to wear?')}</div>
+            <h2 style={{ fontSize: 'clamp(44px, 7vw, 92px)', lineHeight: .9, marginBottom: 12 }}>{t('Let the stylist build it for you')}</h2>
             <p style={{ opacity: .85, lineHeight: 1.7, fontSize: 14 }}>Four complete outfits matched to your build, skin tone, occasion and budget. Photos never leave your device. Or just chat with Shono, the assistant in the corner.</p>
           </div>
           <Link to="/upload" className="btn-primary" style={{ background: '#fff', color: '#14141f', borderColor: '#fff' }}>{t('Get my outfits — free')}</Link>
@@ -274,7 +224,7 @@ export default function Home() {
       <section className="container" style={{ marginTop: 44 }} aria-label="Why shop with us">
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 14 }}>
           {TRUST.map(([icon, t, d]) => (
-            <div key={t} style={{ display: 'flex', gap: 14, alignItems: 'center', padding: '16px 18px', border: '1px solid var(--border)', borderRadius: 14, background: 'var(--bg2)' }}>
+            <div key={t} style={{ display: 'flex', gap: 14, alignItems: 'center', padding: '16px 18px', border: '2px dashed var(--stitch)' }}>
               <span style={{ color: 'var(--red-text)' }}>{icon}</span>
               <span style={{ fontSize: 13, lineHeight: 1.4 }}><strong style={{ display: 'block', fontSize: 14 }}>{t}</strong><span style={{ color: 'var(--muted)' }}>{d}</span></span>
             </div>
@@ -283,8 +233,8 @@ export default function Home() {
       </section>
 
       {cfg?.signupsEnabled && <section className="container" style={{ marginTop: 44 }} aria-label="Email updates">
-        <div style={{ border: '1px solid var(--border)', borderRadius: 20, padding: 'clamp(22px, 4vw, 40px)', background: 'var(--bg2)', textAlign: 'center' }}>
-          <h2 className="section-title" style={{ fontFamily: 'var(--font-body)', marginBottom: 6 }}>New drops, straight to your inbox</h2>
+        <div style={{ border: '1px solid var(--border)', borderRadius: 2, padding: 'clamp(22px, 4vw, 40px)', background: 'var(--bg2)', textAlign: 'center' }}>
+          <h2 className="section-title" style={{ marginBottom: 6 }}>New drops, straight to your inbox</h2>
           <p style={{ color: 'var(--muted)', fontSize: 13, marginBottom: 18 }}>No spam. Unsubscribe any time.</p>
           <div style={{ maxWidth: 480, margin: '0 auto' }}><EmailCapture /></div>
         </div>

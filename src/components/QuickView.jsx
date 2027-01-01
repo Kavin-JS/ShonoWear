@@ -32,7 +32,7 @@ export default function QuickView({ product, onClose }) {
   return createPortal(
     <div role="dialog" aria-modal="true" aria-label={`Quick view: ${product.name}`} style={{ position: 'fixed', inset: 0, zIndex: 250, display: 'grid', placeItems: 'center', padding: 12 }}>
       <div onClick={onClose} style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,.55)' }} />
-      <div style={{ position: 'relative', background: 'var(--bg)', color: 'var(--text)', borderRadius: 16, width: 'min(760px, 100%)', maxHeight: '92vh', overflowY: 'auto', boxShadow: 'var(--shadow-lg)', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
+      <div style={{ position: 'relative', background: 'var(--bg)', color: 'var(--text)', borderRadius: 2, width: 'min(760px, 100%)', maxHeight: '92vh', overflowY: 'auto', boxShadow: 'var(--shadow-lg)', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
         <button ref={closeRef} type="button" aria-label="Close quick view" onClick={onClose} style={{ position: 'absolute', top: 10, right: 10, zIndex: 2, width: 36, height: 36, borderRadius: '50%', border: 'none', cursor: 'pointer', background: 'rgba(255,255,255,.92)', color: '#14141f', display: 'grid', placeItems: 'center' }}><Close size={18} /></button>
         <Img src={product.image} alt={product.name} sizes="(max-width: 700px) 90vw, 460px" style={{ width: '100%', height: '100%', maxHeight: 460, objectFit: 'cover', background: 'var(--bg3)' }} />
         <div style={{ padding: 22, display: 'grid', gap: 12, alignContent: 'start' }}>

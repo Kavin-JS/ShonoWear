@@ -15,7 +15,7 @@ export default function InstagramStrip() {
       {safe.length > 0 && (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', gap: 8 }}>
           {safe.map((p, i) => (
-            <a key={i} href={p.url} target="_blank" rel="noopener noreferrer" style={{ aspectRatio: '1', borderRadius: 12, overflow: 'hidden', background: 'var(--bg3)', display: 'block' }}>
+            <a key={i} href={p.url} target="_blank" rel="noopener noreferrer" style={{ aspectRatio: '1', borderRadius: 2, overflow: 'hidden', background: 'var(--bg3)', display: 'block' }}>
               <img src={p.image} alt={p.alt || 'Instagram post'} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             </a>
           ))}

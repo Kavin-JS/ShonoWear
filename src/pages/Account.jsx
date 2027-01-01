@@ -6,7 +6,7 @@ import { acctGet, acctPost, useAccount } from '../lib/account.js';
 import { catalog } from '../data/catalog.js';
 
 const input = { width: '100%', background: 'var(--bg3)', color: 'var(--text)', border: '1px solid var(--border2)', borderRadius: 4, padding: 12, fontSize: 15, fontFamily: 'inherit' };
-const card = { background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 12, padding: 14, display: 'grid', gap: 10 };
+const card = { background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 2, padding: 14, display: 'grid', gap: 10 };
 const byId = new Map(catalog.map(p => [p.id, p]));
 const STATUS = { paid: 'Paid', cod_placed: 'Placed · pay on delivery', shipped: 'Shipped', delivered: 'Delivered' };
 const RET = { requested: 'Waiting for us', approved: 'Approved: send it back', rejected: 'Not approved', received: 'Item received', refunded: 'Refunded', exchanged: 'Exchange sent' };

@@ -19,18 +19,18 @@ export default function NotifyMe({ productId, soldOut }) {
     } catch { setState({ busy: false, ok: false, msg: 'Network problem. Please try again.' }); }
   }
   return (
-    <form onSubmit={submit} aria-label="Back in stock alert" style={{ display: 'grid', gap: 8, border: '1px dashed var(--border2)', borderRadius: 12, padding: 14 }}>
+    <form onSubmit={submit} aria-label="Back in stock alert" style={{ display: 'grid', gap: 8, border: '1px dashed var(--border2)', borderRadius: 2, padding: 14 }}>
       <strong style={{ fontSize: 13 }}>Sold out in {soldOut.join(', ')}? Get an email when it's back.</strong>
       {state.ok ? <div role="status" style={{ color: 'var(--good)', fontSize: 13 }}>{state.msg}</div> : (
         <>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             {soldOut.length > 1 && (
-              <select aria-label="Size" value={chosen} onChange={e => setSize(e.target.value)} style={{ background: 'var(--bg2)', color: 'var(--text)', border: '1px solid var(--border2)', borderRadius: 8, padding: '10px' }}>
+              <select aria-label="Size" value={chosen} onChange={e => setSize(e.target.value)} style={{ background: 'var(--bg2)', color: 'var(--text)', border: '1px solid var(--border2)', borderRadius: 2, padding: '10px' }}>
                 {soldOut.map(s => <option key={s} value={s}>{s}</option>)}
               </select>
             )}
             <input type="email" required autoComplete="email" placeholder="you@example.com" aria-label="Email" value={email} onChange={e => setEmail(e.target.value)}
-              style={{ flex: 1, minWidth: 160, background: 'var(--bg2)', color: 'var(--text)', border: '1px solid var(--border2)', borderRadius: 8, padding: '10px 12px', fontFamily: 'inherit' }} />
+              style={{ flex: 1, minWidth: 160, background: 'var(--bg2)', color: 'var(--text)', border: '1px solid var(--border2)', borderRadius: 2, padding: '10px 12px', fontFamily: 'inherit' }} />
             <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px' }} />
             <button type="submit" className="btn-ghost" disabled={state.busy}>{state.busy ? '…' : 'Notify me'}</button>
           </div>
