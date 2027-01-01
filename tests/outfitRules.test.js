@@ -53,7 +53,7 @@ describe('composeLooks', () => {
     }
   });
   it('low budget is flagged over-budget and returns the cheapest complete looks', () => {
-    const { looks, overBudget, minPrice } = composeLooks(profile('low'));
+    const { looks, overBudget, minPrice } = composeLooks(profile('low'), { catalog: catalog.filter(p => p.price >= 800) });
     expect(overBudget).toBe(true);
     expect(minPrice).toBe(totalOf(looks[0]));
     expect(totalOf(looks[0])).toBeGreaterThan(1500);

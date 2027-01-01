@@ -17,7 +17,7 @@ describe('localReply', () => {
     for (const p of r.products) expect(p.price).toBeLessThanOrEqual(1000);
   });
   it('is honest when no complete outfit fits the budget', () => {
-    const r = localReply('outfit under 1500');
+    const r = localReply('outfit under 300');
     expect(r.products).toHaveLength(0);
     expect(r.reply).toMatch(/can't build a complete outfit/);
   });

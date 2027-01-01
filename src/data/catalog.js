@@ -1,4 +1,5 @@
 import { importedProducts } from './catalogImported.js';
+import { styleProducts } from './catalogStyle.js';
 import { SELLS_OWN } from './storeConfig.js';
 import { earningUrl } from '../lib/affiliate.js';
 /*
@@ -405,6 +406,7 @@ const products = [
     tags: ['streetwear', 'casual', 'winter', 'high', 'black', 'oversized'],
     explanation: 'Sample pre-order: stock counts are the number of pre-orders you will take per size. Replace with your own.',
   },
+  ...styleProducts,
   ...importedProducts,
 ];
 
