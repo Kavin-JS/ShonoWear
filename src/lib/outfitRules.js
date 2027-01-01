@@ -357,8 +357,10 @@ export function looksContaining(item, { count = 2, catalog = defaultCatalog } = 
     occasion:  OCCASION_TAGS.find(t => item.tags.includes(t)) || 'casual',
     budget: 'high',
   };
-  const all = enumerateLooks(profile, catalog);
   const isAcc = item.category === 'accessory';
+  // Trying every top × bottom × shoe of a large catalogue freezes the page: keep the best few, and only `item` in its own category.
+  const cands = candidateCatalog(profile, catalog);
+  const all = enumerateLooks(profile, isAcc ? cands : [...cands.filter(p => p.category !== item.category), item]);
   const pool = (isAcc ? all : all.filter(l => l.some(i => i.id === item.id)))
     .sort((a, b) => lookScore(b, profile) - lookScore(a, profile) || totalOf(a) - totalOf(b));
 

@@ -26,7 +26,7 @@ import NotFound from './NotFound.jsx';
 import { Price, SaleBanner } from '../components/Price.jsx';
 import { preorderDate, prettyDate, unitPrice } from '../lib/offers.js';
 import { looksWith } from '../lib/looks.js';
-import { allPriced, isStylePhoto, AMAZON_STATEMENT } from '../lib/affiliate.js';
+import { allPriced, isStylePhoto, isAiPhoto, AMAZON_STATEMENT } from '../lib/affiliate.js';
 import ShareButton from '../components/ShareButton.jsx';
 
 const index = byId(catalog);
@@ -176,7 +176,7 @@ export default function Product() {
                   <BagButton product={product} quiet style={{ justifyContent: 'center' }} />
                   <ShareButton title={product.name} style={{ justifyContent: 'center' }} />
                 </div>
-                {isStylePhoto(product) && <p style={{ fontSize: '12px', color: 'var(--muted)', maxWidth: '420px' }}>Photo shows the style. See the exact item on {product.platform}.</p>}
+                {isStylePhoto(product) && <p style={{ fontSize: '12px', color: 'var(--muted)', maxWidth: '420px' }}>{isAiPhoto(product) ? 'AI-generated picture of the style, not of this product.' : 'Photo shows the style.'} See the exact item on {product.platform}.</p>}
                 <p style={{ fontSize: '11px', color: 'var(--muted2)', maxWidth: '420px' }}>
                   You'll buy on {product.platform}. Price and stock are theirs and may differ by the time you check out.
                   This is an affiliate link: we may earn a commission at no extra cost to you.{product.platform === 'Amazon' && AMAZON_STATEMENT && ` ${AMAZON_STATEMENT}`}

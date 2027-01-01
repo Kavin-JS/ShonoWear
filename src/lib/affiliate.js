@@ -32,7 +32,8 @@ export function earns(url) {
 /** Amazon only allows prices that come live from its own API, so a typed-in Amazon price is used for budget matching and never shown. */
 export const showsPrice = (p) => p?.platform !== 'Amazon';
 export const allPriced = (items) => items.every(showsPrice);
-/** Unsplash photos stand in for the real product, and the page says so. */
-export const isStylePhoto = (p) => p?.fulfilment !== 'own' && /images\.unsplash\.com/.test(p?.image || '');
+/** AI pictures (/p/ai-…) and Unsplash photos stand in for the real product, and the page says so. */
+export const isAiPhoto = (p) => /^\/p\/ai-/.test(p?.image || '');
+export const isStylePhoto = (p) => p?.fulfilment !== 'own' && (isAiPhoto(p) || /images\.unsplash\.com/.test(p?.image || ''));
 /** Amazon's required wording. Empty until a real tag is set, because until then it would not be true. */
 export const AMAZON_STATEMENT = validTag(AFFILIATE.amazonTag) ? 'As an Amazon Associate I earn from qualifying purchases.' : '';

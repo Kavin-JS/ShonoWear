@@ -9,6 +9,7 @@ import { showToast } from '../lib/toast.js';
 import { Close } from './Icons.jsx';
 import { Price } from './Price.jsx';
 import Img from './Img.jsx';
+import { isAiPhoto } from '../lib/affiliate.js';
 
 /** Quick look at a product without leaving the list. Own items: pick a size and add. Partner items: add or buy. */
 export default function QuickView({ product, onClose }) {
@@ -34,7 +35,7 @@ export default function QuickView({ product, onClose }) {
       <div onClick={onClose} style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,.55)' }} />
       <div style={{ position: 'relative', background: 'var(--bg)', color: 'var(--text)', borderRadius: 2, width: 'min(760px, 100%)', maxHeight: '92vh', overflowY: 'auto', boxShadow: 'var(--shadow-lg)', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
         <button ref={closeRef} type="button" aria-label="Close quick view" onClick={onClose} style={{ position: 'absolute', top: 10, right: 10, zIndex: 2, width: 36, height: 36, borderRadius: '50%', border: 'none', cursor: 'pointer', background: 'rgba(255,255,255,.92)', color: '#14141f', display: 'grid', placeItems: 'center' }}><Close size={18} /></button>
-        <Img src={product.image} alt={product.name} sizes="(max-width: 700px) 90vw, 460px" style={{ width: '100%', height: '100%', maxHeight: 460, objectFit: 'cover', background: 'var(--bg3)' }} />
+        <div><Img src={product.image} alt={product.name} sizes="(max-width: 700px) 90vw, 460px" style={{ width: '100%', height: '100%', maxHeight: 460, objectFit: 'cover', background: 'var(--bg3)' }} />{isAiPhoto(product) && <p style={{ fontSize: 11, color: 'var(--muted)', padding: '6px 10px' }}>AI-generated picture of the style, not of this product.</p>}</div>
         <div style={{ padding: 22, display: 'grid', gap: 12, alignContent: 'start' }}>
           <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--muted)' }}>{product.brand}</div>
           <h2 style={{ fontFamily: 'var(--font-body)', fontWeight: 700, fontSize: 20, lineHeight: 1.25 }}>{product.name}</h2>

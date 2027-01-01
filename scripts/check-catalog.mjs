@@ -25,7 +25,7 @@ for (const p of catalog) {
     if (!/^https:\/\//.test(p.affiliateUrl || '')) w('affiliateUrl must be https');
     else if (p.platform === 'Amazon' && !/amazon\.in/.test(p.affiliateUrl)) w('Amazon product with non-amazon.in url');
   }
-  if (!/^https:\/\//.test(p.image || '')) w('image must be https');
+  if (!/^(https:\/\/|\/p\/)/.test(p.image || '')) w('image must be https or /p/…');
   if (!Array.isArray(p.tags) || !p.tags.length) w('missing tags');
   if (!p.explanation) w('missing explanation');
   if (p.images !== undefined && (!Array.isArray(p.images) || p.images.some(u => !/^https:\/\//.test(u)))) w('images must be an array of https URLs');

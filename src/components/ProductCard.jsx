@@ -8,6 +8,7 @@ import { isOwn, inr, discountPct, isNew } from '../lib/store.js';
 import { saleFor, preorderDate, prettyDate } from '../lib/offers.js';
 import { Price } from './Price.jsx';
 import { Heart } from './Icons.jsx';
+import { isAiPhoto } from '../lib/affiliate.js';
 import QuickView from './QuickView.jsx';
 import Img from './Img.jsx';
 
@@ -74,6 +75,7 @@ export default function ProductCard({ product, delay = 0, width }) {
               onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.05)'; }} onMouseLeave={e => { e.currentTarget.style.transform = 'none'; }} />
           )}
         </Link>
+        {isAiPhoto(product) && <span style={{ position: 'absolute', right: 10, bottom: 10, background: 'rgba(255,255,255,.94)', color: '#14141f', fontSize: 10, fontWeight: 600, padding: '3px 7px' }}>AI image</span>}
         <WishButton product={product} style={{ position: 'absolute', top: 10, right: 10 }} />
         {saleFor(product) && <span style={{ position: 'absolute', top: fresh ? 38 : 10, left: 10, background: '#14120f', color: '#fff', fontSize: 10, fontWeight: 700, letterSpacing: '0.06em', padding: '4px 9px' }}>SALE</span>}
         {preorderDate(product) && <span style={{ position: 'absolute', top: 10, right: 52, background: 'var(--surface)', color: 'var(--text)', border: '1px solid var(--border2)', fontSize: 10, fontWeight: 700, letterSpacing: '0.06em', padding: '3px 8px' }}>PRE-ORDER</span>}
