@@ -146,6 +146,7 @@ I built Shonowear from scratch as an online fashion shop for India. Two kinds of
 
 - Amazon prices are never shown, because Amazon only allows prices that come live from its own API. `price` is still needed: it is a rough figure for matching budgets.
 - Do not copy product photos from Amazon. Use your own photos, or ones you have permission to use. Stock photos are labelled "Photo shows the style".
+- Pictures in `public/p` named `ai-*.jpg` are AI-generated style images, not photos of the actual product, and the site labels them that way (see `isAiPhoto` in `src/lib/affiliate.js`).
 - Add many products at once: copy `docs/affiliate-products-example.csv`, fill it in, then `npm run import:products -- your-file.csv`.
 - Journal posts can carry `picks: ['product-id', ...]` to show buyable products under the article.
 
